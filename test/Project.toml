@@ -1,0 +1,7 @@
+[deps]
+BenchmarkTools = "6e4b80f9-dd63-53aa-95a3-0cdb28fa8baf"
+TwosCmpltLib = "4649e9de-6dc5-4b7c-9963-696e13a5845f"
+YAML = "ddb6d928-2868-570f-bddf-ab3f9cf99eb6"
+
+[sources]
+TwosCmpltLib = {path = "/home/Dropbox/programming/julia/TwosCmpltLib"}

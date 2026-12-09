@@ -1,0 +1,3 @@
+# local tool caches (devsync's local_only list excludes them too)
+.codegraph/
+.serena/
