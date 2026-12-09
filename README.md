@@ -99,7 +99,7 @@ Benchmarks:
 - Per-op (BenchmarkTools medians; operands 12345 / -678 at 16 bits signed, 255 / 1 at 8):
   add, sub, mul, multN, divq, fdivq, remq, floormodq, and, or, xor, shl, shr, addI, slct,
   join, csA3, sgnd, resize, trunc, toDbl: **1.2 ns/op** (the inlined isbits floor);
-  csAddN x4: 14.3 ns; hex: 15.8 ns; concat: 158 ns.
+  csAddN x4: 14.5 ns; hex: 15.9 ns; concat: 157 ns.
 - Python (same ops, 20k-iteration timing): add 1545, sub 1575, mul 1358, and 1284,
   xor 1296, shl 1039, slct 647, sgnd 641, resize 809, csA3 9599 ns/op — Julia is ~1000x
   faster on single ops (~8000x on csA3).
@@ -108,6 +108,59 @@ Benchmarks:
   runtests.jl script JIT (recompiled each run) plus the runner's per-case comparison
   logic — the library arithmetic itself is the 1.2 ns above. Swift was measured in debug;
   a release build would be faster.
+
+### Julia vs Swift, per op (measured 2026-12-09)
+
+Swift side: the `TwosCmpltBench` executable in the Swift TwosCmplt repo
+(`/home/Dropbox/programming/Swift/TwosCmplt/Sources/TwosCmpltBench/main.swift`), built with
+`swift build -c release --product TwosCmpltBench` — the release build is the fair side
+against Julia's JIT-compiled code. Same operands and ops as `bench/bench.jl`; median of
+9 repeats x 10M calls (1M for concat/hex); every result consumed into a printed sink so
+nothing is optimized away. Its do-nothing baseline measured 0.00 ns/op (the compiler
+strength-reduced the whole loop), so the Swift numbers are true per-call costs. Julia's
+closure harness has a 1.2 ns floor (its noop closure measures 1.2); a direct-expression
+probe with consumed results gave add 2.54, mul 2.71, csA3 2.17 ns — Julia's true per-op
+cost is ~1-4 ns, harness-shape dependent, +-1 ns noise at this scale. Python: 20k-
+iteration `time.perf_counter` timings.
+
+| op | Julia (ns/op) | Swift release (ns/op) | Python (ns/op) |
+|---|---|---|---|
+| add | ~2.5 | 18.8 | 1545 |
+| sub | ~2.5 | 18.9 | 1575 |
+| mul | ~2.7 | 15.3 | 1358 |
+| multN rshift 8 | <=1.2 (floor) | 13.3 | — |
+| div (trunc toward zero) | <=1.2 | 13.2 | — |
+| fdiv (floor) | <=1.2 | 9.5 | — |
+| mod (% sign of dividend) | <=1.2 | 10.5 | — |
+| floormod (sign of divisor) | <=1.2 | 9.3 | — |
+| and / or / xor | <=1.2 | 9.8-9.9 | 1284 / 1296 |
+| shl / shr | <=1.2 | 11.9 / 9.7 | 1039 |
+| addI (TwoCmplt + Int) | <=1.2 | 17.9 | — |
+| slctBts / joinBts | 1.4 | 6.9 / 6.9 | 647 |
+| csA3 (3-input CSA) | ~2.2 | 22.7 | 9599 |
+| csAddN x4 | 14.5 | 145.9 | — |
+| sgnd / resize / trunc | <=1.2 | 6.3 / 7.6 / 6.6 | 641 / 809 |
+| concat | 156.6 | **34.4** | — |
+| toDbl | <=1.2 | 4.4 | — |
+| hex | **15.9** | 46.3 | — |
+
+Findings:
+
+1. Julia is ~5-10x faster than Swift on compute-bound ops (add ~2.5 vs 18.8; csA3 ~2.2
+   vs 22.7; csAddN x4 14.5 vs 145.9). The cause is implementation, not language — both
+   are compiled isbits code: Swift's `+` routes through `addSub`/`addSubVals`
+   (Swift TwosCmplt `Sources/TwosCmplt/Operators.swift:133-154`), which does exp
+   alignment (`oexp = max(lhs.exp, rexp)`, both operands shifted by the exp difference),
+   width recomputation, and a `States.addMode` global check on every call — machinery the
+   vectors never use (exp is always 0) — plus a cross-module non-inlined call. Julia's
+   library is the minimal Int64 path, fully inlined.
+2. Julia loses on the allocation-heavy path: concat 156.6 vs 34.4 ns (the bench rebuilds
+   the `[C, D, I]` vector per call and pays GC); it wins on hex (15.9 vs 46.3 — Swift's
+   String building is heavier).
+3. vs Python: Julia ~600x faster on add (1545 -> ~2.5) and ~4400x on csA3 (9599 -> ~2.2);
+   Swift ~100-160x faster than Python.
+4. The suite wall time above is runner overhead, not library speed — this table is the
+   library comparison.
 
 ## Notes
 

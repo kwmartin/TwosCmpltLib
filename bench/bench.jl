@@ -16,6 +16,7 @@ const D = TwoCmplt(1; nbits = 8)
 const I = 7
 
 ops = [
+    ("noop",      () -> A),   # harness baseline: closure call + measurement only
     ("add",       () -> add(A, B)),
     ("sub",       () -> sub(A, B)),
     ("mul",       () -> mul(A, B)),
