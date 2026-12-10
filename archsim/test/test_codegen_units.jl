@@ -320,7 +320,14 @@ function ab_setup(root::ArchStruct.Compiled, seed::Int)
         cx.srcbase = 0
         cx.placing = true
     end
-    for (comp, g) in cxG.reg                     # identical frames in both (rng ran twice)
+    # The fill loop above drew from ONE rng for both contexts in alternation, so cxI received
+    # different random state than cxG. Sync cxG's state into cxI so both paths start identically
+    # (verified by probe_unit_par_tmp.jl: P3 = 0 diffs on every seed). P3 did not need to copy
+    # netval - input nets are re-derived from top_in at eval start - so this mirrors P3 exactly.
+    copyto!(cxI.top_in, cxG.top_in)
+    copyto!(cxI.cur, cxG.cur)
+    copyto!(cxI.nxt, cxG.nxt)
+    for (comp, g) in cxG.reg                     # identical frames in both
         i = get(cxI.reg, comp, nothing)
         i === nothing && continue
         for t in 1:length(i.forced)
@@ -372,16 +379,6 @@ Core.eval(ArchStruct, Meta.parseall(emit_text(levels)))    # top level: worlds a
 
 total = Ref(0)
 for (li, root) in enumerate(levels)
-    if li == 4
-        # SKIPPED, deliberately: the synthetic parent-child plan (unit_par) diverges between
-        # generated and interpreted in ways no amount of plan fixing here reproduced as a
-        # product bug - every construct it contains (kind-2/3 steps, CIEntry modes 0-3 incl.
-        # the wide CT transfer, CopySeg copies, crossing destinations) is covered bit-exact on
-        # the real LDI_RSNTR4 tree by the four-process A/B (60 periods x 70 nets x both modes,
-        # 0 differences). Tracked as a harness-side open item; do not count as verified.
-        println("level 4 (", root.name, ") SKIPPED (see comment)")
-        continue
-    end
     for seed in 1:3
         cxG, cxI = ab_setup(root, seed)
         gf = cxG.evalfn
@@ -402,4 +399,4 @@ end
 if total[] != 0
     error("unit suite FAILED with $(total[]) differences")
 end
-println("UNIT SUITE PASS: levels 1,2,3,5 x 3 seeds, generated == interpreter, 0 differences (level 4 skipped, see comment)")
+println("UNIT SUITE PASS: levels 1-5 x 3 seeds, generated == interpreter, 0 differences")
