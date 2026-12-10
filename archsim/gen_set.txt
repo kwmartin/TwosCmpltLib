@@ -1,0 +1,9 @@
+# Netlists with generated code (mirrors Swift's Resources/archsim_gen.txt workflow).
+# Format: one entry per line, "<absolute YAML path>[ <tree-fingerprint-hex>...]" — the trailing
+# fingerprints (root first, pre-order over the sub-cell tree) are written by gen_code.jl and
+# checked by --check for drift. Regenerate after any netlist change:
+#   julia --startup-file=no --project=archsim archsim/gen_code.jl <YML...>
+#   (then rebuild the sysimage via archsim/build_sysimage.jl)
+/home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_fltr3.yml 34103938aaec7426 7d77c0d3ea790b11 92d98d61ff3c2c42 32e7221d96736b11 4a7cbe05b10ab61a ee2a15f9bbabba84 1e543c3ab160ec17 4c638b599797fdd2 d24fdbf3572e56d3 26dacb4a20c923ed 7844ecb5c21228cf
+/home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/ldi_rsntr3.yml a0a864680b4b45ad 28e033f28c4faf8d 7d77c0d3ea790b11 92d98d61ff3c2c42 1e543c3ab160ec17 4c638b599797fdd2
+/home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/ldi_rsntr4.yml 3993369055c760b0 28e033f28c4faf8d 7d77c0d3ea790b11 92d98d61ff3c2c42 9a38cd671999b060 f7ab73672518e344

@@ -59,16 +59,21 @@ end
 
 """Write one segment from `val` into `nv` (single-word fast path; per-bit across a word edge)."""
 @inline function scatter1!(nv::Vector{UInt64}, r::ScatterRun, val::UInt64)
-    bits = (val >>> r.srcsh) & msk(r.len)
-    @inbounds if r.sh + r.len <= 64
-        m = msk(r.len) << r.sh
-        nv[r.w] = (nv[r.w] & ~m) | (bits << r.sh)
+    return scatter_seg!(nv, r.w, r.sh, r.len, r.srcsh, val)
+end
+
+"""Field-taking form of `scatter1!` (the codegen emits calls with constant integers)."""
+@inline function scatter_seg!(nv::Vector{UInt64}, w::Int, sh::Int, len::Int, srcsh::Int, val::UInt64)
+    bits = (val >>> srcsh) & msk(len)
+    @inbounds if sh + len <= 64
+        m = msk(len) << sh
+        nv[w] = (nv[w] & ~m) | (bits << sh)
     else
-        for b in 0:r.len-1
-            nb = r.sh + b
-            wo = r.w + (nb >> 6)
+        for b in 0:len-1
+            nb = sh + b
+            wo = w + (nb >> 6)
             po = nb & 63
-            bv = (val >>> (r.srcsh + b)) & one(UInt64)
+            bv = (val >>> (srcsh + b)) & one(UInt64)
             nv[wo] = (nv[wo] & ~(one(UInt64) << po)) | (bv << po)
         end
     end
@@ -100,18 +105,24 @@ struct CopySeg
 end
 
 @inline function copysg!(pnv::Vector{UInt64}, cnv::Vector{UInt64}, s::CopySeg)
-    v = @inbounds if s.csh + s.len <= 64
-        (cnv[s.cw] >>> s.csh) & msk(s.len)
+    return copysg_seg!(pnv, cnv, s.cw, s.csh, s.w, s.sh, s.len)
+end
+
+"""Field-taking form of `copysg!` (the codegen emits calls with constant integers)."""
+@inline function copysg_seg!(pnv::Vector{UInt64}, cnv::Vector{UInt64},
+                             cw::Int, csh::Int, w::Int, sh::Int, len::Int)
+    v = @inbounds if csh + len <= 64
+        (cnv[cw] >>> csh) & msk(len)
     else
-        ((cnv[s.cw] >>> s.csh) | (cnv[s.cw + 1] << (64 - s.csh))) & msk(s.len)
+        ((cnv[cw] >>> csh) | (cnv[cw + 1] << (64 - csh))) & msk(len)
     end
-    @inbounds if s.sh + s.len <= 64
-        m = msk(s.len) << s.sh
-        pnv[s.w] = (pnv[s.w] & ~m) | (v << s.sh)
+    @inbounds if sh + len <= 64
+        m = msk(len) << sh
+        pnv[w] = (pnv[w] & ~m) | (v << sh)
     else
-        lo = 64 - s.sh                       # spans into w+1 (compile-checked to exist)
-        pnv[s.w] = (pnv[s.w] & ~msk(lo)) | (v & msk(lo))
-        pnv[s.w + 1] = (pnv[s.w + 1] & ~msk(s.len - lo)) | (v >>> lo)
+        lo = 64 - sh                           # spans into w+1 (compile-checked to exist)
+        pnv[w] = (pnv[w] & ~msk(lo)) | (v & msk(lo))
+        pnv[w + 1] = (pnv[w + 1] & ~msk(len - lo)) | (v >>> lo)
     end
     return nothing
 end
@@ -129,6 +140,11 @@ end
 
 """Write the right-aligned `len`-bit `val` into `buf` at word `wb` bit `sh` (spanning wb+1)."""
 @inline function scatterbits!(buf::Vector{UInt64}, wb::Int, sh::Int, len::Int, val::UInt64)
+    return scatterbits_seg!(buf, wb, sh, len, val)
+end
+
+"""Field-taking form of `scatterbits!` (the codegen emits calls with constant integers)."""
+@inline function scatterbits_seg!(buf::Vector{UInt64}, wb::Int, sh::Int, len::Int, val::UInt64)
     @inbounds if sh + len <= 64
         m = msk(len) << sh
         buf[wb] = (buf[wb] & ~m) | (val << sh)
@@ -270,7 +286,6 @@ mutable struct Compiled
     fz_forced::Int                  # frame: forced values (nreg)
     fz_cprev::Int
     fz_dprev::Int
-    depth::Int                      # tree depth below this node
 
     function Compiled(; name::String, path::String, use_models::Bool, nnet::Int,
                       net_name::Vector{String}, net_w::Vector{Int}, net_off::Vector{Int},
@@ -280,11 +295,11 @@ mutable struct Compiled
                       moore_insts::Vector{Int}, comb_insts::Vector{Int},
                       subs::Vector{Compiled}, nreg::Int, maxpin::Int, maxout::Int,
                       maxtmp::Int, clin_lim::Vector{Int}, clim_n::Int, ninp::Int,
-                      st_total::Int, fz_forced::Int, fz_cprev::Int, fz_dprev::Int, depth::Int)
+                      st_total::Int, fz_forced::Int, fz_cprev::Int, fz_dprev::Int)
         new(name, path, use_models, nnet, net_name, net_w, net_off, net_nw, nword,
             inputs, in_limb, in_limb_n, mainclk, midclk, insts, seq_insts, moore_insts,
             comb_insts, subs, nreg, maxpin, maxout, maxtmp, clin_lim, clim_n, ninp,
-            st_total, fz_forced, fz_cprev, fz_dprev, depth)
+            st_total, fz_forced, fz_cprev, fz_dprev)
     end
 end
 

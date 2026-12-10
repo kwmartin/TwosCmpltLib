@@ -45,6 +45,8 @@ mutable struct Ctx
     srcvec::Vector{UInt64}        # the input-limb source of the current step (caller-owned)
     srcbase::Int
     placing::Bool                 # false on a Moore evaluate! call (Python's empty inputs dict)
+    evalfn::Union{Nothing,Function}  # generated evaluator for this level (resolved at construction;
+                                     # nothing = the interpreter) - FastGenSupport._resolve_gen!
     cur::Vector{UInt64}           # root only: incoming state
     nxt::Vector{UInt64}           # root only: outgoing state
     zvec::Vector{UInt64}          # root only: static zeros (steps mode's incoming state)
@@ -78,10 +80,11 @@ function new_ctx(comp::Compiled, reg::Dict{Compiled,Ctx}; root::Bool = false)
              zeros(UInt64, comp.fz_cprev),
              zeros(UInt64, comp.fz_dprev),
              ro0, cp0f, dp0f,
-             e0, 0, true,
+             e0, 0, true, nothing,
              root ? zeros(UInt64, comp.st_total) : e0,
              root ? zeros(UInt64, comp.st_total) : e0,
              root ? zeros(UInt64, comp.st_total) : e0)
+    _resolve_gen!(cx)                     # plan julia-archsim-codegen.md B0: generated dispatch
     return cx
 end
 
@@ -194,7 +197,17 @@ end
 
 # ---- one evaluation pass (Python's evaluate!) ------------------------------------------------
 
-function evaluate_all!(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+"""One evaluation pass, dispatched: the level's generated evaluator when one resolved, else
+the proven interpreter (plan julia-archsim-codegen.md phase B0; both must agree bit-for-bit).
+The branch resolves once per pass; the per-instance work inside each arm is what codegen
+specializes."""
+@inline function run_evaluate!(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    f = cx.evalfn
+    return f === nothing ? interpret_evaluate_all!(cx, cur, off, nxt, depth) :
+           f(cx, cur, off, nxt, depth)
+end
+
+function interpret_evaluate_all!(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
     comp = cx.comp
     insts = comp.insts
     fill!(cx.netval, zero(UInt64))
@@ -272,7 +285,7 @@ function settle_half!(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64
     comp = cx.comp
     fill!(cx.loaded, false)
     for _ in 1:8
-        evaluate_all!(cx, cur, off, nxt, depth)
+        run_evaluate!(cx, cur, off, nxt, depth)
         changed = false
         for k in 1:length(comp.seq_insts)
             ic = comp.insts[comp.seq_insts[k]]

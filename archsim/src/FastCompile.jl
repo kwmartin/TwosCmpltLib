@@ -657,7 +657,7 @@ function _compile(s::Struct, ancestors::Vector{String}, depth::Int)
                     subs = subs, nreg = nreg, maxpin = maxpin, maxout = maxout, maxtmp = maxtmp,
                     clin_lim = clin_lim, clim_n = clim_n, ninp = length(inputs),
                     st_total = st_total,
-                    fz_forced = nreg, fz_cprev = fz_cprev, fz_dprev = fz_dprev, depth = depth)
+                    fz_forced = nreg, fz_cprev = fz_cprev, fz_dprev = fz_dprev)
 end
 
 """Feature summary of a compiled netlist (dev verification and representative selection)."""
@@ -670,5 +670,5 @@ function fast_features(c::Compiled)
     nwide = maximum(c.net_w; init = 0)
     return (name = c.name, nnet = c.nnet, ninst = length(c.insts), widest = nwide,
             n_tables = ntab, kind_counts = kinds, nreg = c.nreg, nsubs = length(c.subs),
-            st_total = c.st_total, depth = c.depth)
+            st_total = c.st_total)
 end
