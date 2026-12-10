@@ -759,7 +759,7 @@ end
 #                  "save": ["NET", ...] or null (null: every net)}
 # Output (text): line 1 the net names, then one line per period: the hex value of each net.
 
-function runRequest(reqfile::String, outfile::String)
+function runRequestSlow(reqfile::String, outfile::String)
     req = JSON.parse(String(read(reqfile)))
     yml = req["yml"]::String
     s = Struct(yml; use_models = get(req, "use_models", true)::Bool)
@@ -790,5 +790,26 @@ function runRequest(reqfile::String, outfile::String)
     write(outfile, take!(buf))
     return nothing
 end
+
+"""The request handler: the fast type-stable simulator first (handoff plan
+julia-archsim-fast-sim.md), the proven BigInt port above as the fallback. With ARCHJL_STRICT=1
+in the environment (what CarrySave's lib/julia_struct.py check sets) a fast-path failure is
+re-thrown instead of falling back, so a check can never pass silently on the slow path."""
+function runRequest(reqfile::String, outfile::String)
+    if get(ENV, "ARCHJL_STRICT", "") == "1"
+        return runRequestFast(reqfile, outfile)
+    end
+    try
+        return runRequestFast(reqfile, outfile)
+    catch e
+        println(stderr, "julia_struct: fast path failed (",
+                sprint(showerror, e)[1:min(end, 200)], "); using the BigInt port")
+        return runRequestSlow(reqfile, outfile)
+    end
+end
+
+# The fast type-stable simulator (handoff plan julia-archsim-fast-sim.md section 5). Included
+# here per the plan; the BigInt port above stays the fallback and the A/B comparison peer.
+include("Fast.jl")
 
 end # module ArchStruct

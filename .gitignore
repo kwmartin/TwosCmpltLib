@@ -1,3 +1,5 @@
 # local tool caches (devsync's local_only list excludes them too)
 .codegraph/
 .serena/
+# PackageCompiler sysimage: machine-local binary artifact, rebuilt by archsim/build_sysimage.jl
+archsim/*.so
