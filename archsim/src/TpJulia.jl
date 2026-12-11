@@ -42,8 +42,8 @@ end
 
 struct FFType
     name::String
-    next::Int                 # 0 = d, 1 = toggle, 2 = load_enable
-    pD::Int; pT::Int; pL::Int; ck::Int; clr::Int; alEn::Int; alVal::Int
+    next::Int                 # 0 = d, 1 = toggle, 2 = load_enable, 3 = jk
+    pD::Int; pT::Int; pL::Int; pJ::Int; pK::Int; ck::Int; clr::Int; alEn::Int; alVal::Int
     initPin::Int; initVal::Int
     gated::Bool
     cState::Float64; cClkb::Float64; leak::Float64; hold::Float64
@@ -119,7 +119,7 @@ end
 
 function load_flop(f)::FFType
     return FFType(f["name"], i64(f["next"]),
-                  i64(f["pD"]), i64(f["pT"]), i64(f["pL"]), i64(f["ck"]), i64(f["clr"]),
+                  i64(f["pD"]), i64(f["pT"]), i64(f["pL"]), i64(f["pJ"]), i64(f["pK"]), i64(f["ck"]), i64(f["clr"]),
                   i64(f["alEn"]), i64(f["alVal"]), i64(f["initPin"]), i64(f["initVal"]),
                   Bool(f["gated"]),
                   f64(f["cState"]), f64(f["cClkb"]), f64(f["leak"]), f64(f["hold"]),
@@ -392,8 +392,10 @@ function flopQ(sim::TpSim, li::Int, ft::FFType, prev::Union{Vector{UInt8},Nothin
             qq = prev[Int(ins[ft.pD+1])+1]
         elseif ft.next == 1
             qq = UInt8(xor(qq, prev[Int(ins[ft.pT+1])+1]))
-        else
+        elseif ft.next == 2
             qq = prev[Int(ins[ft.pL+1])+1] != 0 ? prev[Int(ins[ft.pD+1])+1] : qq
+        else                  # jk: Q ? ~K : J (lib/tp_sim.py NEXT)
+            qq = qq != 0 ? UInt8(xor(prev[Int(ins[ft.pK+1])+1], 0x01)) : prev[Int(ins[ft.pJ+1])+1]
         end
         if ft.clr >= 0 && atEdge(Int(ins[ft.clr+1])) != 0
             qq = UInt8(0)
