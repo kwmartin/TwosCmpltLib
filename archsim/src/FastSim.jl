@@ -53,6 +53,8 @@ mutable struct Ctx
     cmode::Int                    # result cache variant (FastCache.jl): 0 off, 1 lru4, 2 period, 3 hash, 4 both
     sites::Dict{Int,CSite}        # lru4/period: one CSite per call site (absolute state offset)
     htab::Union{Nothing,HTab}     # hash: the table of this Compiled
+    settlefn::Union{Nothing,Function}  # generated settle_half! for this level (codegen-v2), or nothing
+    finalfn::Union{Nothing,Function}   # generated final next-state loop of step_core!, or nothing
 end
 
 function new_ctx(comp::Compiled, reg::Dict{Compiled,Ctx}; root::Bool = false)
@@ -87,7 +89,7 @@ function new_ctx(comp::Compiled, reg::Dict{Compiled,Ctx}; root::Bool = false)
              root ? zeros(UInt64, comp.st_total) : e0,
              root ? zeros(UInt64, comp.st_total) : e0,
              root ? zeros(UInt64, comp.st_total) : e0,
-             cache_mode(), Dict{Int,CSite}(), nothing)
+             cache_mode(), Dict{Int,CSite}(), nothing, nothing, nothing)
     cx.cmode >= 3 && (cx.htab = HTab(comp))
     _resolve_gen!(cx)                     # plan julia-archsim-codegen.md B0: generated dispatch
     return cx
@@ -287,6 +289,8 @@ function settle_tail!(cx::Ctx)
 end
 
 function settle_half!(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    fs = cx.settlefn                     # generated for this level (gen_code.jl emit_settle!)?
+    fs === nothing || return fs(cx, cur, off, nxt, depth)
     comp = cx.comp
     fill!(cx.loaded, false)
     for _ in 1:8
@@ -451,7 +455,12 @@ function step_core!(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64},
         end
     end
 
-    # sequential models' next states
+    # sequential models' next states (generated for this level when finalfn is set)
+    ff = cx.finalfn
+    if ff !== nothing
+        ff(cx, off, nxt)
+        @goto seqdone
+    end
     for k in 1:length(comp.seq_insts)
         ic = insts[comp.seq_insts[k]]
         ng = ic.ng
@@ -480,6 +489,7 @@ function step_core!(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64},
         end
     end
 
+    @label seqdone
     nxt[off + 1] = 1                     # this level produced a state (Python: nxt non-empty)
     return nothing
 end

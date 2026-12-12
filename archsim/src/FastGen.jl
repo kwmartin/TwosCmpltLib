@@ -1,5 +1,5 @@
 # ===================== AUTO-GENERATED - DO NOT EDIT =====================
-# Produced by archsim/gen_code.jl (codegen-v1) from the compiled plans of the netlists
+# Produced by archsim/gen_code.jl (codegen-v2) from the compiled plans of the netlists
 # listed in archsim/gen_set.txt. Regenerate:
 #   julia --startup-file=no --project=archsim archsim/gen_code.jl <YML...>
 # then rebuild the sysimage (archsim/build_sysimage.jl) so the image carries these registrations.
@@ -76,6 +76,32 @@ function cmplx_fltr3_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UIn
         copysg_seg!(nv, sub.netval, 24, 0, 19, 0, 1)
 end
 _gen_reg!(FPK("84571b7d35a750a3"), cmplx_fltr3_yml)
+function cmplx_fltr3_yml_settle(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    loaded = cx.loaded
+    fill!(loaded, false)
+    for _ in 1:8
+        cmplx_fltr3_yml(cx, cur, off, nxt, depth)
+        changed = false
+        changed || break
+    end
+    return nothing
+end
+function cmplx_fltr3_yml_final(cx::Ctx, off::Int, nxt::Vector{UInt64})
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    return nothing
+end
+_gen_reg_settle!(FPK("84571b7d35a750a3"), cmplx_fltr3_yml_settle, cmplx_fltr3_yml_final)
 
 # ---- level: km_coeff_gen6.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_fltr3.yml)  fingerprint f2af7302ba99c51c
 function km_coeff_gen6_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
@@ -387,6 +413,486 @@ function km_coeff_gen6_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{U
         nv[14] = (nv[14] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
 end
 _gen_reg!(FPK("f2af7302ba99c51c"), km_coeff_gen6_yml)
+function km_coeff_gen6_yml_settle(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    _ic1 = cx.comp.insts[7]
+    _ic2 = cx.comp.insts[9]
+    _ic3 = cx.comp.insts[10]
+    _ic4 = cx.comp.insts[11]
+    _ic5 = cx.comp.insts[12]
+    _ic6 = cx.comp.insts[13]
+    _ic7 = cx.comp.insts[14]
+    _ic8 = cx.comp.insts[15]
+    _ic9 = cx.comp.insts[16]
+    _ic10 = cx.comp.insts[17]
+    _ic11 = cx.comp.insts[18]
+    _ic12 = cx.comp.insts[19]
+    _ic13 = cx.comp.insts[20]
+    _ic14 = cx.comp.insts[21]
+    _ic15 = cx.comp.insts[22]
+    _ic16 = cx.comp.insts[23]
+    _ic17 = cx.comp.insts[24]
+    _ic18 = cx.comp.insts[26]
+    _ic19 = cx.comp.insts[27]
+    _ic20 = cx.comp.insts[28]
+    _ic21 = cx.comp.insts[29]
+    _ic22 = cx.comp.insts[30]
+    _ic23 = cx.comp.insts[31]
+    _ic24 = cx.comp.insts[32]
+    _ic25 = cx.comp.insts[33]
+    loaded = cx.loaded
+    fill!(loaded, false)
+    for _ in 1:8
+        km_coeff_gen6_yml(cx, cur, off, nxt, depth)
+        changed = false
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[1] || forced[1] != 0)   # X1[1] clear
+            forced[1] = zero(UInt64); fpres[1] = true; changed = true
+        end
+        if !loaded[1] && cprevf[1] == 1 && ((nv[24] >>> 0) & 0x1) == 0   # X1[1] derived clock fell
+            pv[1] = dprevf[1]
+            pv[2] = dprevf[2]
+            pv[3] = dprevf[3]
+            nxt[off + 2] = fire_seq_nxt(108, pv, _ic1.nslot, nxt[off + 2], _ic1.wids)
+            loaded[1] = true; changed = true
+        end
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[2] || forced[2] != 0)   # RG1[1] clear
+            forced[2] = zero(UInt64); fpres[2] = true; changed = true
+        end
+        if !loaded[2] && cprevf[2] == 1 && ((nv[19] >>> 1) & 0x1) == 0   # RG1[1] derived clock fell
+            pv[1] = dprevf[4]
+            pv[2] = dprevf[5]
+            pv[3] = dprevf[6]
+            nxt[off + 3] = fire_seq_nxt(108, pv, _ic2.nslot, nxt[off + 3], _ic2.wids)
+            loaded[2] = true; changed = true
+        end
+        if ((nv[24] >>> 0) & 0x1) != 0 && (!fpres[3] || forced[3] != 0)   # RG0[1] clear
+            forced[3] = zero(UInt64); fpres[3] = true; changed = true
+        end
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[4] || forced[4] != 0)   # RG2[1] clear
+            forced[4] = zero(UInt64); fpres[4] = true; changed = true
+        end
+        if !loaded[4] && cprevf[4] == 1 && ((nv[19] >>> 2) & 0x1) == 0   # RG2[1] derived clock fell
+            pv[1] = dprevf[10]
+            pv[2] = dprevf[11]
+            pv[3] = dprevf[12]
+            nxt[off + 5] = fire_seq_nxt(108, pv, _ic4.nslot, nxt[off + 5], _ic4.wids)
+            loaded[4] = true; changed = true
+        end
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[5] || forced[5] != 0)   # RG3[1] clear
+            forced[5] = zero(UInt64); fpres[5] = true; changed = true
+        end
+        if !loaded[5] && cprevf[5] == 1 && ((nv[19] >>> 3) & 0x1) == 0   # RG3[1] derived clock fell
+            pv[1] = dprevf[13]
+            pv[2] = dprevf[14]
+            pv[3] = dprevf[15]
+            nxt[off + 6] = fire_seq_nxt(108, pv, _ic5.nslot, nxt[off + 6], _ic5.wids)
+            loaded[5] = true; changed = true
+        end
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[6] || forced[6] != 0)   # RG5[1] clear
+            forced[6] = zero(UInt64); fpres[6] = true; changed = true
+        end
+        if !loaded[6] && cprevf[6] == 1 && ((nv[19] >>> 5) & 0x1) == 0   # RG5[1] derived clock fell
+            pv[1] = dprevf[16]
+            pv[2] = dprevf[17]
+            pv[3] = dprevf[18]
+            nxt[off + 7] = fire_seq_nxt(108, pv, _ic6.nslot, nxt[off + 7], _ic6.wids)
+            loaded[6] = true; changed = true
+        end
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[7] || forced[7] != 0)   # RG6[1] clear
+            forced[7] = zero(UInt64); fpres[7] = true; changed = true
+        end
+        if !loaded[7] && cprevf[7] == 1 && ((nv[19] >>> 6) & 0x1) == 0   # RG6[1] derived clock fell
+            pv[1] = dprevf[19]
+            pv[2] = dprevf[20]
+            pv[3] = dprevf[21]
+            nxt[off + 8] = fire_seq_nxt(108, pv, _ic7.nslot, nxt[off + 8], _ic7.wids)
+            loaded[7] = true; changed = true
+        end
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[8] || forced[8] != 0)   # RG7[1] clear
+            forced[8] = zero(UInt64); fpres[8] = true; changed = true
+        end
+        if !loaded[8] && cprevf[8] == 1 && ((nv[19] >>> 7) & 0x1) == 0   # RG7[1] derived clock fell
+            pv[1] = dprevf[22]
+            pv[2] = dprevf[23]
+            pv[3] = dprevf[24]
+            nxt[off + 9] = fire_seq_nxt(108, pv, _ic8.nslot, nxt[off + 9], _ic8.wids)
+            loaded[8] = true; changed = true
+        end
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[9] || forced[9] != 0)   # RG4[1] clear
+            forced[9] = zero(UInt64); fpres[9] = true; changed = true
+        end
+        if !loaded[9] && cprevf[9] == 1 && ((nv[19] >>> 4) & 0x1) == 0   # RG4[1] derived clock fell
+            pv[1] = dprevf[25]
+            pv[2] = dprevf[26]
+            pv[3] = dprevf[27]
+            nxt[off + 10] = fire_seq_nxt(108, pv, _ic9.nslot, nxt[off + 10], _ic9.wids)
+            loaded[9] = true; changed = true
+        end
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[10] || forced[10] != 0)   # RG9[1] clear
+            forced[10] = zero(UInt64); fpres[10] = true; changed = true
+        end
+        if !loaded[10] && cprevf[10] == 1 && ((nv[19] >>> 9) & 0x1) == 0   # RG9[1] derived clock fell
+            pv[1] = dprevf[28]
+            pv[2] = dprevf[29]
+            pv[3] = dprevf[30]
+            nxt[off + 11] = fire_seq_nxt(108, pv, _ic10.nslot, nxt[off + 11], _ic10.wids)
+            loaded[10] = true; changed = true
+        end
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[11] || forced[11] != 0)   # RG10[1] clear
+            forced[11] = zero(UInt64); fpres[11] = true; changed = true
+        end
+        if !loaded[11] && cprevf[11] == 1 && ((nv[19] >>> 10) & 0x1) == 0   # RG10[1] derived clock fell
+            pv[1] = dprevf[31]
+            pv[2] = dprevf[32]
+            pv[3] = dprevf[33]
+            nxt[off + 12] = fire_seq_nxt(108, pv, _ic11.nslot, nxt[off + 12], _ic11.wids)
+            loaded[11] = true; changed = true
+        end
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[12] || forced[12] != 0)   # RG11[1] clear
+            forced[12] = zero(UInt64); fpres[12] = true; changed = true
+        end
+        if !loaded[12] && cprevf[12] == 1 && ((nv[19] >>> 11) & 0x1) == 0   # RG11[1] derived clock fell
+            pv[1] = dprevf[34]
+            pv[2] = dprevf[35]
+            pv[3] = dprevf[36]
+            nxt[off + 13] = fire_seq_nxt(108, pv, _ic12.nslot, nxt[off + 13], _ic12.wids)
+            loaded[12] = true; changed = true
+        end
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[13] || forced[13] != 0)   # RG8[1] clear
+            forced[13] = zero(UInt64); fpres[13] = true; changed = true
+        end
+        if !loaded[13] && cprevf[13] == 1 && ((nv[19] >>> 8) & 0x1) == 0   # RG8[1] derived clock fell
+            pv[1] = dprevf[37]
+            pv[2] = dprevf[38]
+            pv[3] = dprevf[39]
+            nxt[off + 14] = fire_seq_nxt(108, pv, _ic13.nslot, nxt[off + 14], _ic13.wids)
+            loaded[13] = true; changed = true
+        end
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[14] || forced[14] != 0)   # RG13[1] clear
+            forced[14] = zero(UInt64); fpres[14] = true; changed = true
+        end
+        if !loaded[14] && cprevf[14] == 1 && ((nv[19] >>> 13) & 0x1) == 0   # RG13[1] derived clock fell
+            pv[1] = dprevf[40]
+            pv[2] = dprevf[41]
+            pv[3] = dprevf[42]
+            nxt[off + 15] = fire_seq_nxt(108, pv, _ic14.nslot, nxt[off + 15], _ic14.wids)
+            loaded[14] = true; changed = true
+        end
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[15] || forced[15] != 0)   # RG14[1] clear
+            forced[15] = zero(UInt64); fpres[15] = true; changed = true
+        end
+        if !loaded[15] && cprevf[15] == 1 && ((nv[19] >>> 14) & 0x1) == 0   # RG14[1] derived clock fell
+            pv[1] = dprevf[43]
+            pv[2] = dprevf[44]
+            pv[3] = dprevf[45]
+            nxt[off + 16] = fire_seq_nxt(108, pv, _ic15.nslot, nxt[off + 16], _ic15.wids)
+            loaded[15] = true; changed = true
+        end
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[16] || forced[16] != 0)   # RG15[1] clear
+            forced[16] = zero(UInt64); fpres[16] = true; changed = true
+        end
+        if !loaded[16] && cprevf[16] == 1 && ((nv[19] >>> 15) & 0x1) == 0   # RG15[1] derived clock fell
+            pv[1] = dprevf[46]
+            pv[2] = dprevf[47]
+            pv[3] = dprevf[48]
+            nxt[off + 17] = fire_seq_nxt(108, pv, _ic16.nslot, nxt[off + 17], _ic16.wids)
+            loaded[16] = true; changed = true
+        end
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[17] || forced[17] != 0)   # RG12[1] clear
+            forced[17] = zero(UInt64); fpres[17] = true; changed = true
+        end
+        if !loaded[17] && cprevf[17] == 1 && ((nv[19] >>> 12) & 0x1) == 0   # RG12[1] derived clock fell
+            pv[1] = dprevf[49]
+            pv[2] = dprevf[50]
+            pv[3] = dprevf[51]
+            nxt[off + 18] = fire_seq_nxt(108, pv, _ic17.nslot, nxt[off + 18], _ic17.wids)
+            loaded[17] = true; changed = true
+        end
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[18] || forced[18] != 0)   # D_0[1] clear
+            forced[18] = zero(UInt64); fpres[18] = true; changed = true
+        end
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[19] || forced[19] != 0)   # D_1[1] clear
+            forced[19] = zero(UInt64); fpres[19] = true; changed = true
+        end
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[20] || forced[20] != 0)   # D_2[1] clear
+            forced[20] = zero(UInt64); fpres[20] = true; changed = true
+        end
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[21] || forced[21] != 0)   # D_3[1] clear
+            forced[21] = zero(UInt64); fpres[21] = true; changed = true
+        end
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[22] || forced[22] != 0)   # D_4[1] clear
+            forced[22] = zero(UInt64); fpres[22] = true; changed = true
+        end
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[23] || forced[23] != 0)   # D_5[1] clear
+            forced[23] = zero(UInt64); fpres[23] = true; changed = true
+        end
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[24] || forced[24] != 0)   # D_6[1] clear
+            forced[24] = zero(UInt64); fpres[24] = true; changed = true
+        end
+        if ((nv[17] >>> 0) & 0x1) != 0 && (!fpres[25] || forced[25] != 0)   # D_7[1] clear
+            forced[25] = zero(UInt64); fpres[25] = true; changed = true
+        end
+        changed || break
+    end
+    cprevf[1] = ((nv[24] >>> 0) & 0x1)   # X1[1] frame
+    dprevf[1] = ((nv[17] >>> 0) & 0x1)
+    dprevf[2] = ((nv[13] >>> 0) & 0xfffff)
+    dprevf[3] = ((nv[24] >>> 0) & 0x1)
+    cprevf[2] = ((nv[19] >>> 1) & 0x1)   # RG1[1] frame
+    dprevf[4] = ((nv[17] >>> 0) & 0x1)
+    dprevf[5] = ((nv[23] >>> 0) & 0xffffff)
+    dprevf[6] = ((nv[19] >>> 1) & 0x1)
+    cprevf[3] = ((nv[10] >>> 0) & 0x1)   # RG0[1] frame
+    dprevf[7] = ((nv[24] >>> 0) & 0x1)
+    dprevf[8] = ((nv[23] >>> 0) & 0xffffff)
+    dprevf[9] = ((nv[10] >>> 0) & 0x1)
+    cprevf[4] = ((nv[19] >>> 2) & 0x1)   # RG2[1] frame
+    dprevf[10] = ((nv[17] >>> 0) & 0x1)
+    dprevf[11] = ((nv[23] >>> 0) & 0xffffff)
+    dprevf[12] = ((nv[19] >>> 2) & 0x1)
+    cprevf[5] = ((nv[19] >>> 3) & 0x1)   # RG3[1] frame
+    dprevf[13] = ((nv[17] >>> 0) & 0x1)
+    dprevf[14] = ((nv[23] >>> 0) & 0xffffff)
+    dprevf[15] = ((nv[19] >>> 3) & 0x1)
+    cprevf[6] = ((nv[19] >>> 5) & 0x1)   # RG5[1] frame
+    dprevf[16] = ((nv[17] >>> 0) & 0x1)
+    dprevf[17] = ((nv[23] >>> 0) & 0xffffff)
+    dprevf[18] = ((nv[19] >>> 5) & 0x1)
+    cprevf[7] = ((nv[19] >>> 6) & 0x1)   # RG6[1] frame
+    dprevf[19] = ((nv[17] >>> 0) & 0x1)
+    dprevf[20] = ((nv[23] >>> 0) & 0xffffff)
+    dprevf[21] = ((nv[19] >>> 6) & 0x1)
+    cprevf[8] = ((nv[19] >>> 7) & 0x1)   # RG7[1] frame
+    dprevf[22] = ((nv[17] >>> 0) & 0x1)
+    dprevf[23] = ((nv[23] >>> 0) & 0xffffff)
+    dprevf[24] = ((nv[19] >>> 7) & 0x1)
+    cprevf[9] = ((nv[19] >>> 4) & 0x1)   # RG4[1] frame
+    dprevf[25] = ((nv[17] >>> 0) & 0x1)
+    dprevf[26] = ((nv[23] >>> 0) & 0xffffff)
+    dprevf[27] = ((nv[19] >>> 4) & 0x1)
+    cprevf[10] = ((nv[19] >>> 9) & 0x1)   # RG9[1] frame
+    dprevf[28] = ((nv[17] >>> 0) & 0x1)
+    dprevf[29] = ((nv[23] >>> 0) & 0xffffff)
+    dprevf[30] = ((nv[19] >>> 9) & 0x1)
+    cprevf[11] = ((nv[19] >>> 10) & 0x1)   # RG10[1] frame
+    dprevf[31] = ((nv[17] >>> 0) & 0x1)
+    dprevf[32] = ((nv[23] >>> 0) & 0xffffff)
+    dprevf[33] = ((nv[19] >>> 10) & 0x1)
+    cprevf[12] = ((nv[19] >>> 11) & 0x1)   # RG11[1] frame
+    dprevf[34] = ((nv[17] >>> 0) & 0x1)
+    dprevf[35] = ((nv[23] >>> 0) & 0xffffff)
+    dprevf[36] = ((nv[19] >>> 11) & 0x1)
+    cprevf[13] = ((nv[19] >>> 8) & 0x1)   # RG8[1] frame
+    dprevf[37] = ((nv[17] >>> 0) & 0x1)
+    dprevf[38] = ((nv[23] >>> 0) & 0xffffff)
+    dprevf[39] = ((nv[19] >>> 8) & 0x1)
+    cprevf[14] = ((nv[19] >>> 13) & 0x1)   # RG13[1] frame
+    dprevf[40] = ((nv[17] >>> 0) & 0x1)
+    dprevf[41] = ((nv[23] >>> 0) & 0xffffff)
+    dprevf[42] = ((nv[19] >>> 13) & 0x1)
+    cprevf[15] = ((nv[19] >>> 14) & 0x1)   # RG14[1] frame
+    dprevf[43] = ((nv[17] >>> 0) & 0x1)
+    dprevf[44] = ((nv[23] >>> 0) & 0xffffff)
+    dprevf[45] = ((nv[19] >>> 14) & 0x1)
+    cprevf[16] = ((nv[19] >>> 15) & 0x1)   # RG15[1] frame
+    dprevf[46] = ((nv[17] >>> 0) & 0x1)
+    dprevf[47] = ((nv[23] >>> 0) & 0xffffff)
+    dprevf[48] = ((nv[19] >>> 15) & 0x1)
+    cprevf[17] = ((nv[19] >>> 12) & 0x1)   # RG12[1] frame
+    dprevf[49] = ((nv[17] >>> 0) & 0x1)
+    dprevf[50] = ((nv[23] >>> 0) & 0xffffff)
+    dprevf[51] = ((nv[19] >>> 12) & 0x1)
+    cprevf[18] = ((nv[11] >>> 0) & 0x1)   # D_0[1] frame
+    dprevf[52] = ((nv[17] >>> 0) & 0x1)
+    dprevf[53] = ((nv[19] >>> 7) & 0x1)
+    dprevf[54] = ((nv[11] >>> 0) & 0x1)
+    cprevf[19] = ((nv[11] >>> 0) & 0x1)   # D_1[1] frame
+    dprevf[55] = ((nv[17] >>> 0) & 0x1)
+    dprevf[56] = ((nv[19] >>> 8) & 0x1)
+    dprevf[57] = ((nv[11] >>> 0) & 0x1)
+    cprevf[20] = ((nv[11] >>> 0) & 0x1)   # D_2[1] frame
+    dprevf[58] = ((nv[17] >>> 0) & 0x1)
+    dprevf[59] = ((nv[19] >>> 9) & 0x1)
+    dprevf[60] = ((nv[11] >>> 0) & 0x1)
+    cprevf[21] = ((nv[11] >>> 0) & 0x1)   # D_3[1] frame
+    dprevf[61] = ((nv[17] >>> 0) & 0x1)
+    dprevf[62] = ((nv[19] >>> 10) & 0x1)
+    dprevf[63] = ((nv[11] >>> 0) & 0x1)
+    cprevf[22] = ((nv[11] >>> 0) & 0x1)   # D_4[1] frame
+    dprevf[64] = ((nv[17] >>> 0) & 0x1)
+    dprevf[65] = ((nv[19] >>> 11) & 0x1)
+    dprevf[66] = ((nv[11] >>> 0) & 0x1)
+    cprevf[23] = ((nv[11] >>> 0) & 0x1)   # D_5[1] frame
+    dprevf[67] = ((nv[17] >>> 0) & 0x1)
+    dprevf[68] = ((nv[19] >>> 12) & 0x1)
+    dprevf[69] = ((nv[11] >>> 0) & 0x1)
+    cprevf[24] = ((nv[11] >>> 0) & 0x1)   # D_6[1] frame
+    dprevf[70] = ((nv[17] >>> 0) & 0x1)
+    dprevf[71] = ((nv[19] >>> 13) & 0x1)
+    dprevf[72] = ((nv[11] >>> 0) & 0x1)
+    cprevf[25] = ((nv[11] >>> 0) & 0x1)   # D_7[1] frame
+    dprevf[73] = ((nv[17] >>> 0) & 0x1)
+    dprevf[74] = ((nv[19] >>> 14) & 0x1)
+    dprevf[75] = ((nv[11] >>> 0) & 0x1)
+    return nothing
+end
+function km_coeff_gen6_yml_final(cx::Ctx, off::Int, nxt::Vector{UInt64})
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    _ic1 = cx.comp.insts[7]
+    _ic2 = cx.comp.insts[9]
+    _ic3 = cx.comp.insts[10]
+    _ic4 = cx.comp.insts[11]
+    _ic5 = cx.comp.insts[12]
+    _ic6 = cx.comp.insts[13]
+    _ic7 = cx.comp.insts[14]
+    _ic8 = cx.comp.insts[15]
+    _ic9 = cx.comp.insts[16]
+    _ic10 = cx.comp.insts[17]
+    _ic11 = cx.comp.insts[18]
+    _ic12 = cx.comp.insts[19]
+    _ic13 = cx.comp.insts[20]
+    _ic14 = cx.comp.insts[21]
+    _ic15 = cx.comp.insts[22]
+    _ic16 = cx.comp.insts[23]
+    _ic17 = cx.comp.insts[24]
+    _ic18 = cx.comp.insts[26]
+    _ic19 = cx.comp.insts[27]
+    _ic20 = cx.comp.insts[28]
+    _ic21 = cx.comp.insts[29]
+    _ic22 = cx.comp.insts[30]
+    _ic23 = cx.comp.insts[31]
+    _ic24 = cx.comp.insts[32]
+    _ic25 = cx.comp.insts[33]
+    # X1[1]
+    nxt[off + 2] = fpres[1] ? forced[1] : nxt[off + 2]
+    nxt[off + 27] = cprevf[1]
+    nxt[off + 53] = dprevf[1]
+    nxt[off + 54] = dprevf[2]
+    nxt[off + 55] = dprevf[3]
+    # RG1[1]
+    nxt[off + 3] = fpres[2] ? forced[2] : nxt[off + 3]
+    nxt[off + 28] = cprevf[2]
+    nxt[off + 56] = dprevf[4]
+    nxt[off + 57] = dprevf[5]
+    nxt[off + 58] = dprevf[6]
+    # RG0[1]
+    pv[1] = ((nv[24] >>> 0) & 0x1)
+    pv[2] = ((nv[23] >>> 0) & 0xffffff)
+    pv[3] = ((nv[10] >>> 0) & 0x1)
+    nxt[off + 4] = fire_seq_nxt(108, pv, _ic3.nslot, fpres[3] ? forced[3] : nxt[off + 4], _ic3.wids)
+    # RG2[1]
+    nxt[off + 5] = fpres[4] ? forced[4] : nxt[off + 5]
+    nxt[off + 30] = cprevf[4]
+    nxt[off + 62] = dprevf[10]
+    nxt[off + 63] = dprevf[11]
+    nxt[off + 64] = dprevf[12]
+    # RG3[1]
+    nxt[off + 6] = fpres[5] ? forced[5] : nxt[off + 6]
+    nxt[off + 31] = cprevf[5]
+    nxt[off + 65] = dprevf[13]
+    nxt[off + 66] = dprevf[14]
+    nxt[off + 67] = dprevf[15]
+    # RG5[1]
+    nxt[off + 7] = fpres[6] ? forced[6] : nxt[off + 7]
+    nxt[off + 32] = cprevf[6]
+    nxt[off + 68] = dprevf[16]
+    nxt[off + 69] = dprevf[17]
+    nxt[off + 70] = dprevf[18]
+    # RG6[1]
+    nxt[off + 8] = fpres[7] ? forced[7] : nxt[off + 8]
+    nxt[off + 33] = cprevf[7]
+    nxt[off + 71] = dprevf[19]
+    nxt[off + 72] = dprevf[20]
+    nxt[off + 73] = dprevf[21]
+    # RG7[1]
+    nxt[off + 9] = fpres[8] ? forced[8] : nxt[off + 9]
+    nxt[off + 34] = cprevf[8]
+    nxt[off + 74] = dprevf[22]
+    nxt[off + 75] = dprevf[23]
+    nxt[off + 76] = dprevf[24]
+    # RG4[1]
+    nxt[off + 10] = fpres[9] ? forced[9] : nxt[off + 10]
+    nxt[off + 35] = cprevf[9]
+    nxt[off + 77] = dprevf[25]
+    nxt[off + 78] = dprevf[26]
+    nxt[off + 79] = dprevf[27]
+    # RG9[1]
+    nxt[off + 11] = fpres[10] ? forced[10] : nxt[off + 11]
+    nxt[off + 36] = cprevf[10]
+    nxt[off + 80] = dprevf[28]
+    nxt[off + 81] = dprevf[29]
+    nxt[off + 82] = dprevf[30]
+    # RG10[1]
+    nxt[off + 12] = fpres[11] ? forced[11] : nxt[off + 12]
+    nxt[off + 37] = cprevf[11]
+    nxt[off + 83] = dprevf[31]
+    nxt[off + 84] = dprevf[32]
+    nxt[off + 85] = dprevf[33]
+    # RG11[1]
+    nxt[off + 13] = fpres[12] ? forced[12] : nxt[off + 13]
+    nxt[off + 38] = cprevf[12]
+    nxt[off + 86] = dprevf[34]
+    nxt[off + 87] = dprevf[35]
+    nxt[off + 88] = dprevf[36]
+    # RG8[1]
+    nxt[off + 14] = fpres[13] ? forced[13] : nxt[off + 14]
+    nxt[off + 39] = cprevf[13]
+    nxt[off + 89] = dprevf[37]
+    nxt[off + 90] = dprevf[38]
+    nxt[off + 91] = dprevf[39]
+    # RG13[1]
+    nxt[off + 15] = fpres[14] ? forced[14] : nxt[off + 15]
+    nxt[off + 40] = cprevf[14]
+    nxt[off + 92] = dprevf[40]
+    nxt[off + 93] = dprevf[41]
+    nxt[off + 94] = dprevf[42]
+    # RG14[1]
+    nxt[off + 16] = fpres[15] ? forced[15] : nxt[off + 16]
+    nxt[off + 41] = cprevf[15]
+    nxt[off + 95] = dprevf[43]
+    nxt[off + 96] = dprevf[44]
+    nxt[off + 97] = dprevf[45]
+    # RG15[1]
+    nxt[off + 17] = fpres[16] ? forced[16] : nxt[off + 17]
+    nxt[off + 42] = cprevf[16]
+    nxt[off + 98] = dprevf[46]
+    nxt[off + 99] = dprevf[47]
+    nxt[off + 100] = dprevf[48]
+    # RG12[1]
+    nxt[off + 18] = fpres[17] ? forced[17] : nxt[off + 18]
+    nxt[off + 43] = cprevf[17]
+    nxt[off + 101] = dprevf[49]
+    nxt[off + 102] = dprevf[50]
+    nxt[off + 103] = dprevf[51]
+    # D_0[1]
+    nxt[off + 19] = fpres[18] ? forced[18] : nxt[off + 19]
+    # D_1[1]
+    nxt[off + 20] = fpres[19] ? forced[19] : nxt[off + 20]
+    # D_2[1]
+    nxt[off + 21] = fpres[20] ? forced[20] : nxt[off + 21]
+    # D_3[1]
+    nxt[off + 22] = fpres[21] ? forced[21] : nxt[off + 22]
+    # D_4[1]
+    nxt[off + 23] = fpres[22] ? forced[22] : nxt[off + 23]
+    # D_5[1]
+    nxt[off + 24] = fpres[23] ? forced[23] : nxt[off + 24]
+    # D_6[1]
+    nxt[off + 25] = fpres[24] ? forced[24] : nxt[off + 25]
+    # D_7[1]
+    nxt[off + 26] = fpres[25] ? forced[25] : nxt[off + 26]
+    return nothing
+end
+_gen_reg_settle!(FPK("f2af7302ba99c51c"), km_coeff_gen6_yml_settle, km_coeff_gen6_yml_final)
 
 # ---- level: km_dvdr4.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_fltr3.yml)  fingerprint 92d98d61ff3c2c42
 function km_dvdr4_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
@@ -485,6 +991,73 @@ function km_dvdr4_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64
         nv[12] = (nv[12] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
 end
 _gen_reg!(FPK("92d98d61ff3c2c42"), km_dvdr4_yml)
+function km_dvdr4_yml_settle(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    _ic1 = cx.comp.insts[6]
+    _ic2 = cx.comp.insts[7]
+    _ic3 = cx.comp.insts[9]
+    _ic4 = cx.comp.insts[12]
+    loaded = cx.loaded
+    fill!(loaded, false)
+    for _ in 1:8
+        km_dvdr4_yml(cx, cur, off, nxt, depth)
+        changed = false
+        if ((nv[4] >>> 0) & 0x1) != 0 && (!fpres[1] || forced[1] != 0)   # D0[1] clear
+            forced[1] = zero(UInt64); fpres[1] = true; changed = true
+        end
+        if ((nv[4] >>> 0) & 0x1) != 0 && (!fpres[2] || forced[2] != 0)   # T1[1] clear
+            forced[2] = zero(UInt64); fpres[2] = true; changed = true
+        end
+        if ((nv[4] >>> 0) & 0x1) != 0 && (!fpres[3] || forced[3] != 0)   # T2[1] clear
+            forced[3] = zero(UInt64); fpres[3] = true; changed = true
+        end
+        if ((nv[4] >>> 0) & 0x1) != 0 && (!fpres[4] || forced[4] != 0)   # T3[1] clear
+            forced[4] = zero(UInt64); fpres[4] = true; changed = true
+        end
+        changed || break
+    end
+    cprevf[1] = ((nv[2] >>> 0) & 0x1)   # D0[1] frame
+    dprevf[1] = ((nv[4] >>> 0) & 0x1)
+    dprevf[2] = ((nv[9] >>> 0) & 0x1)
+    dprevf[3] = ((nv[2] >>> 0) & 0x1)
+    return nothing
+end
+function km_dvdr4_yml_final(cx::Ctx, off::Int, nxt::Vector{UInt64})
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    _ic1 = cx.comp.insts[6]
+    _ic2 = cx.comp.insts[7]
+    _ic3 = cx.comp.insts[9]
+    _ic4 = cx.comp.insts[12]
+    # D0[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[9] >>> 0) & 0x1)
+    pv[3] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 2] = fire_seq_nxt(102, pv, _ic1.nslot, fpres[1] ? forced[1] : nxt[off + 2], _ic1.wids)
+    # T1[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[9] >>> 0) & 0x1)
+    nxt[off + 3] = fire_seq_nxt(107, pv, _ic2.nslot, fpres[2] ? forced[2] : nxt[off + 3], _ic2.wids)
+    # T2[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[11] >>> 0) & 0x1)
+    nxt[off + 4] = fire_seq_nxt(107, pv, _ic3.nslot, fpres[3] ? forced[3] : nxt[off + 4], _ic3.wids)
+    # T3[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[12] >>> 0) & 0x1)
+    nxt[off + 5] = fire_seq_nxt(107, pv, _ic4.nslot, fpres[4] ? forced[4] : nxt[off + 5], _ic4.wids)
+    return nothing
+end
+_gen_reg_settle!(FPK("92d98d61ff3c2c42"), km_dvdr4_yml_settle, km_dvdr4_yml_final)
 
 # ---- level: cmplx_fltr_core3.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_fltr3.yml)  fingerprint 78834ef26ca243e
 function cmplx_fltr_core3_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
@@ -676,6 +1249,32 @@ function cmplx_fltr_core3_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vecto
         copysg_seg!(nv, sub.netval, 21, 0, 25, 0, 20)
 end
 _gen_reg!(FPK("78834ef26ca243e"), cmplx_fltr_core3_yml)
+function cmplx_fltr_core3_yml_settle(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    loaded = cx.loaded
+    fill!(loaded, false)
+    for _ in 1:8
+        cmplx_fltr_core3_yml(cx, cur, off, nxt, depth)
+        changed = false
+        changed || break
+    end
+    return nothing
+end
+function cmplx_fltr_core3_yml_final(cx::Ctx, off::Int, nxt::Vector{UInt64})
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    return nothing
+end
+_gen_reg_settle!(FPK("78834ef26ca243e"), cmplx_fltr_core3_yml_settle, cmplx_fltr_core3_yml_final)
 
 # ---- level: cmplx_reg2.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_fltr3.yml)  fingerprint d94ea9ef1aa536b9
 function cmplx_reg2_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
@@ -793,6 +1392,70 @@ function cmplx_reg2_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt
         copysg_seg!(nv, sub.netval, 16, 0, 7, 0, 1)
 end
 _gen_reg!(FPK("d94ea9ef1aa536b9"), cmplx_reg2_yml)
+function cmplx_reg2_yml_settle(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    _ic1 = cx.comp.insts[4]
+    _ic2 = cx.comp.insts[5]
+    loaded = cx.loaded
+    fill!(loaded, false)
+    for _ in 1:8
+        cmplx_reg2_yml(cx, cur, off, nxt, depth)
+        changed = false
+        if ((nv[3] >>> 0) & 0x1) != 0   # REGR[1] async load
+            _lv = ((nv[26] >>> 0) & 0xfffff)
+            if !fpres[1] || forced[1] != _lv
+                forced[1] = _lv; fpres[1] = true; changed = true
+            end
+        end
+        if ((nv[3] >>> 0) & 0x1) != 0   # REGQ[1] async load
+            _lv = ((nv[26] >>> 0) & 0xfffff)
+            if !fpres[2] || forced[2] != _lv
+                forced[2] = _lv; fpres[2] = true; changed = true
+            end
+        end
+        changed || break
+    end
+    cprevf[1] = ((nv[2] >>> 0) & 0x1)   # REGR[1] frame
+    dprevf[1] = ((nv[3] >>> 0) & 0x1)
+    dprevf[2] = ((nv[26] >>> 0) & 0xfffff)
+    dprevf[3] = ((nv[5] >>> 3) & 0xfffff)
+    dprevf[4] = ((nv[2] >>> 0) & 0x1)
+    cprevf[2] = ((nv[2] >>> 0) & 0x1)   # REGQ[1] frame
+    dprevf[5] = ((nv[3] >>> 0) & 0x1)
+    dprevf[6] = ((nv[26] >>> 0) & 0xfffff)
+    dprevf[7] = ((nv[4] >>> 3) & 0xfffff)
+    dprevf[8] = ((nv[2] >>> 0) & 0x1)
+    return nothing
+end
+function cmplx_reg2_yml_final(cx::Ctx, off::Int, nxt::Vector{UInt64})
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    _ic1 = cx.comp.insts[4]
+    _ic2 = cx.comp.insts[5]
+    # REGR[1]
+    pv[1] = ((nv[3] >>> 0) & 0x1)
+    pv[2] = ((nv[26] >>> 0) & 0xfffff)
+    pv[3] = ((nv[5] >>> 3) & 0xfffff)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 2] = fire_seq_nxt(103, pv, _ic1.nslot, fpres[1] ? forced[1] : nxt[off + 2], _ic1.wids)
+    # REGQ[1]
+    pv[1] = ((nv[3] >>> 0) & 0x1)
+    pv[2] = ((nv[26] >>> 0) & 0xfffff)
+    pv[3] = ((nv[4] >>> 3) & 0xfffff)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 3] = fire_seq_nxt(103, pv, _ic2.nslot, fpres[2] ? forced[2] : nxt[off + 3], _ic2.wids)
+    return nothing
+end
+_gen_reg_settle!(FPK("d94ea9ef1aa536b9"), cmplx_reg2_yml_settle, cmplx_reg2_yml_final)
 
 # ---- level: km_cmplx_mult4.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_fltr3.yml)  fingerprint 15a798401fafa677
 function km_cmplx_mult4_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
@@ -981,6 +1644,32 @@ function km_cmplx_mult4_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{
         nv[15] = (nv[15] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
 end
 _gen_reg!(FPK("15a798401fafa677"), km_cmplx_mult4_yml)
+function km_cmplx_mult4_yml_settle(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    loaded = cx.loaded
+    fill!(loaded, false)
+    for _ in 1:8
+        km_cmplx_mult4_yml(cx, cur, off, nxt, depth)
+        changed = false
+        changed || break
+    end
+    return nothing
+end
+function km_cmplx_mult4_yml_final(cx::Ctx, off::Int, nxt::Vector{UInt64})
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    return nothing
+end
+_gen_reg_settle!(FPK("15a798401fafa677"), km_cmplx_mult4_yml_settle, km_cmplx_mult4_yml_final)
 
 # ---- level: km_cs_mult3.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_fltr3.yml)  fingerprint 7e914eb586afdd99
 function km_cs_mult3_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
@@ -1075,6 +1764,32 @@ function km_cs_mult3_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UIn
         nv[17] = (nv[17] & 0xfffffffffffffffe) | (((ov[1] >>> 24) & 0x1) << 0)
 end
 _gen_reg!(FPK("7e914eb586afdd99"), km_cs_mult3_yml)
+function km_cs_mult3_yml_settle(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    loaded = cx.loaded
+    fill!(loaded, false)
+    for _ in 1:8
+        km_cs_mult3_yml(cx, cur, off, nxt, depth)
+        changed = false
+        changed || break
+    end
+    return nothing
+end
+function km_cs_mult3_yml_final(cx::Ctx, off::Int, nxt::Vector{UInt64})
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    return nothing
+end
+_gen_reg_settle!(FPK("7e914eb586afdd99"), km_cs_mult3_yml_settle, km_cs_mult3_yml_final)
 
 # ---- level: km_coeff_mux3.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_fltr3.yml)  fingerprint 4c638b599797fdd2
 function km_coeff_mux3_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
@@ -2674,6 +3389,32 @@ function km_coeff_mux3_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{U
         nv[13] = (nv[13] & 0xffffffffff7fffff) | (((ov[1] >>> 0) & 0x1) << 23)
 end
 _gen_reg!(FPK("4c638b599797fdd2"), km_coeff_mux3_yml)
+function km_coeff_mux3_yml_settle(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    loaded = cx.loaded
+    fill!(loaded, false)
+    for _ in 1:8
+        km_coeff_mux3_yml(cx, cur, off, nxt, depth)
+        changed = false
+        changed || break
+    end
+    return nothing
+end
+function km_coeff_mux3_yml_final(cx::Ctx, off::Int, nxt::Vector{UInt64})
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    return nothing
+end
+_gen_reg_settle!(FPK("4c638b599797fdd2"), km_coeff_mux3_yml_settle, km_coeff_mux3_yml_final)
 
 # ---- level: cx_csa2mc2.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_fltr3.yml)  fingerprint cd90fdf4a25bb87f
 function cx_csa2mc2_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
@@ -2776,6 +3517,32 @@ function cx_csa2mc2_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt
         nv[25] = (nv[25] & 0xfffffffffff00000) | (((ov[1] >>> 0) & 0xfffff) << 0)
 end
 _gen_reg!(FPK("cd90fdf4a25bb87f"), cx_csa2mc2_yml)
+function cx_csa2mc2_yml_settle(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    loaded = cx.loaded
+    fill!(loaded, false)
+    for _ in 1:8
+        cx_csa2mc2_yml(cx, cur, off, nxt, depth)
+        changed = false
+        changed || break
+    end
+    return nothing
+end
+function cx_csa2mc2_yml_final(cx::Ctx, off::Int, nxt::Vector{UInt64})
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    return nothing
+end
+_gen_reg_settle!(FPK("cd90fdf4a25bb87f"), cx_csa2mc2_yml_settle, cx_csa2mc2_yml_final)
 
 # ---- level: cx_csadd2.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_fltr3.yml)  fingerprint 5c6d55e0bc134da9
 function cx_csadd2_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
@@ -2854,6 +3621,32 @@ function cx_csadd2_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt6
         nv[17] = (nv[17] & 0xfffffffffff00000) | (((ov[1] >>> 0) & 0xfffff) << 0)
 end
 _gen_reg!(FPK("5c6d55e0bc134da9"), cx_csadd2_yml)
+function cx_csadd2_yml_settle(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    loaded = cx.loaded
+    fill!(loaded, false)
+    for _ in 1:8
+        cx_csadd2_yml(cx, cur, off, nxt, depth)
+        changed = false
+        changed || break
+    end
+    return nothing
+end
+function cx_csadd2_yml_final(cx::Ctx, off::Int, nxt::Vector{UInt64})
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    return nothing
+end
+_gen_reg_settle!(FPK("5c6d55e0bc134da9"), cx_csadd2_yml_settle, cx_csadd2_yml_final)
 
 # ---- level: cx_csa2m2.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_fltr3.yml)  fingerprint 67074f452c92039b
 function cx_csa2m2_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
@@ -2932,6 +3725,32 @@ function cx_csa2m2_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt6
         nv[17] = (nv[17] & 0xfffffffffff00000) | (((ov[1] >>> 0) & 0xfffff) << 0)
 end
 _gen_reg!(FPK("67074f452c92039b"), cx_csa2m2_yml)
+function cx_csa2m2_yml_settle(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    loaded = cx.loaded
+    fill!(loaded, false)
+    for _ in 1:8
+        cx_csa2m2_yml(cx, cur, off, nxt, depth)
+        changed = false
+        changed || break
+    end
+    return nothing
+end
+function cx_csa2m2_yml_final(cx::Ctx, off::Int, nxt::Vector{UInt64})
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    return nothing
+end
+_gen_reg_settle!(FPK("67074f452c92039b"), cx_csa2m2_yml_settle, cx_csa2m2_yml_final)
 
 # ======== /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_fltr3e.yml ========
 
@@ -3002,6 +3821,32 @@ function cmplx_fltr3e_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UI
         copysg_seg!(nv, sub.netval, 16, 0, 10, 0, 64)
 end
 _gen_reg!(FPK("4a245354e0988302"), cmplx_fltr3e_yml)
+function cmplx_fltr3e_yml_settle(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    loaded = cx.loaded
+    fill!(loaded, false)
+    for _ in 1:8
+        cmplx_fltr3e_yml(cx, cur, off, nxt, depth)
+        changed = false
+        changed || break
+    end
+    return nothing
+end
+function cmplx_fltr3e_yml_final(cx::Ctx, off::Int, nxt::Vector{UInt64})
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    return nothing
+end
+_gen_reg_settle!(FPK("4a245354e0988302"), cmplx_fltr3e_yml_settle, cmplx_fltr3e_yml_final)
 
 # ---- level: km_coeff_gen5.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_fltr3e.yml)  fingerprint e91269aa7c5e15f6
 function km_coeff_gen5_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
@@ -3436,6 +4281,378 @@ function km_coeff_gen5_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{U
         nv[2] = (nv[2] & 0xfffffffffffffff7) | (((ov[1] >>> 0) & 0x1) << 3)
 end
 _gen_reg!(FPK("e91269aa7c5e15f6"), km_coeff_gen5_yml)
+function km_coeff_gen5_yml_settle(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    _ic1 = cx.comp.insts[12]
+    _ic2 = cx.comp.insts[14]
+    _ic3 = cx.comp.insts[15]
+    _ic4 = cx.comp.insts[16]
+    _ic5 = cx.comp.insts[17]
+    _ic6 = cx.comp.insts[18]
+    _ic7 = cx.comp.insts[19]
+    _ic8 = cx.comp.insts[20]
+    _ic9 = cx.comp.insts[21]
+    _ic10 = cx.comp.insts[22]
+    _ic11 = cx.comp.insts[23]
+    _ic12 = cx.comp.insts[24]
+    _ic13 = cx.comp.insts[25]
+    _ic14 = cx.comp.insts[26]
+    _ic15 = cx.comp.insts[27]
+    _ic16 = cx.comp.insts[28]
+    loaded = cx.loaded
+    fill!(loaded, false)
+    for _ in 1:8
+        km_coeff_gen5_yml(cx, cur, off, nxt, depth)
+        changed = false
+        if ((nv[25] >>> 0) & 0x1) != 0 && (!fpres[1] || forced[1] != 0)   # X2[1] clear
+            forced[1] = zero(UInt64); fpres[1] = true; changed = true
+        end
+        if ((nv[25] >>> 0) & 0x1) != 0 && (!fpres[2] || forced[2] != 0)   # R1[1] clear
+            forced[2] = zero(UInt64); fpres[2] = true; changed = true
+        end
+        if !loaded[2] && cprevf[2] == 1 && ((nv[2] >>> 0) & 0x1) == 0   # R1[1] derived clock fell
+            pv[1] = dprevf[5]
+            pv[2] = dprevf[6]
+            pv[3] = dprevf[7]
+            nxt[off + 3] = fire_seq_nxt(104, pv, _ic2.nslot, nxt[off + 3], _ic2.wids)
+            loaded[2] = true; changed = true
+        end
+        if ((nv[25] >>> 0) & 0x1) != 0 && (!fpres[3] || forced[3] != 0)   # R2[1] clear
+            forced[3] = zero(UInt64); fpres[3] = true; changed = true
+        end
+        if !loaded[3] && cprevf[3] == 1 && ((nv[2] >>> 0) & 0x1) == 0   # R2[1] derived clock fell
+            pv[1] = dprevf[8]
+            pv[2] = dprevf[9]
+            pv[3] = dprevf[10]
+            nxt[off + 4] = fire_seq_nxt(104, pv, _ic3.nslot, nxt[off + 4], _ic3.wids)
+            loaded[3] = true; changed = true
+        end
+        if ((nv[25] >>> 0) & 0x1) != 0 && (!fpres[4] || forced[4] != 0)   # R3[1] clear
+            forced[4] = zero(UInt64); fpres[4] = true; changed = true
+        end
+        if !loaded[4] && cprevf[4] == 1 && ((nv[2] >>> 0) & 0x1) == 0   # R3[1] derived clock fell
+            pv[1] = dprevf[11]
+            pv[2] = dprevf[12]
+            pv[3] = dprevf[13]
+            nxt[off + 5] = fire_seq_nxt(104, pv, _ic4.nslot, nxt[off + 5], _ic4.wids)
+            loaded[4] = true; changed = true
+        end
+        if ((nv[25] >>> 0) & 0x1) != 0 && (!fpres[5] || forced[5] != 0)   # R4[1] clear
+            forced[5] = zero(UInt64); fpres[5] = true; changed = true
+        end
+        if !loaded[5] && cprevf[5] == 1 && ((nv[2] >>> 0) & 0x1) == 0   # R4[1] derived clock fell
+            pv[1] = dprevf[14]
+            pv[2] = dprevf[15]
+            pv[3] = dprevf[16]
+            nxt[off + 6] = fire_seq_nxt(104, pv, _ic5.nslot, nxt[off + 6], _ic5.wids)
+            loaded[5] = true; changed = true
+        end
+        if ((nv[25] >>> 0) & 0x1) != 0 && (!fpres[6] || forced[6] != 0)   # R5[1] clear
+            forced[6] = zero(UInt64); fpres[6] = true; changed = true
+        end
+        if !loaded[6] && cprevf[6] == 1 && ((nv[2] >>> 1) & 0x1) == 0   # R5[1] derived clock fell
+            pv[1] = dprevf[17]
+            pv[2] = dprevf[18]
+            pv[3] = dprevf[19]
+            nxt[off + 7] = fire_seq_nxt(104, pv, _ic6.nslot, nxt[off + 7], _ic6.wids)
+            loaded[6] = true; changed = true
+        end
+        if ((nv[25] >>> 0) & 0x1) != 0 && (!fpres[7] || forced[7] != 0)   # R6[1] clear
+            forced[7] = zero(UInt64); fpres[7] = true; changed = true
+        end
+        if !loaded[7] && cprevf[7] == 1 && ((nv[2] >>> 1) & 0x1) == 0   # R6[1] derived clock fell
+            pv[1] = dprevf[20]
+            pv[2] = dprevf[21]
+            pv[3] = dprevf[22]
+            nxt[off + 8] = fire_seq_nxt(104, pv, _ic7.nslot, nxt[off + 8], _ic7.wids)
+            loaded[7] = true; changed = true
+        end
+        if ((nv[25] >>> 0) & 0x1) != 0 && (!fpres[8] || forced[8] != 0)   # R7[1] clear
+            forced[8] = zero(UInt64); fpres[8] = true; changed = true
+        end
+        if !loaded[8] && cprevf[8] == 1 && ((nv[2] >>> 1) & 0x1) == 0   # R7[1] derived clock fell
+            pv[1] = dprevf[23]
+            pv[2] = dprevf[24]
+            pv[3] = dprevf[25]
+            nxt[off + 9] = fire_seq_nxt(104, pv, _ic8.nslot, nxt[off + 9], _ic8.wids)
+            loaded[8] = true; changed = true
+        end
+        if ((nv[25] >>> 0) & 0x1) != 0 && (!fpres[9] || forced[9] != 0)   # R8[1] clear
+            forced[9] = zero(UInt64); fpres[9] = true; changed = true
+        end
+        if !loaded[9] && cprevf[9] == 1 && ((nv[2] >>> 1) & 0x1) == 0   # R8[1] derived clock fell
+            pv[1] = dprevf[26]
+            pv[2] = dprevf[27]
+            pv[3] = dprevf[28]
+            nxt[off + 10] = fire_seq_nxt(104, pv, _ic9.nslot, nxt[off + 10], _ic9.wids)
+            loaded[9] = true; changed = true
+        end
+        if ((nv[25] >>> 0) & 0x1) != 0 && (!fpres[10] || forced[10] != 0)   # R9[1] clear
+            forced[10] = zero(UInt64); fpres[10] = true; changed = true
+        end
+        if !loaded[10] && cprevf[10] == 1 && ((nv[2] >>> 2) & 0x1) == 0   # R9[1] derived clock fell
+            pv[1] = dprevf[29]
+            pv[2] = dprevf[30]
+            pv[3] = dprevf[31]
+            nxt[off + 11] = fire_seq_nxt(104, pv, _ic10.nslot, nxt[off + 11], _ic10.wids)
+            loaded[10] = true; changed = true
+        end
+        if ((nv[25] >>> 0) & 0x1) != 0 && (!fpres[11] || forced[11] != 0)   # R10[1] clear
+            forced[11] = zero(UInt64); fpres[11] = true; changed = true
+        end
+        if !loaded[11] && cprevf[11] == 1 && ((nv[2] >>> 2) & 0x1) == 0   # R10[1] derived clock fell
+            pv[1] = dprevf[32]
+            pv[2] = dprevf[33]
+            pv[3] = dprevf[34]
+            nxt[off + 12] = fire_seq_nxt(104, pv, _ic11.nslot, nxt[off + 12], _ic11.wids)
+            loaded[11] = true; changed = true
+        end
+        if ((nv[25] >>> 0) & 0x1) != 0 && (!fpres[12] || forced[12] != 0)   # R11[1] clear
+            forced[12] = zero(UInt64); fpres[12] = true; changed = true
+        end
+        if !loaded[12] && cprevf[12] == 1 && ((nv[2] >>> 2) & 0x1) == 0   # R11[1] derived clock fell
+            pv[1] = dprevf[35]
+            pv[2] = dprevf[36]
+            pv[3] = dprevf[37]
+            nxt[off + 13] = fire_seq_nxt(104, pv, _ic12.nslot, nxt[off + 13], _ic12.wids)
+            loaded[12] = true; changed = true
+        end
+        if ((nv[25] >>> 0) & 0x1) != 0 && (!fpres[13] || forced[13] != 0)   # R12[1] clear
+            forced[13] = zero(UInt64); fpres[13] = true; changed = true
+        end
+        if !loaded[13] && cprevf[13] == 1 && ((nv[2] >>> 2) & 0x1) == 0   # R12[1] derived clock fell
+            pv[1] = dprevf[38]
+            pv[2] = dprevf[39]
+            pv[3] = dprevf[40]
+            nxt[off + 14] = fire_seq_nxt(104, pv, _ic13.nslot, nxt[off + 14], _ic13.wids)
+            loaded[13] = true; changed = true
+        end
+        if ((nv[25] >>> 0) & 0x1) != 0 && (!fpres[14] || forced[14] != 0)   # R13[1] clear
+            forced[14] = zero(UInt64); fpres[14] = true; changed = true
+        end
+        if !loaded[14] && cprevf[14] == 1 && ((nv[2] >>> 3) & 0x1) == 0   # R13[1] derived clock fell
+            pv[1] = dprevf[41]
+            pv[2] = dprevf[42]
+            pv[3] = dprevf[43]
+            nxt[off + 15] = fire_seq_nxt(104, pv, _ic14.nslot, nxt[off + 15], _ic14.wids)
+            loaded[14] = true; changed = true
+        end
+        if ((nv[25] >>> 0) & 0x1) != 0 && (!fpres[15] || forced[15] != 0)   # R14[1] clear
+            forced[15] = zero(UInt64); fpres[15] = true; changed = true
+        end
+        if !loaded[15] && cprevf[15] == 1 && ((nv[2] >>> 3) & 0x1) == 0   # R14[1] derived clock fell
+            pv[1] = dprevf[44]
+            pv[2] = dprevf[45]
+            pv[3] = dprevf[46]
+            nxt[off + 16] = fire_seq_nxt(104, pv, _ic15.nslot, nxt[off + 16], _ic15.wids)
+            loaded[15] = true; changed = true
+        end
+        if ((nv[25] >>> 0) & 0x1) != 0 && (!fpres[16] || forced[16] != 0)   # R15[1] clear
+            forced[16] = zero(UInt64); fpres[16] = true; changed = true
+        end
+        if !loaded[16] && cprevf[16] == 1 && ((nv[2] >>> 3) & 0x1) == 0   # R15[1] derived clock fell
+            pv[1] = dprevf[47]
+            pv[2] = dprevf[48]
+            pv[3] = dprevf[49]
+            nxt[off + 17] = fire_seq_nxt(104, pv, _ic16.nslot, nxt[off + 17], _ic16.wids)
+            loaded[16] = true; changed = true
+        end
+        changed || break
+    end
+    cprevf[1] = ((nv[1] >>> 0) & 0x1)   # X2[1] frame
+    dprevf[1] = ((nv[25] >>> 0) & 0x1)
+    dprevf[2] = ((nv[43] >>> 0) & 0x1)
+    dprevf[3] = ((nv[41] >>> 0) & 0x1)
+    dprevf[4] = ((nv[1] >>> 0) & 0x1)
+    cprevf[2] = ((nv[2] >>> 0) & 0x1)   # R1[1] frame
+    dprevf[5] = ((nv[25] >>> 0) & 0x1)
+    dprevf[6] = ((nv[10] >>> 0) & 0xfffff) | (((nv[10] >>> 19) & 0x1) << 20) | (((nv[10] >>> 19) & 0x1) << 21) | (((nv[10] >>> 19) & 0x1) << 22) | (((nv[10] >>> 19) & 0x1) << 23)
+    dprevf[7] = ((nv[2] >>> 0) & 0x1)
+    cprevf[3] = ((nv[2] >>> 0) & 0x1)   # R2[1] frame
+    dprevf[8] = ((nv[25] >>> 0) & 0x1)
+    dprevf[9] = zero(UInt64) | (((nv[10] >>> 0) & 0xfffff) << 1) | (((nv[10] >>> 19) & 0x1) << 21) | (((nv[10] >>> 19) & 0x1) << 22) | (((nv[10] >>> 19) & 0x1) << 23)
+    dprevf[10] = ((nv[2] >>> 0) & 0x1)
+    cprevf[4] = ((nv[2] >>> 0) & 0x1)   # R3[1] frame
+    dprevf[11] = ((nv[25] >>> 0) & 0x1)
+    dprevf[12] = ((nv[37] >>> 0) & 0xffffff)
+    dprevf[13] = ((nv[2] >>> 0) & 0x1)
+    cprevf[5] = ((nv[2] >>> 0) & 0x1)   # R4[1] frame
+    dprevf[14] = ((nv[25] >>> 0) & 0x1)
+    dprevf[15] = zero(UInt64) | (zero(UInt64) << 1) | (((nv[10] >>> 0) & 0xfffff) << 2) | (((nv[10] >>> 19) & 0x1) << 22) | (((nv[10] >>> 19) & 0x1) << 23)
+    dprevf[16] = ((nv[2] >>> 0) & 0x1)
+    cprevf[6] = ((nv[2] >>> 1) & 0x1)   # R5[1] frame
+    dprevf[17] = ((nv[25] >>> 0) & 0x1)
+    dprevf[18] = ((nv[38] >>> 0) & 0xffffff)
+    dprevf[19] = ((nv[2] >>> 1) & 0x1)
+    cprevf[7] = ((nv[2] >>> 1) & 0x1)   # R6[1] frame
+    dprevf[20] = ((nv[25] >>> 0) & 0x1)
+    dprevf[21] = zero(UInt64) | (((nv[37] >>> 0) & 0x7fffff) << 1)
+    dprevf[22] = ((nv[2] >>> 1) & 0x1)
+    cprevf[8] = ((nv[2] >>> 1) & 0x1)   # R7[1] frame
+    dprevf[23] = ((nv[25] >>> 0) & 0x1)
+    dprevf[24] = ((nv[39] >>> 0) & 0xffffff)
+    dprevf[25] = ((nv[2] >>> 1) & 0x1)
+    cprevf[9] = ((nv[2] >>> 1) & 0x1)   # R8[1] frame
+    dprevf[26] = ((nv[25] >>> 0) & 0x1)
+    dprevf[27] = zero(UInt64) | (zero(UInt64) << 1) | (zero(UInt64) << 2) | (((nv[10] >>> 0) & 0xfffff) << 3) | (((nv[10] >>> 19) & 0x1) << 23)
+    dprevf[28] = ((nv[2] >>> 1) & 0x1)
+    cprevf[10] = ((nv[2] >>> 2) & 0x1)   # R9[1] frame
+    dprevf[29] = ((nv[25] >>> 0) & 0x1)
+    dprevf[30] = ((nv[40] >>> 0) & 0xffffff)
+    dprevf[31] = ((nv[2] >>> 2) & 0x1)
+    cprevf[11] = ((nv[2] >>> 2) & 0x1)   # R10[1] frame
+    dprevf[32] = ((nv[25] >>> 0) & 0x1)
+    dprevf[33] = zero(UInt64) | (((nv[38] >>> 0) & 0x7fffff) << 1)
+    dprevf[34] = ((nv[2] >>> 2) & 0x1)
+    cprevf[12] = ((nv[2] >>> 2) & 0x1)   # R11[1] frame
+    dprevf[35] = ((nv[25] >>> 0) & 0x1)
+    dprevf[36] = ((nv[34] >>> 0) & 0xffffff)
+    dprevf[37] = ((nv[2] >>> 2) & 0x1)
+    cprevf[13] = ((nv[2] >>> 2) & 0x1)   # R12[1] frame
+    dprevf[38] = ((nv[25] >>> 0) & 0x1)
+    dprevf[39] = zero(UInt64) | (zero(UInt64) << 1) | (((nv[37] >>> 0) & 0x3fffff) << 2)
+    dprevf[40] = ((nv[2] >>> 2) & 0x1)
+    cprevf[14] = ((nv[2] >>> 3) & 0x1)   # R13[1] frame
+    dprevf[41] = ((nv[25] >>> 0) & 0x1)
+    dprevf[42] = ((nv[35] >>> 0) & 0xffffff)
+    dprevf[43] = ((nv[2] >>> 3) & 0x1)
+    cprevf[15] = ((nv[2] >>> 3) & 0x1)   # R14[1] frame
+    dprevf[44] = ((nv[25] >>> 0) & 0x1)
+    dprevf[45] = zero(UInt64) | (((nv[39] >>> 0) & 0x7fffff) << 1)
+    dprevf[46] = ((nv[2] >>> 3) & 0x1)
+    cprevf[16] = ((nv[2] >>> 3) & 0x1)   # R15[1] frame
+    dprevf[47] = ((nv[25] >>> 0) & 0x1)
+    dprevf[48] = ((nv[36] >>> 0) & 0xffffff)
+    dprevf[49] = ((nv[2] >>> 3) & 0x1)
+    return nothing
+end
+function km_coeff_gen5_yml_final(cx::Ctx, off::Int, nxt::Vector{UInt64})
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    _ic1 = cx.comp.insts[12]
+    _ic2 = cx.comp.insts[14]
+    _ic3 = cx.comp.insts[15]
+    _ic4 = cx.comp.insts[16]
+    _ic5 = cx.comp.insts[17]
+    _ic6 = cx.comp.insts[18]
+    _ic7 = cx.comp.insts[19]
+    _ic8 = cx.comp.insts[20]
+    _ic9 = cx.comp.insts[21]
+    _ic10 = cx.comp.insts[22]
+    _ic11 = cx.comp.insts[23]
+    _ic12 = cx.comp.insts[24]
+    _ic13 = cx.comp.insts[25]
+    _ic14 = cx.comp.insts[26]
+    _ic15 = cx.comp.insts[27]
+    _ic16 = cx.comp.insts[28]
+    # X2[1]
+    pv[1] = ((nv[25] >>> 0) & 0x1)
+    pv[2] = ((nv[43] >>> 0) & 0x1)
+    pv[3] = ((nv[41] >>> 0) & 0x1)
+    pv[4] = ((nv[1] >>> 0) & 0x1)
+    nxt[off + 2] = fire_seq_nxt(105, pv, _ic1.nslot, fpres[1] ? forced[1] : nxt[off + 2], _ic1.wids)
+    # R1[1]
+    nxt[off + 3] = fpres[2] ? forced[2] : nxt[off + 3]
+    nxt[off + 19] = cprevf[2]
+    nxt[off + 39] = dprevf[5]
+    nxt[off + 40] = dprevf[6]
+    nxt[off + 41] = dprevf[7]
+    # R2[1]
+    nxt[off + 4] = fpres[3] ? forced[3] : nxt[off + 4]
+    nxt[off + 20] = cprevf[3]
+    nxt[off + 42] = dprevf[8]
+    nxt[off + 43] = dprevf[9]
+    nxt[off + 44] = dprevf[10]
+    # R3[1]
+    nxt[off + 5] = fpres[4] ? forced[4] : nxt[off + 5]
+    nxt[off + 21] = cprevf[4]
+    nxt[off + 45] = dprevf[11]
+    nxt[off + 46] = dprevf[12]
+    nxt[off + 47] = dprevf[13]
+    # R4[1]
+    nxt[off + 6] = fpres[5] ? forced[5] : nxt[off + 6]
+    nxt[off + 22] = cprevf[5]
+    nxt[off + 48] = dprevf[14]
+    nxt[off + 49] = dprevf[15]
+    nxt[off + 50] = dprevf[16]
+    # R5[1]
+    nxt[off + 7] = fpres[6] ? forced[6] : nxt[off + 7]
+    nxt[off + 23] = cprevf[6]
+    nxt[off + 51] = dprevf[17]
+    nxt[off + 52] = dprevf[18]
+    nxt[off + 53] = dprevf[19]
+    # R6[1]
+    nxt[off + 8] = fpres[7] ? forced[7] : nxt[off + 8]
+    nxt[off + 24] = cprevf[7]
+    nxt[off + 54] = dprevf[20]
+    nxt[off + 55] = dprevf[21]
+    nxt[off + 56] = dprevf[22]
+    # R7[1]
+    nxt[off + 9] = fpres[8] ? forced[8] : nxt[off + 9]
+    nxt[off + 25] = cprevf[8]
+    nxt[off + 57] = dprevf[23]
+    nxt[off + 58] = dprevf[24]
+    nxt[off + 59] = dprevf[25]
+    # R8[1]
+    nxt[off + 10] = fpres[9] ? forced[9] : nxt[off + 10]
+    nxt[off + 26] = cprevf[9]
+    nxt[off + 60] = dprevf[26]
+    nxt[off + 61] = dprevf[27]
+    nxt[off + 62] = dprevf[28]
+    # R9[1]
+    nxt[off + 11] = fpres[10] ? forced[10] : nxt[off + 11]
+    nxt[off + 27] = cprevf[10]
+    nxt[off + 63] = dprevf[29]
+    nxt[off + 64] = dprevf[30]
+    nxt[off + 65] = dprevf[31]
+    # R10[1]
+    nxt[off + 12] = fpres[11] ? forced[11] : nxt[off + 12]
+    nxt[off + 28] = cprevf[11]
+    nxt[off + 66] = dprevf[32]
+    nxt[off + 67] = dprevf[33]
+    nxt[off + 68] = dprevf[34]
+    # R11[1]
+    nxt[off + 13] = fpres[12] ? forced[12] : nxt[off + 13]
+    nxt[off + 29] = cprevf[12]
+    nxt[off + 69] = dprevf[35]
+    nxt[off + 70] = dprevf[36]
+    nxt[off + 71] = dprevf[37]
+    # R12[1]
+    nxt[off + 14] = fpres[13] ? forced[13] : nxt[off + 14]
+    nxt[off + 30] = cprevf[13]
+    nxt[off + 72] = dprevf[38]
+    nxt[off + 73] = dprevf[39]
+    nxt[off + 74] = dprevf[40]
+    # R13[1]
+    nxt[off + 15] = fpres[14] ? forced[14] : nxt[off + 15]
+    nxt[off + 31] = cprevf[14]
+    nxt[off + 75] = dprevf[41]
+    nxt[off + 76] = dprevf[42]
+    nxt[off + 77] = dprevf[43]
+    # R14[1]
+    nxt[off + 16] = fpres[15] ? forced[15] : nxt[off + 16]
+    nxt[off + 32] = cprevf[15]
+    nxt[off + 78] = dprevf[44]
+    nxt[off + 79] = dprevf[45]
+    nxt[off + 80] = dprevf[46]
+    # R15[1]
+    nxt[off + 17] = fpres[16] ? forced[16] : nxt[off + 17]
+    nxt[off + 33] = cprevf[16]
+    nxt[off + 81] = dprevf[47]
+    nxt[off + 82] = dprevf[48]
+    nxt[off + 83] = dprevf[49]
+    return nothing
+end
+_gen_reg_settle!(FPK("e91269aa7c5e15f6"), km_coeff_gen5_yml_settle, km_coeff_gen5_yml_final)
 
 # ---- level: cmplx_fltr3d.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_fltr3e.yml)  fingerprint a9308fbcf61662b0
 function cmplx_fltr3d_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
@@ -3622,6 +4839,32 @@ function cmplx_fltr3d_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UI
         copysg_seg!(nv, sub.netval, 21, 0, 25, 0, 20)
 end
 _gen_reg!(FPK("a9308fbcf61662b0"), cmplx_fltr3d_yml)
+function cmplx_fltr3d_yml_settle(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    loaded = cx.loaded
+    fill!(loaded, false)
+    for _ in 1:8
+        cmplx_fltr3d_yml(cx, cur, off, nxt, depth)
+        changed = false
+        changed || break
+    end
+    return nothing
+end
+function cmplx_fltr3d_yml_final(cx::Ctx, off::Int, nxt::Vector{UInt64})
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    return nothing
+end
+_gen_reg_settle!(FPK("a9308fbcf61662b0"), cmplx_fltr3d_yml_settle, cmplx_fltr3d_yml_final)
 
 # ======== /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_rsntr1.yml ========
 
@@ -3696,6 +4939,32 @@ function cmplx_rsntr1_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UI
         copysg_seg!(nv, sub.netval, 24, 0, 23, 0, 1)
 end
 _gen_reg!(FPK("70d648375c4bd792"), cmplx_rsntr1_yml)
+function cmplx_rsntr1_yml_settle(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    loaded = cx.loaded
+    fill!(loaded, false)
+    for _ in 1:8
+        cmplx_rsntr1_yml(cx, cur, off, nxt, depth)
+        changed = false
+        changed || break
+    end
+    return nothing
+end
+function cmplx_rsntr1_yml_final(cx::Ctx, off::Int, nxt::Vector{UInt64})
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    return nothing
+end
+_gen_reg_settle!(FPK("70d648375c4bd792"), cmplx_rsntr1_yml_settle, cmplx_rsntr1_yml_final)
 
 # ---- level: km_lrg20.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_rsntr1.yml)  fingerprint 28e033f28c4faf8d
 function km_lrg20_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
@@ -3858,6 +5127,412 @@ function km_lrg20_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64
         nv[6] = (nv[6] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
 end
 _gen_reg!(FPK("28e033f28c4faf8d"), km_lrg20_yml)
+function km_lrg20_yml_settle(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    _ic1 = cx.comp.insts[3]
+    _ic2 = cx.comp.insts[4]
+    _ic3 = cx.comp.insts[5]
+    _ic4 = cx.comp.insts[6]
+    _ic5 = cx.comp.insts[7]
+    _ic6 = cx.comp.insts[8]
+    _ic7 = cx.comp.insts[9]
+    _ic8 = cx.comp.insts[10]
+    _ic9 = cx.comp.insts[11]
+    _ic10 = cx.comp.insts[12]
+    _ic11 = cx.comp.insts[13]
+    _ic12 = cx.comp.insts[14]
+    _ic13 = cx.comp.insts[15]
+    _ic14 = cx.comp.insts[16]
+    _ic15 = cx.comp.insts[17]
+    _ic16 = cx.comp.insts[18]
+    _ic17 = cx.comp.insts[19]
+    _ic18 = cx.comp.insts[20]
+    _ic19 = cx.comp.insts[21]
+    _ic20 = cx.comp.insts[22]
+    loaded = cx.loaded
+    fill!(loaded, false)
+    for _ in 1:8
+        km_lrg20_yml(cx, cur, off, nxt, depth)
+        changed = false
+        if ((nv[4] >>> 0) & 0x1) != 0   # LR_19[1] async load
+            _lv = ((nv[3] >>> 19) & 0x1)
+            if !fpres[1] || forced[1] != _lv
+                forced[1] = _lv; fpres[1] = true; changed = true
+            end
+        end
+        if ((nv[4] >>> 0) & 0x1) != 0   # LR_18[1] async load
+            _lv = ((nv[3] >>> 18) & 0x1)
+            if !fpres[2] || forced[2] != _lv
+                forced[2] = _lv; fpres[2] = true; changed = true
+            end
+        end
+        if ((nv[4] >>> 0) & 0x1) != 0   # LR_17[1] async load
+            _lv = ((nv[3] >>> 17) & 0x1)
+            if !fpres[3] || forced[3] != _lv
+                forced[3] = _lv; fpres[3] = true; changed = true
+            end
+        end
+        if ((nv[4] >>> 0) & 0x1) != 0   # LR_16[1] async load
+            _lv = ((nv[3] >>> 16) & 0x1)
+            if !fpres[4] || forced[4] != _lv
+                forced[4] = _lv; fpres[4] = true; changed = true
+            end
+        end
+        if ((nv[4] >>> 0) & 0x1) != 0   # LR_15[1] async load
+            _lv = ((nv[3] >>> 15) & 0x1)
+            if !fpres[5] || forced[5] != _lv
+                forced[5] = _lv; fpres[5] = true; changed = true
+            end
+        end
+        if ((nv[4] >>> 0) & 0x1) != 0   # LR_14[1] async load
+            _lv = ((nv[3] >>> 14) & 0x1)
+            if !fpres[6] || forced[6] != _lv
+                forced[6] = _lv; fpres[6] = true; changed = true
+            end
+        end
+        if ((nv[4] >>> 0) & 0x1) != 0   # LR_13[1] async load
+            _lv = ((nv[3] >>> 13) & 0x1)
+            if !fpres[7] || forced[7] != _lv
+                forced[7] = _lv; fpres[7] = true; changed = true
+            end
+        end
+        if ((nv[4] >>> 0) & 0x1) != 0   # LR_12[1] async load
+            _lv = ((nv[3] >>> 12) & 0x1)
+            if !fpres[8] || forced[8] != _lv
+                forced[8] = _lv; fpres[8] = true; changed = true
+            end
+        end
+        if ((nv[4] >>> 0) & 0x1) != 0   # LR_11[1] async load
+            _lv = ((nv[3] >>> 11) & 0x1)
+            if !fpres[9] || forced[9] != _lv
+                forced[9] = _lv; fpres[9] = true; changed = true
+            end
+        end
+        if ((nv[4] >>> 0) & 0x1) != 0   # LR_10[1] async load
+            _lv = ((nv[3] >>> 10) & 0x1)
+            if !fpres[10] || forced[10] != _lv
+                forced[10] = _lv; fpres[10] = true; changed = true
+            end
+        end
+        if ((nv[4] >>> 0) & 0x1) != 0   # LR_9[1] async load
+            _lv = ((nv[3] >>> 9) & 0x1)
+            if !fpres[11] || forced[11] != _lv
+                forced[11] = _lv; fpres[11] = true; changed = true
+            end
+        end
+        if ((nv[4] >>> 0) & 0x1) != 0   # LR_8[1] async load
+            _lv = ((nv[3] >>> 8) & 0x1)
+            if !fpres[12] || forced[12] != _lv
+                forced[12] = _lv; fpres[12] = true; changed = true
+            end
+        end
+        if ((nv[4] >>> 0) & 0x1) != 0   # LR_7[1] async load
+            _lv = ((nv[3] >>> 7) & 0x1)
+            if !fpres[13] || forced[13] != _lv
+                forced[13] = _lv; fpres[13] = true; changed = true
+            end
+        end
+        if ((nv[4] >>> 0) & 0x1) != 0   # LR_6[1] async load
+            _lv = ((nv[3] >>> 6) & 0x1)
+            if !fpres[14] || forced[14] != _lv
+                forced[14] = _lv; fpres[14] = true; changed = true
+            end
+        end
+        if ((nv[4] >>> 0) & 0x1) != 0   # LR_5[1] async load
+            _lv = ((nv[3] >>> 5) & 0x1)
+            if !fpres[15] || forced[15] != _lv
+                forced[15] = _lv; fpres[15] = true; changed = true
+            end
+        end
+        if ((nv[4] >>> 0) & 0x1) != 0   # LR_4[1] async load
+            _lv = ((nv[3] >>> 4) & 0x1)
+            if !fpres[16] || forced[16] != _lv
+                forced[16] = _lv; fpres[16] = true; changed = true
+            end
+        end
+        if ((nv[4] >>> 0) & 0x1) != 0   # LR_3[1] async load
+            _lv = ((nv[3] >>> 3) & 0x1)
+            if !fpres[17] || forced[17] != _lv
+                forced[17] = _lv; fpres[17] = true; changed = true
+            end
+        end
+        if ((nv[4] >>> 0) & 0x1) != 0   # LR_2[1] async load
+            _lv = ((nv[3] >>> 2) & 0x1)
+            if !fpres[18] || forced[18] != _lv
+                forced[18] = _lv; fpres[18] = true; changed = true
+            end
+        end
+        if ((nv[4] >>> 0) & 0x1) != 0   # LR_1[1] async load
+            _lv = ((nv[3] >>> 1) & 0x1)
+            if !fpres[19] || forced[19] != _lv
+                forced[19] = _lv; fpres[19] = true; changed = true
+            end
+        end
+        if ((nv[4] >>> 0) & 0x1) != 0   # LR_0[1] async load
+            _lv = ((nv[3] >>> 0) & 0x1)
+            if !fpres[20] || forced[20] != _lv
+                forced[20] = _lv; fpres[20] = true; changed = true
+            end
+        end
+        changed || break
+    end
+    cprevf[1] = ((nv[2] >>> 0) & 0x1)   # LR_19[1] frame
+    dprevf[1] = ((nv[4] >>> 0) & 0x1)
+    dprevf[2] = ((nv[6] >>> 0) & 0x1)
+    dprevf[3] = ((nv[3] >>> 19) & 0x1)
+    dprevf[4] = ((nv[2] >>> 0) & 0x1)
+    cprevf[2] = ((nv[2] >>> 0) & 0x1)   # LR_18[1] frame
+    dprevf[5] = ((nv[4] >>> 0) & 0x1)
+    dprevf[6] = ((nv[6] >>> 0) & 0x1)
+    dprevf[7] = ((nv[3] >>> 18) & 0x1)
+    dprevf[8] = ((nv[2] >>> 0) & 0x1)
+    cprevf[3] = ((nv[2] >>> 0) & 0x1)   # LR_17[1] frame
+    dprevf[9] = ((nv[4] >>> 0) & 0x1)
+    dprevf[10] = ((nv[6] >>> 0) & 0x1)
+    dprevf[11] = ((nv[3] >>> 17) & 0x1)
+    dprevf[12] = ((nv[2] >>> 0) & 0x1)
+    cprevf[4] = ((nv[2] >>> 0) & 0x1)   # LR_16[1] frame
+    dprevf[13] = ((nv[4] >>> 0) & 0x1)
+    dprevf[14] = ((nv[6] >>> 0) & 0x1)
+    dprevf[15] = ((nv[3] >>> 16) & 0x1)
+    dprevf[16] = ((nv[2] >>> 0) & 0x1)
+    cprevf[5] = ((nv[2] >>> 0) & 0x1)   # LR_15[1] frame
+    dprevf[17] = ((nv[4] >>> 0) & 0x1)
+    dprevf[18] = ((nv[6] >>> 0) & 0x1)
+    dprevf[19] = ((nv[3] >>> 15) & 0x1)
+    dprevf[20] = ((nv[2] >>> 0) & 0x1)
+    cprevf[6] = ((nv[2] >>> 0) & 0x1)   # LR_14[1] frame
+    dprevf[21] = ((nv[4] >>> 0) & 0x1)
+    dprevf[22] = ((nv[6] >>> 0) & 0x1)
+    dprevf[23] = ((nv[3] >>> 14) & 0x1)
+    dprevf[24] = ((nv[2] >>> 0) & 0x1)
+    cprevf[7] = ((nv[2] >>> 0) & 0x1)   # LR_13[1] frame
+    dprevf[25] = ((nv[4] >>> 0) & 0x1)
+    dprevf[26] = ((nv[6] >>> 0) & 0x1)
+    dprevf[27] = ((nv[3] >>> 13) & 0x1)
+    dprevf[28] = ((nv[2] >>> 0) & 0x1)
+    cprevf[8] = ((nv[2] >>> 0) & 0x1)   # LR_12[1] frame
+    dprevf[29] = ((nv[4] >>> 0) & 0x1)
+    dprevf[30] = ((nv[6] >>> 0) & 0x1)
+    dprevf[31] = ((nv[3] >>> 12) & 0x1)
+    dprevf[32] = ((nv[2] >>> 0) & 0x1)
+    cprevf[9] = ((nv[2] >>> 0) & 0x1)   # LR_11[1] frame
+    dprevf[33] = ((nv[4] >>> 0) & 0x1)
+    dprevf[34] = ((nv[6] >>> 0) & 0x1)
+    dprevf[35] = ((nv[3] >>> 11) & 0x1)
+    dprevf[36] = ((nv[2] >>> 0) & 0x1)
+    cprevf[10] = ((nv[2] >>> 0) & 0x1)   # LR_10[1] frame
+    dprevf[37] = ((nv[4] >>> 0) & 0x1)
+    dprevf[38] = ((nv[6] >>> 0) & 0x1)
+    dprevf[39] = ((nv[3] >>> 10) & 0x1)
+    dprevf[40] = ((nv[2] >>> 0) & 0x1)
+    cprevf[11] = ((nv[2] >>> 0) & 0x1)   # LR_9[1] frame
+    dprevf[41] = ((nv[4] >>> 0) & 0x1)
+    dprevf[42] = ((nv[6] >>> 0) & 0x1)
+    dprevf[43] = ((nv[3] >>> 9) & 0x1)
+    dprevf[44] = ((nv[2] >>> 0) & 0x1)
+    cprevf[12] = ((nv[2] >>> 0) & 0x1)   # LR_8[1] frame
+    dprevf[45] = ((nv[4] >>> 0) & 0x1)
+    dprevf[46] = ((nv[6] >>> 0) & 0x1)
+    dprevf[47] = ((nv[3] >>> 8) & 0x1)
+    dprevf[48] = ((nv[2] >>> 0) & 0x1)
+    cprevf[13] = ((nv[2] >>> 0) & 0x1)   # LR_7[1] frame
+    dprevf[49] = ((nv[4] >>> 0) & 0x1)
+    dprevf[50] = ((nv[6] >>> 0) & 0x1)
+    dprevf[51] = ((nv[3] >>> 7) & 0x1)
+    dprevf[52] = ((nv[2] >>> 0) & 0x1)
+    cprevf[14] = ((nv[2] >>> 0) & 0x1)   # LR_6[1] frame
+    dprevf[53] = ((nv[4] >>> 0) & 0x1)
+    dprevf[54] = ((nv[6] >>> 0) & 0x1)
+    dprevf[55] = ((nv[3] >>> 6) & 0x1)
+    dprevf[56] = ((nv[2] >>> 0) & 0x1)
+    cprevf[15] = ((nv[2] >>> 0) & 0x1)   # LR_5[1] frame
+    dprevf[57] = ((nv[4] >>> 0) & 0x1)
+    dprevf[58] = ((nv[6] >>> 0) & 0x1)
+    dprevf[59] = ((nv[3] >>> 5) & 0x1)
+    dprevf[60] = ((nv[2] >>> 0) & 0x1)
+    cprevf[16] = ((nv[2] >>> 0) & 0x1)   # LR_4[1] frame
+    dprevf[61] = ((nv[4] >>> 0) & 0x1)
+    dprevf[62] = ((nv[6] >>> 0) & 0x1)
+    dprevf[63] = ((nv[3] >>> 4) & 0x1)
+    dprevf[64] = ((nv[2] >>> 0) & 0x1)
+    cprevf[17] = ((nv[2] >>> 0) & 0x1)   # LR_3[1] frame
+    dprevf[65] = ((nv[4] >>> 0) & 0x1)
+    dprevf[66] = ((nv[6] >>> 0) & 0x1)
+    dprevf[67] = ((nv[3] >>> 3) & 0x1)
+    dprevf[68] = ((nv[2] >>> 0) & 0x1)
+    cprevf[18] = ((nv[2] >>> 0) & 0x1)   # LR_2[1] frame
+    dprevf[69] = ((nv[4] >>> 0) & 0x1)
+    dprevf[70] = ((nv[6] >>> 0) & 0x1)
+    dprevf[71] = ((nv[3] >>> 2) & 0x1)
+    dprevf[72] = ((nv[2] >>> 0) & 0x1)
+    cprevf[19] = ((nv[2] >>> 0) & 0x1)   # LR_1[1] frame
+    dprevf[73] = ((nv[4] >>> 0) & 0x1)
+    dprevf[74] = ((nv[6] >>> 0) & 0x1)
+    dprevf[75] = ((nv[3] >>> 1) & 0x1)
+    dprevf[76] = ((nv[2] >>> 0) & 0x1)
+    cprevf[20] = ((nv[2] >>> 0) & 0x1)   # LR_0[1] frame
+    dprevf[77] = ((nv[4] >>> 0) & 0x1)
+    dprevf[78] = ((nv[6] >>> 0) & 0x1)
+    dprevf[79] = ((nv[3] >>> 0) & 0x1)
+    dprevf[80] = ((nv[2] >>> 0) & 0x1)
+    return nothing
+end
+function km_lrg20_yml_final(cx::Ctx, off::Int, nxt::Vector{UInt64})
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    _ic1 = cx.comp.insts[3]
+    _ic2 = cx.comp.insts[4]
+    _ic3 = cx.comp.insts[5]
+    _ic4 = cx.comp.insts[6]
+    _ic5 = cx.comp.insts[7]
+    _ic6 = cx.comp.insts[8]
+    _ic7 = cx.comp.insts[9]
+    _ic8 = cx.comp.insts[10]
+    _ic9 = cx.comp.insts[11]
+    _ic10 = cx.comp.insts[12]
+    _ic11 = cx.comp.insts[13]
+    _ic12 = cx.comp.insts[14]
+    _ic13 = cx.comp.insts[15]
+    _ic14 = cx.comp.insts[16]
+    _ic15 = cx.comp.insts[17]
+    _ic16 = cx.comp.insts[18]
+    _ic17 = cx.comp.insts[19]
+    _ic18 = cx.comp.insts[20]
+    _ic19 = cx.comp.insts[21]
+    _ic20 = cx.comp.insts[22]
+    # LR_19[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[6] >>> 0) & 0x1)
+    pv[3] = ((nv[3] >>> 19) & 0x1)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 2] = fire_seq_nxt(109, pv, _ic1.nslot, fpres[1] ? forced[1] : nxt[off + 2], _ic1.wids)
+    # LR_18[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[6] >>> 0) & 0x1)
+    pv[3] = ((nv[3] >>> 18) & 0x1)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 3] = fire_seq_nxt(109, pv, _ic2.nslot, fpres[2] ? forced[2] : nxt[off + 3], _ic2.wids)
+    # LR_17[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[6] >>> 0) & 0x1)
+    pv[3] = ((nv[3] >>> 17) & 0x1)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 4] = fire_seq_nxt(109, pv, _ic3.nslot, fpres[3] ? forced[3] : nxt[off + 4], _ic3.wids)
+    # LR_16[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[6] >>> 0) & 0x1)
+    pv[3] = ((nv[3] >>> 16) & 0x1)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 5] = fire_seq_nxt(109, pv, _ic4.nslot, fpres[4] ? forced[4] : nxt[off + 5], _ic4.wids)
+    # LR_15[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[6] >>> 0) & 0x1)
+    pv[3] = ((nv[3] >>> 15) & 0x1)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 6] = fire_seq_nxt(109, pv, _ic5.nslot, fpres[5] ? forced[5] : nxt[off + 6], _ic5.wids)
+    # LR_14[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[6] >>> 0) & 0x1)
+    pv[3] = ((nv[3] >>> 14) & 0x1)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 7] = fire_seq_nxt(109, pv, _ic6.nslot, fpres[6] ? forced[6] : nxt[off + 7], _ic6.wids)
+    # LR_13[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[6] >>> 0) & 0x1)
+    pv[3] = ((nv[3] >>> 13) & 0x1)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 8] = fire_seq_nxt(109, pv, _ic7.nslot, fpres[7] ? forced[7] : nxt[off + 8], _ic7.wids)
+    # LR_12[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[6] >>> 0) & 0x1)
+    pv[3] = ((nv[3] >>> 12) & 0x1)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 9] = fire_seq_nxt(109, pv, _ic8.nslot, fpres[8] ? forced[8] : nxt[off + 9], _ic8.wids)
+    # LR_11[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[6] >>> 0) & 0x1)
+    pv[3] = ((nv[3] >>> 11) & 0x1)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 10] = fire_seq_nxt(109, pv, _ic9.nslot, fpres[9] ? forced[9] : nxt[off + 10], _ic9.wids)
+    # LR_10[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[6] >>> 0) & 0x1)
+    pv[3] = ((nv[3] >>> 10) & 0x1)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 11] = fire_seq_nxt(109, pv, _ic10.nslot, fpres[10] ? forced[10] : nxt[off + 11], _ic10.wids)
+    # LR_9[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[6] >>> 0) & 0x1)
+    pv[3] = ((nv[3] >>> 9) & 0x1)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 12] = fire_seq_nxt(109, pv, _ic11.nslot, fpres[11] ? forced[11] : nxt[off + 12], _ic11.wids)
+    # LR_8[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[6] >>> 0) & 0x1)
+    pv[3] = ((nv[3] >>> 8) & 0x1)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 13] = fire_seq_nxt(109, pv, _ic12.nslot, fpres[12] ? forced[12] : nxt[off + 13], _ic12.wids)
+    # LR_7[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[6] >>> 0) & 0x1)
+    pv[3] = ((nv[3] >>> 7) & 0x1)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 14] = fire_seq_nxt(109, pv, _ic13.nslot, fpres[13] ? forced[13] : nxt[off + 14], _ic13.wids)
+    # LR_6[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[6] >>> 0) & 0x1)
+    pv[3] = ((nv[3] >>> 6) & 0x1)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 15] = fire_seq_nxt(109, pv, _ic14.nslot, fpres[14] ? forced[14] : nxt[off + 15], _ic14.wids)
+    # LR_5[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[6] >>> 0) & 0x1)
+    pv[3] = ((nv[3] >>> 5) & 0x1)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 16] = fire_seq_nxt(109, pv, _ic15.nslot, fpres[15] ? forced[15] : nxt[off + 16], _ic15.wids)
+    # LR_4[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[6] >>> 0) & 0x1)
+    pv[3] = ((nv[3] >>> 4) & 0x1)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 17] = fire_seq_nxt(109, pv, _ic16.nslot, fpres[16] ? forced[16] : nxt[off + 17], _ic16.wids)
+    # LR_3[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[6] >>> 0) & 0x1)
+    pv[3] = ((nv[3] >>> 3) & 0x1)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 18] = fire_seq_nxt(109, pv, _ic17.nslot, fpres[17] ? forced[17] : nxt[off + 18], _ic17.wids)
+    # LR_2[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[6] >>> 0) & 0x1)
+    pv[3] = ((nv[3] >>> 2) & 0x1)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 19] = fire_seq_nxt(109, pv, _ic18.nslot, fpres[18] ? forced[18] : nxt[off + 19], _ic18.wids)
+    # LR_1[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[6] >>> 0) & 0x1)
+    pv[3] = ((nv[3] >>> 1) & 0x1)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 20] = fire_seq_nxt(109, pv, _ic19.nslot, fpres[19] ? forced[19] : nxt[off + 20], _ic19.wids)
+    # LR_0[1]
+    pv[1] = ((nv[4] >>> 0) & 0x1)
+    pv[2] = ((nv[6] >>> 0) & 0x1)
+    pv[3] = ((nv[3] >>> 0) & 0x1)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 21] = fire_seq_nxt(109, pv, _ic20.nslot, fpres[20] ? forced[20] : nxt[off + 21], _ic20.wids)
+    return nothing
+end
+_gen_reg_settle!(FPK("28e033f28c4faf8d"), km_lrg20_yml_settle, km_lrg20_yml_final)
 
 # ---- level: cmplx_reg3.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_rsntr1.yml)  fingerprint 339c05ee0072b6c3
 function cmplx_reg3_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
@@ -3914,6 +5589,70 @@ function cmplx_reg3_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt
         copysg_seg!(nv, sub.netval, 16, 0, 7, 0, 1)
 end
 _gen_reg!(FPK("339c05ee0072b6c3"), cmplx_reg3_yml)
+function cmplx_reg3_yml_settle(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    _ic1 = cx.comp.insts[3]
+    _ic2 = cx.comp.insts[4]
+    loaded = cx.loaded
+    fill!(loaded, false)
+    for _ in 1:8
+        cmplx_reg3_yml(cx, cur, off, nxt, depth)
+        changed = false
+        if ((nv[3] >>> 0) & 0x1) != 0   # REGR[1] async load
+            _lv = ((nv[25] >>> 0) & 0xfffff)
+            if !fpres[1] || forced[1] != _lv
+                forced[1] = _lv; fpres[1] = true; changed = true
+            end
+        end
+        if ((nv[3] >>> 0) & 0x1) != 0   # REGQ[1] async load
+            _lv = ((nv[21] >>> 0) & 0xfffff)
+            if !fpres[2] || forced[2] != _lv
+                forced[2] = _lv; fpres[2] = true; changed = true
+            end
+        end
+        changed || break
+    end
+    cprevf[1] = ((nv[2] >>> 0) & 0x1)   # REGR[1] frame
+    dprevf[1] = ((nv[3] >>> 0) & 0x1)
+    dprevf[2] = ((nv[25] >>> 0) & 0xfffff)
+    dprevf[3] = ((nv[5] >>> 3) & 0xfffff)
+    dprevf[4] = ((nv[2] >>> 0) & 0x1)
+    cprevf[2] = ((nv[2] >>> 0) & 0x1)   # REGQ[1] frame
+    dprevf[5] = ((nv[3] >>> 0) & 0x1)
+    dprevf[6] = ((nv[21] >>> 0) & 0xfffff)
+    dprevf[7] = ((nv[4] >>> 3) & 0xfffff)
+    dprevf[8] = ((nv[2] >>> 0) & 0x1)
+    return nothing
+end
+function cmplx_reg3_yml_final(cx::Ctx, off::Int, nxt::Vector{UInt64})
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    _ic1 = cx.comp.insts[3]
+    _ic2 = cx.comp.insts[4]
+    # REGR[1]
+    pv[1] = ((nv[3] >>> 0) & 0x1)
+    pv[2] = ((nv[25] >>> 0) & 0xfffff)
+    pv[3] = ((nv[5] >>> 3) & 0xfffff)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 2] = fire_seq_nxt(103, pv, _ic1.nslot, fpres[1] ? forced[1] : nxt[off + 2], _ic1.wids)
+    # REGQ[1]
+    pv[1] = ((nv[3] >>> 0) & 0x1)
+    pv[2] = ((nv[21] >>> 0) & 0xfffff)
+    pv[3] = ((nv[4] >>> 3) & 0xfffff)
+    pv[4] = ((nv[2] >>> 0) & 0x1)
+    nxt[off + 3] = fire_seq_nxt(103, pv, _ic2.nslot, fpres[2] ? forced[2] : nxt[off + 3], _ic2.wids)
+    return nothing
+end
+_gen_reg_settle!(FPK("339c05ee0072b6c3"), cmplx_reg3_yml_settle, cmplx_reg3_yml_final)
 
 # ======== /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/ldi_rsntr3.yml ========
 
@@ -4276,6 +6015,108 @@ function ldi_rsntr3_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt
         nv[59] = (nv[59] & 0xffffffffff000000) | (((ov[1] >>> 0) & 0xffffff) << 0)
 end
 _gen_reg!(FPK("36eb76234ad2dfdf"), ldi_rsntr3_yml)
+function ldi_rsntr3_yml_settle(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    _ic1 = cx.comp.insts[12]
+    _ic2 = cx.comp.insts[17]
+    _ic3 = cx.comp.insts[18]
+    _ic4 = cx.comp.insts[21]
+    loaded = cx.loaded
+    fill!(loaded, false)
+    for _ in 1:8
+        ldi_rsntr3_yml(cx, cur, off, nxt, depth)
+        changed = false
+        if ((nv[25] >>> 0) & 0x1) != 0   # R2[1] async load
+            _lv = ((nv[42] >>> 0) & 0xfffff)
+            if !fpres[1] || forced[1] != _lv
+                forced[1] = _lv; fpres[1] = true; changed = true
+            end
+        end
+        if ((nv[25] >>> 0) & 0x1) != 0   # R3[1] async load
+            _lv = ((nv[66] >>> 0) & 0x1) | (((nv[66] >>> 0) & 0x1) << 1) | (((nv[66] >>> 0) & 0x1) << 2) | (((nv[66] >>> 0) & 0x1) << 3) | (((nv[66] >>> 0) & 0x1) << 4) | (((nv[66] >>> 0) & 0x1) << 5) | (((nv[66] >>> 0) & 0x1) << 6) | (((nv[66] >>> 0) & 0x1) << 7) | (((nv[66] >>> 0) & 0x1) << 8) | (((nv[66] >>> 0) & 0x1) << 9) | (((nv[66] >>> 0) & 0x1) << 10) | (((nv[66] >>> 0) & 0x1) << 11) | (((nv[66] >>> 0) & 0x1) << 12) | (((nv[66] >>> 0) & 0x1) << 13) | (((nv[66] >>> 0) & 0x1) << 14) | (((nv[66] >>> 0) & 0x1) << 15) | (((nv[66] >>> 0) & 0x1) << 16) | (((nv[66] >>> 0) & 0x1) << 17) | (((nv[66] >>> 0) & 0x1) << 18) | (((nv[66] >>> 0) & 0x1) << 19)
+            if !fpres[2] || forced[2] != _lv
+                forced[2] = _lv; fpres[2] = true; changed = true
+            end
+        end
+        if ((nv[25] >>> 0) & 0x1) != 0   # R4[1] async load
+            _lv = ((nv[66] >>> 0) & 0x1) | (((nv[66] >>> 0) & 0x1) << 1) | (((nv[66] >>> 0) & 0x1) << 2) | (((nv[66] >>> 0) & 0x1) << 3) | (((nv[66] >>> 0) & 0x1) << 4) | (((nv[66] >>> 0) & 0x1) << 5) | (((nv[66] >>> 0) & 0x1) << 6) | (((nv[66] >>> 0) & 0x1) << 7) | (((nv[66] >>> 0) & 0x1) << 8) | (((nv[66] >>> 0) & 0x1) << 9) | (((nv[66] >>> 0) & 0x1) << 10) | (((nv[66] >>> 0) & 0x1) << 11) | (((nv[66] >>> 0) & 0x1) << 12) | (((nv[66] >>> 0) & 0x1) << 13) | (((nv[66] >>> 0) & 0x1) << 14) | (((nv[66] >>> 0) & 0x1) << 15) | (((nv[66] >>> 0) & 0x1) << 16) | (((nv[66] >>> 0) & 0x1) << 17) | (((nv[66] >>> 0) & 0x1) << 18) | (((nv[66] >>> 0) & 0x1) << 19)
+            if !fpres[3] || forced[3] != _lv
+                forced[3] = _lv; fpres[3] = true; changed = true
+            end
+        end
+        if ((nv[25] >>> 0) & 0x1) != 0   # R1[1] async load
+            _lv = ((nv[38] >>> 0) & 0xfffff)
+            if !fpres[4] || forced[4] != _lv
+                forced[4] = _lv; fpres[4] = true; changed = true
+            end
+        end
+        changed || break
+    end
+    cprevf[1] = ((nv[15] >>> 0) & 0x1)   # R2[1] frame
+    dprevf[1] = ((nv[25] >>> 0) & 0x1)
+    dprevf[2] = ((nv[42] >>> 0) & 0xfffff)
+    dprevf[3] = ((nv[61] >>> 3) & 0xfffff)
+    dprevf[4] = ((nv[15] >>> 0) & 0x1)
+    cprevf[2] = ((nv[15] >>> 0) & 0x1)   # R3[1] frame
+    dprevf[5] = ((nv[25] >>> 0) & 0x1)
+    dprevf[6] = ((nv[66] >>> 0) & 0x1) | (((nv[66] >>> 0) & 0x1) << 1) | (((nv[66] >>> 0) & 0x1) << 2) | (((nv[66] >>> 0) & 0x1) << 3) | (((nv[66] >>> 0) & 0x1) << 4) | (((nv[66] >>> 0) & 0x1) << 5) | (((nv[66] >>> 0) & 0x1) << 6) | (((nv[66] >>> 0) & 0x1) << 7) | (((nv[66] >>> 0) & 0x1) << 8) | (((nv[66] >>> 0) & 0x1) << 9) | (((nv[66] >>> 0) & 0x1) << 10) | (((nv[66] >>> 0) & 0x1) << 11) | (((nv[66] >>> 0) & 0x1) << 12) | (((nv[66] >>> 0) & 0x1) << 13) | (((nv[66] >>> 0) & 0x1) << 14) | (((nv[66] >>> 0) & 0x1) << 15) | (((nv[66] >>> 0) & 0x1) << 16) | (((nv[66] >>> 0) & 0x1) << 17) | (((nv[66] >>> 0) & 0x1) << 18) | (((nv[66] >>> 0) & 0x1) << 19)
+    dprevf[7] = ((nv[67] >>> 3) & 0xfffff)
+    dprevf[8] = ((nv[15] >>> 0) & 0x1)
+    cprevf[3] = ((nv[15] >>> 0) & 0x1)   # R4[1] frame
+    dprevf[9] = ((nv[25] >>> 0) & 0x1)
+    dprevf[10] = ((nv[66] >>> 0) & 0x1) | (((nv[66] >>> 0) & 0x1) << 1) | (((nv[66] >>> 0) & 0x1) << 2) | (((nv[66] >>> 0) & 0x1) << 3) | (((nv[66] >>> 0) & 0x1) << 4) | (((nv[66] >>> 0) & 0x1) << 5) | (((nv[66] >>> 0) & 0x1) << 6) | (((nv[66] >>> 0) & 0x1) << 7) | (((nv[66] >>> 0) & 0x1) << 8) | (((nv[66] >>> 0) & 0x1) << 9) | (((nv[66] >>> 0) & 0x1) << 10) | (((nv[66] >>> 0) & 0x1) << 11) | (((nv[66] >>> 0) & 0x1) << 12) | (((nv[66] >>> 0) & 0x1) << 13) | (((nv[66] >>> 0) & 0x1) << 14) | (((nv[66] >>> 0) & 0x1) << 15) | (((nv[66] >>> 0) & 0x1) << 16) | (((nv[66] >>> 0) & 0x1) << 17) | (((nv[66] >>> 0) & 0x1) << 18) | (((nv[66] >>> 0) & 0x1) << 19)
+    dprevf[11] = ((nv[20] >>> 3) & 0xfffff)
+    dprevf[12] = ((nv[15] >>> 0) & 0x1)
+    cprevf[4] = ((nv[15] >>> 0) & 0x1)   # R1[1] frame
+    dprevf[13] = ((nv[25] >>> 0) & 0x1)
+    dprevf[14] = ((nv[38] >>> 0) & 0xfffff)
+    dprevf[15] = ((nv[59] >>> 3) & 0xfffff)
+    dprevf[16] = ((nv[15] >>> 0) & 0x1)
+    return nothing
+end
+function ldi_rsntr3_yml_final(cx::Ctx, off::Int, nxt::Vector{UInt64})
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    _ic1 = cx.comp.insts[12]
+    _ic2 = cx.comp.insts[17]
+    _ic3 = cx.comp.insts[18]
+    _ic4 = cx.comp.insts[21]
+    # R2[1]
+    pv[1] = ((nv[25] >>> 0) & 0x1)
+    pv[2] = ((nv[42] >>> 0) & 0xfffff)
+    pv[3] = ((nv[61] >>> 3) & 0xfffff)
+    pv[4] = ((nv[15] >>> 0) & 0x1)
+    nxt[off + 2] = fire_seq_nxt(103, pv, _ic1.nslot, fpres[1] ? forced[1] : nxt[off + 2], _ic1.wids)
+    # R3[1]
+    pv[1] = ((nv[25] >>> 0) & 0x1)
+    pv[2] = ((nv[66] >>> 0) & 0x1) | (((nv[66] >>> 0) & 0x1) << 1) | (((nv[66] >>> 0) & 0x1) << 2) | (((nv[66] >>> 0) & 0x1) << 3) | (((nv[66] >>> 0) & 0x1) << 4) | (((nv[66] >>> 0) & 0x1) << 5) | (((nv[66] >>> 0) & 0x1) << 6) | (((nv[66] >>> 0) & 0x1) << 7) | (((nv[66] >>> 0) & 0x1) << 8) | (((nv[66] >>> 0) & 0x1) << 9) | (((nv[66] >>> 0) & 0x1) << 10) | (((nv[66] >>> 0) & 0x1) << 11) | (((nv[66] >>> 0) & 0x1) << 12) | (((nv[66] >>> 0) & 0x1) << 13) | (((nv[66] >>> 0) & 0x1) << 14) | (((nv[66] >>> 0) & 0x1) << 15) | (((nv[66] >>> 0) & 0x1) << 16) | (((nv[66] >>> 0) & 0x1) << 17) | (((nv[66] >>> 0) & 0x1) << 18) | (((nv[66] >>> 0) & 0x1) << 19)
+    pv[3] = ((nv[67] >>> 3) & 0xfffff)
+    pv[4] = ((nv[15] >>> 0) & 0x1)
+    nxt[off + 3] = fire_seq_nxt(103, pv, _ic2.nslot, fpres[2] ? forced[2] : nxt[off + 3], _ic2.wids)
+    # R4[1]
+    pv[1] = ((nv[25] >>> 0) & 0x1)
+    pv[2] = ((nv[66] >>> 0) & 0x1) | (((nv[66] >>> 0) & 0x1) << 1) | (((nv[66] >>> 0) & 0x1) << 2) | (((nv[66] >>> 0) & 0x1) << 3) | (((nv[66] >>> 0) & 0x1) << 4) | (((nv[66] >>> 0) & 0x1) << 5) | (((nv[66] >>> 0) & 0x1) << 6) | (((nv[66] >>> 0) & 0x1) << 7) | (((nv[66] >>> 0) & 0x1) << 8) | (((nv[66] >>> 0) & 0x1) << 9) | (((nv[66] >>> 0) & 0x1) << 10) | (((nv[66] >>> 0) & 0x1) << 11) | (((nv[66] >>> 0) & 0x1) << 12) | (((nv[66] >>> 0) & 0x1) << 13) | (((nv[66] >>> 0) & 0x1) << 14) | (((nv[66] >>> 0) & 0x1) << 15) | (((nv[66] >>> 0) & 0x1) << 16) | (((nv[66] >>> 0) & 0x1) << 17) | (((nv[66] >>> 0) & 0x1) << 18) | (((nv[66] >>> 0) & 0x1) << 19)
+    pv[3] = ((nv[20] >>> 3) & 0xfffff)
+    pv[4] = ((nv[15] >>> 0) & 0x1)
+    nxt[off + 4] = fire_seq_nxt(103, pv, _ic3.nslot, fpres[3] ? forced[3] : nxt[off + 4], _ic3.wids)
+    # R1[1]
+    pv[1] = ((nv[25] >>> 0) & 0x1)
+    pv[2] = ((nv[38] >>> 0) & 0xfffff)
+    pv[3] = ((nv[59] >>> 3) & 0xfffff)
+    pv[4] = ((nv[15] >>> 0) & 0x1)
+    nxt[off + 5] = fire_seq_nxt(103, pv, _ic4.nslot, fpres[4] ? forced[4] : nxt[off + 5], _ic4.wids)
+    return nothing
+end
+_gen_reg_settle!(FPK("36eb76234ad2dfdf"), ldi_rsntr3_yml_settle, ldi_rsntr3_yml_final)
 
 # ======== /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/ldi_rsntr4.yml ========
 
@@ -4652,6 +6493,108 @@ function ldi_rsntr4_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt
         nv[60] = (nv[60] & 0xfffffffffffffff0) | (((ov[1] >>> 28) & 0xf) << 0)
 end
 _gen_reg!(FPK("5f53cda6fde4f9b6"), ldi_rsntr4_yml)
+function ldi_rsntr4_yml_settle(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    _ic1 = cx.comp.insts[12]
+    _ic2 = cx.comp.insts[17]
+    _ic3 = cx.comp.insts[18]
+    _ic4 = cx.comp.insts[21]
+    loaded = cx.loaded
+    fill!(loaded, false)
+    for _ in 1:8
+        ldi_rsntr4_yml(cx, cur, off, nxt, depth)
+        changed = false
+        if ((nv[26] >>> 0) & 0x1) != 0   # R2[1] async load
+            _lv = ((nv[42] >>> 0) & 0xffffff)
+            if !fpres[1] || forced[1] != _lv
+                forced[1] = _lv; fpres[1] = true; changed = true
+            end
+        end
+        if ((nv[26] >>> 0) & 0x1) != 0   # R3[1] async load
+            _lv = ((nv[68] >>> 0) & 0x1) | (((nv[68] >>> 0) & 0x1) << 1) | (((nv[68] >>> 0) & 0x1) << 2) | (((nv[68] >>> 0) & 0x1) << 3) | (((nv[68] >>> 0) & 0x1) << 4) | (((nv[68] >>> 0) & 0x1) << 5) | (((nv[68] >>> 0) & 0x1) << 6) | (((nv[68] >>> 0) & 0x1) << 7) | (((nv[68] >>> 0) & 0x1) << 8) | (((nv[68] >>> 0) & 0x1) << 9) | (((nv[68] >>> 0) & 0x1) << 10) | (((nv[68] >>> 0) & 0x1) << 11) | (((nv[68] >>> 0) & 0x1) << 12) | (((nv[68] >>> 0) & 0x1) << 13) | (((nv[68] >>> 0) & 0x1) << 14) | (((nv[68] >>> 0) & 0x1) << 15) | (((nv[68] >>> 0) & 0x1) << 16) | (((nv[68] >>> 0) & 0x1) << 17) | (((nv[68] >>> 0) & 0x1) << 18) | (((nv[68] >>> 0) & 0x1) << 19) | (((nv[68] >>> 0) & 0x1) << 20) | (((nv[68] >>> 0) & 0x1) << 21) | (((nv[68] >>> 0) & 0x1) << 22) | (((nv[68] >>> 0) & 0x1) << 23)
+            if !fpres[2] || forced[2] != _lv
+                forced[2] = _lv; fpres[2] = true; changed = true
+            end
+        end
+        if ((nv[26] >>> 0) & 0x1) != 0   # R4[1] async load
+            _lv = ((nv[68] >>> 0) & 0x1) | (((nv[68] >>> 0) & 0x1) << 1) | (((nv[68] >>> 0) & 0x1) << 2) | (((nv[68] >>> 0) & 0x1) << 3) | (((nv[68] >>> 0) & 0x1) << 4) | (((nv[68] >>> 0) & 0x1) << 5) | (((nv[68] >>> 0) & 0x1) << 6) | (((nv[68] >>> 0) & 0x1) << 7) | (((nv[68] >>> 0) & 0x1) << 8) | (((nv[68] >>> 0) & 0x1) << 9) | (((nv[68] >>> 0) & 0x1) << 10) | (((nv[68] >>> 0) & 0x1) << 11) | (((nv[68] >>> 0) & 0x1) << 12) | (((nv[68] >>> 0) & 0x1) << 13) | (((nv[68] >>> 0) & 0x1) << 14) | (((nv[68] >>> 0) & 0x1) << 15) | (((nv[68] >>> 0) & 0x1) << 16) | (((nv[68] >>> 0) & 0x1) << 17) | (((nv[68] >>> 0) & 0x1) << 18) | (((nv[68] >>> 0) & 0x1) << 19) | (((nv[68] >>> 0) & 0x1) << 20) | (((nv[68] >>> 0) & 0x1) << 21) | (((nv[68] >>> 0) & 0x1) << 22) | (((nv[68] >>> 0) & 0x1) << 23)
+            if !fpres[3] || forced[3] != _lv
+                forced[3] = _lv; fpres[3] = true; changed = true
+            end
+        end
+        if ((nv[26] >>> 0) & 0x1) != 0   # R1[1] async load
+            _lv = ((nv[39] >>> 0) & 0xffffff)
+            if !fpres[4] || forced[4] != _lv
+                forced[4] = _lv; fpres[4] = true; changed = true
+            end
+        end
+        changed || break
+    end
+    cprevf[1] = ((nv[15] >>> 0) & 0x1)   # R2[1] frame
+    dprevf[1] = ((nv[26] >>> 0) & 0x1)
+    dprevf[2] = ((nv[42] >>> 0) & 0xffffff)
+    dprevf[3] = ((nv[62] >>> 4) & 0xffffff)
+    dprevf[4] = ((nv[15] >>> 0) & 0x1)
+    cprevf[2] = ((nv[15] >>> 0) & 0x1)   # R3[1] frame
+    dprevf[5] = ((nv[26] >>> 0) & 0x1)
+    dprevf[6] = ((nv[68] >>> 0) & 0x1) | (((nv[68] >>> 0) & 0x1) << 1) | (((nv[68] >>> 0) & 0x1) << 2) | (((nv[68] >>> 0) & 0x1) << 3) | (((nv[68] >>> 0) & 0x1) << 4) | (((nv[68] >>> 0) & 0x1) << 5) | (((nv[68] >>> 0) & 0x1) << 6) | (((nv[68] >>> 0) & 0x1) << 7) | (((nv[68] >>> 0) & 0x1) << 8) | (((nv[68] >>> 0) & 0x1) << 9) | (((nv[68] >>> 0) & 0x1) << 10) | (((nv[68] >>> 0) & 0x1) << 11) | (((nv[68] >>> 0) & 0x1) << 12) | (((nv[68] >>> 0) & 0x1) << 13) | (((nv[68] >>> 0) & 0x1) << 14) | (((nv[68] >>> 0) & 0x1) << 15) | (((nv[68] >>> 0) & 0x1) << 16) | (((nv[68] >>> 0) & 0x1) << 17) | (((nv[68] >>> 0) & 0x1) << 18) | (((nv[68] >>> 0) & 0x1) << 19) | (((nv[68] >>> 0) & 0x1) << 20) | (((nv[68] >>> 0) & 0x1) << 21) | (((nv[68] >>> 0) & 0x1) << 22) | (((nv[68] >>> 0) & 0x1) << 23)
+    dprevf[7] = ((nv[69] >>> 1) & 0xffffff)
+    dprevf[8] = ((nv[15] >>> 0) & 0x1)
+    cprevf[3] = ((nv[15] >>> 0) & 0x1)   # R4[1] frame
+    dprevf[9] = ((nv[26] >>> 0) & 0x1)
+    dprevf[10] = ((nv[68] >>> 0) & 0x1) | (((nv[68] >>> 0) & 0x1) << 1) | (((nv[68] >>> 0) & 0x1) << 2) | (((nv[68] >>> 0) & 0x1) << 3) | (((nv[68] >>> 0) & 0x1) << 4) | (((nv[68] >>> 0) & 0x1) << 5) | (((nv[68] >>> 0) & 0x1) << 6) | (((nv[68] >>> 0) & 0x1) << 7) | (((nv[68] >>> 0) & 0x1) << 8) | (((nv[68] >>> 0) & 0x1) << 9) | (((nv[68] >>> 0) & 0x1) << 10) | (((nv[68] >>> 0) & 0x1) << 11) | (((nv[68] >>> 0) & 0x1) << 12) | (((nv[68] >>> 0) & 0x1) << 13) | (((nv[68] >>> 0) & 0x1) << 14) | (((nv[68] >>> 0) & 0x1) << 15) | (((nv[68] >>> 0) & 0x1) << 16) | (((nv[68] >>> 0) & 0x1) << 17) | (((nv[68] >>> 0) & 0x1) << 18) | (((nv[68] >>> 0) & 0x1) << 19) | (((nv[68] >>> 0) & 0x1) << 20) | (((nv[68] >>> 0) & 0x1) << 21) | (((nv[68] >>> 0) & 0x1) << 22) | (((nv[68] >>> 0) & 0x1) << 23)
+    dprevf[11] = ((nv[20] >>> 3) & 0xffffff)
+    dprevf[12] = ((nv[15] >>> 0) & 0x1)
+    cprevf[4] = ((nv[15] >>> 0) & 0x1)   # R1[1] frame
+    dprevf[13] = ((nv[26] >>> 0) & 0x1)
+    dprevf[14] = ((nv[39] >>> 0) & 0xffffff)
+    dprevf[15] = ((nv[59] >>> 4) & 0xffffff)
+    dprevf[16] = ((nv[15] >>> 0) & 0x1)
+    return nothing
+end
+function ldi_rsntr4_yml_final(cx::Ctx, off::Int, nxt::Vector{UInt64})
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    _ic1 = cx.comp.insts[12]
+    _ic2 = cx.comp.insts[17]
+    _ic3 = cx.comp.insts[18]
+    _ic4 = cx.comp.insts[21]
+    # R2[1]
+    pv[1] = ((nv[26] >>> 0) & 0x1)
+    pv[2] = ((nv[42] >>> 0) & 0xffffff)
+    pv[3] = ((nv[62] >>> 4) & 0xffffff)
+    pv[4] = ((nv[15] >>> 0) & 0x1)
+    nxt[off + 2] = fire_seq_nxt(103, pv, _ic1.nslot, fpres[1] ? forced[1] : nxt[off + 2], _ic1.wids)
+    # R3[1]
+    pv[1] = ((nv[26] >>> 0) & 0x1)
+    pv[2] = ((nv[68] >>> 0) & 0x1) | (((nv[68] >>> 0) & 0x1) << 1) | (((nv[68] >>> 0) & 0x1) << 2) | (((nv[68] >>> 0) & 0x1) << 3) | (((nv[68] >>> 0) & 0x1) << 4) | (((nv[68] >>> 0) & 0x1) << 5) | (((nv[68] >>> 0) & 0x1) << 6) | (((nv[68] >>> 0) & 0x1) << 7) | (((nv[68] >>> 0) & 0x1) << 8) | (((nv[68] >>> 0) & 0x1) << 9) | (((nv[68] >>> 0) & 0x1) << 10) | (((nv[68] >>> 0) & 0x1) << 11) | (((nv[68] >>> 0) & 0x1) << 12) | (((nv[68] >>> 0) & 0x1) << 13) | (((nv[68] >>> 0) & 0x1) << 14) | (((nv[68] >>> 0) & 0x1) << 15) | (((nv[68] >>> 0) & 0x1) << 16) | (((nv[68] >>> 0) & 0x1) << 17) | (((nv[68] >>> 0) & 0x1) << 18) | (((nv[68] >>> 0) & 0x1) << 19) | (((nv[68] >>> 0) & 0x1) << 20) | (((nv[68] >>> 0) & 0x1) << 21) | (((nv[68] >>> 0) & 0x1) << 22) | (((nv[68] >>> 0) & 0x1) << 23)
+    pv[3] = ((nv[69] >>> 1) & 0xffffff)
+    pv[4] = ((nv[15] >>> 0) & 0x1)
+    nxt[off + 3] = fire_seq_nxt(103, pv, _ic2.nslot, fpres[2] ? forced[2] : nxt[off + 3], _ic2.wids)
+    # R4[1]
+    pv[1] = ((nv[26] >>> 0) & 0x1)
+    pv[2] = ((nv[68] >>> 0) & 0x1) | (((nv[68] >>> 0) & 0x1) << 1) | (((nv[68] >>> 0) & 0x1) << 2) | (((nv[68] >>> 0) & 0x1) << 3) | (((nv[68] >>> 0) & 0x1) << 4) | (((nv[68] >>> 0) & 0x1) << 5) | (((nv[68] >>> 0) & 0x1) << 6) | (((nv[68] >>> 0) & 0x1) << 7) | (((nv[68] >>> 0) & 0x1) << 8) | (((nv[68] >>> 0) & 0x1) << 9) | (((nv[68] >>> 0) & 0x1) << 10) | (((nv[68] >>> 0) & 0x1) << 11) | (((nv[68] >>> 0) & 0x1) << 12) | (((nv[68] >>> 0) & 0x1) << 13) | (((nv[68] >>> 0) & 0x1) << 14) | (((nv[68] >>> 0) & 0x1) << 15) | (((nv[68] >>> 0) & 0x1) << 16) | (((nv[68] >>> 0) & 0x1) << 17) | (((nv[68] >>> 0) & 0x1) << 18) | (((nv[68] >>> 0) & 0x1) << 19) | (((nv[68] >>> 0) & 0x1) << 20) | (((nv[68] >>> 0) & 0x1) << 21) | (((nv[68] >>> 0) & 0x1) << 22) | (((nv[68] >>> 0) & 0x1) << 23)
+    pv[3] = ((nv[20] >>> 3) & 0xffffff)
+    pv[4] = ((nv[15] >>> 0) & 0x1)
+    nxt[off + 4] = fire_seq_nxt(103, pv, _ic3.nslot, fpres[3] ? forced[3] : nxt[off + 4], _ic3.wids)
+    # R1[1]
+    pv[1] = ((nv[26] >>> 0) & 0x1)
+    pv[2] = ((nv[39] >>> 0) & 0xffffff)
+    pv[3] = ((nv[59] >>> 4) & 0xffffff)
+    pv[4] = ((nv[15] >>> 0) & 0x1)
+    nxt[off + 5] = fire_seq_nxt(103, pv, _ic4.nslot, fpres[4] ? forced[4] : nxt[off + 5], _ic4.wids)
+    return nothing
+end
+_gen_reg_settle!(FPK("5f53cda6fde4f9b6"), ldi_rsntr4_yml_settle, ldi_rsntr4_yml_final)
 
 # ---- level: km_cs_mult4.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/ldi_rsntr4.yml)  fingerprint 5e67bb7abcc4ffb0
 function km_cs_mult4_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
@@ -4808,6 +6751,32 @@ function km_cs_mult4_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UIn
         nv[19] = (nv[19] & 0xfffffffffffffffe) | (((ov[1] >>> 28) & 0x1) << 0)
 end
 _gen_reg!(FPK("5e67bb7abcc4ffb0"), km_cs_mult4_yml)
+function km_cs_mult4_yml_settle(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    loaded = cx.loaded
+    fill!(loaded, false)
+    for _ in 1:8
+        km_cs_mult4_yml(cx, cur, off, nxt, depth)
+        changed = false
+        changed || break
+    end
+    return nothing
+end
+function km_cs_mult4_yml_final(cx::Ctx, off::Int, nxt::Vector{UInt64})
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    return nothing
+end
+_gen_reg_settle!(FPK("5e67bb7abcc4ffb0"), km_cs_mult4_yml_settle, km_cs_mult4_yml_final)
 
 # ---- level: km_coeff_mux4.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/ldi_rsntr4.yml)  fingerprint f7ab73672518e344
 function km_coeff_mux4_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
@@ -7013,3 +8982,29 @@ function km_coeff_mux4_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{U
         nv[16] = (nv[16] & 0xffffffffff7fffff) | (((ov[1] >>> 0) & 0x1) << 23)
 end
 _gen_reg!(FPK("f7ab73672518e344"), km_coeff_mux4_yml)
+function km_coeff_mux4_yml_settle(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    loaded = cx.loaded
+    fill!(loaded, false)
+    for _ in 1:8
+        km_coeff_mux4_yml(cx, cur, off, nxt, depth)
+        changed = false
+        changed || break
+    end
+    return nothing
+end
+function km_coeff_mux4_yml_final(cx::Ctx, off::Int, nxt::Vector{UInt64})
+    nv = cx.netval
+    pv = cx.pv
+    fpres = cx.fpres
+    forced = cx.forced
+    cprevf = cx.cprevf
+    dprevf = cx.dprevf
+    return nothing
+end
+_gen_reg_settle!(FPK("f7ab73672518e344"), km_coeff_mux4_yml_settle, km_coeff_mux4_yml_final)

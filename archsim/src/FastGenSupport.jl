@@ -23,6 +23,15 @@ const NOGEN = get(ENV, "ARCHJL_NOGEN", "") == "1"
 """Registry: compiled-tree fingerprint -> generated evaluator function."""
 const GEN_REG = Dict{UInt64,Function}()
 
+"""Registry (codegen-v2): fingerprint -> the level's generated settle_half! and final next-state loop."""
+const GEN_SETTLE = Dict{UInt64,Tuple{Function,Function}}()
+
+"""Register a level's generated register bookkeeping (from FastGen.jl at include time)."""
+function _gen_reg_settle!(fp::UInt64, fsettle::Function, ffinal::Function)
+    GEN_SETTLE[fp] = (fsettle, ffinal)
+    return nothing
+end
+
 """Register a generated evaluator (called from the generated FastGen.jl at include time)."""
 function _gen_reg!(fp::UInt64, f::Function)
     GEN_REG[fp] = f
@@ -221,6 +230,9 @@ function _resolve_gen!(cx::Ctx)
     fp = compile_fingerprint(comp)
     if haskey(GEN_REG, fp)
         cx.evalfn = GEN_REG[fp]
+        if haskey(GEN_SETTLE, fp)
+            cx.settlefn, cx.finalfn = GEN_SETTLE[fp]
+        end
     elseif normpath(abspath(comp.path)) in _genset()
         println(stderr, "julia_struct: no generated evaluator for ", comp.name,
                 " (", basename(comp.path), ") - fingerprint changed or never generated;",

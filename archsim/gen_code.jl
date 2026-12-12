@@ -34,7 +34,7 @@ using ArchStruct
 const HERE = @__DIR__                              # archsim/
 const MANIFEST = joinpath(HERE, "gen_set.txt")
 const FASTGEN = joinpath(HERE, "src", "FastGen.jl")
-const CODEGEN_VERSION = "codegen-v1"
+const CODEGEN_VERSION = "codegen-v2"
 
 const HEADER = """# Netlists with generated code (mirrors Swift's Resources/archsim_gen.txt workflow).
 # Format: one entry per line, "<absolute YAML path>[ <tree-fingerprint-hex>...]" — the trailing
@@ -396,6 +396,137 @@ function emit_level!(ec::EC, cc::ArchStruct.Compiled, fp::UInt64, srcyml::String
     end
     pl(ec, 0, "end")
     pl(ec, 0, "_gen_reg!(FPK(\"$(string(fp; base=16))\"), $fname)")
+    emit_settle!(ec, cc, fp, fname)
+    return nothing
+end
+
+# ---- register bookkeeping (codegen-v2): settle_half!/settle_tail! and step_core!'s final loop ----
+#
+# Transcriptions of FastSim.jl's settle_half! (with settle_tail!) and of step_core!'s "sequential
+# models' next states" loop, per level, with every gather block, register ordinal, frame index,
+# clock-domain test (mainclk/midclk of the instance's clock net) and slot resolved at emit time.
+# The settle function calls the level's evaluator directly (no Function-typed dispatch per pass).
+# Same operation order as the interpreter; the interpreter stays the reference (ARCHJL_NOGEN=1).
+
+"""pinval(cx, ic, slot, i) as a literal expression (slot < 1 reads 0)."""
+function slot_expr(ic::ArchStruct.InstC, slot::Int, i::Int)
+    slot >= 1 || return "zero(UInt64)"
+    bid = i * ic.ng + (slot - 1)
+    o = ic.gp_off[bid + 1]; la = ic.gp_off[bid + 2] - 1
+    return join_terms([gather_term(ic.pruns[t]) for t in o:la])
+end
+
+"""new_ctx's static frame layout: per seq instance k, the register ordinal base and the cprev /
+dprev frame bases (-1 when the instance has no clock pin)."""
+function frame_layout(cc::ArchStruct.Compiled)
+    nseq = length(cc.seq_insts)
+    ro0 = zeros(Int, nseq); cp0f = fill(-1, nseq); dp0f = fill(-1, nseq)
+    ro = 0; cb = 0; db = 0
+    for k in 1:nseq
+        ic = cc.insts[cc.seq_insts[k]]
+        ro0[k] = ro; ro += ic.n
+        if ic.hasck
+            cp0f[k] = cb; cb += ic.n
+            dp0f[k] = db; db += ic.n * ic.ng
+        end
+    end
+    return ro0, cp0f, dp0f
+end
+
+derived(cc, ic, i) = ic.hasck && !cc.mainclk[ic.cknet[i + 1]] && !cc.midclk[ic.cknet[i + 1]]
+
+function emit_settle!(ec::EC, cc::ArchStruct.Compiled, fp::UInt64, fname::String)
+    nseq = length(cc.seq_insts)
+    ro0, cp0f, dp0f = frame_layout(cc)
+    hdr(f) = begin
+        pl(ec, 4, "nv = cx.netval"); pl(ec, 4, "pv = cx.pv")
+        pl(ec, 4, "fpres = cx.fpres"); pl(ec, 4, "forced = cx.forced")
+        pl(ec, 4, "cprevf = cx.cprevf"); pl(ec, 4, "dprevf = cx.dprevf")
+        for k in 1:nseq
+            pl(ec, 4, "_ic$k = cx.comp.insts[$(cc.seq_insts[k])]")
+        end
+    end
+
+    # --- settle_half! ---
+    pl(ec, 0, "function $(fname)_settle(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)")
+    hdr(nothing)
+    pl(ec, 4, "loaded = cx.loaded")
+    pl(ec, 4, "fill!(loaded, false)")
+    pl(ec, 4, "for _ in 1:8")
+    pl(ec, 8, "$fname(cx, cur, off, nxt, depth)")
+    pl(ec, 8, "changed = false")
+    for k in 1:nseq
+        ic = cc.insts[cc.seq_insts[k]]
+        for i in 0:ic.n - 1
+            ro = ro0[k] + i + 1
+            rs = "off + $(ic.reg0 + i)"
+            if ic.clrp >= 0
+                pl(ec, 8, "if $(slot_expr(ic, ic.clrp, i)) != 0 && (!fpres[$ro] || forced[$ro] != 0)   # $(ic.name)[$(i + 1)] clear")
+                pl(ec, 12, "forced[$ro] = zero(UInt64); fpres[$ro] = true; changed = true")
+                pl(ec, 8, "end")
+            end
+            if ic.ldp[1] >= 0
+                pl(ec, 8, "if $(slot_expr(ic, ic.ldp[1], i)) != 0   # $(ic.name)[$(i + 1)] async load")
+                pl(ec, 12, "_lv = $(ic.ldp[2] >= 0 ? slot_expr(ic, ic.ldp[2], i) : "zero(UInt64)")")
+                pl(ec, 12, "if !fpres[$ro] || forced[$ro] != _lv")
+                pl(ec, 16, "forced[$ro] = _lv; fpres[$ro] = true; changed = true")
+                pl(ec, 12, "end")
+                pl(ec, 8, "end")
+            end
+            if derived(cc, ic, i)
+                cpi = cp0f[k] + i + 1
+                pl(ec, 8, "if !loaded[$ro] && cprevf[$cpi] == 1 && $(slot_expr(ic, ic.clkpin, i)) == 0   # $(ic.name)[$(i + 1)] derived clock fell")
+                for g in 1:ic.ng
+                    pl(ec, 12, "pv[$g] = dprevf[$(dp0f[k] + i * ic.ng + g)]")
+                end
+                pl(ec, 12, "nxt[$rs] = fire_seq_nxt($(ic.mid), pv, _ic$k.nslot, nxt[$rs], _ic$k.wids)")
+                pl(ec, 12, "loaded[$ro] = true; changed = true")
+                pl(ec, 8, "end")
+            end
+        end
+    end
+    pl(ec, 8, "changed || break")
+    pl(ec, 4, "end")
+    # settle_tail!
+    for k in 1:nseq
+        ic = cc.insts[cc.seq_insts[k]]
+        ic.hasck || continue
+        for i in 0:ic.n - 1
+            pl(ec, 4, "cprevf[$(cp0f[k] + i + 1)] = $(slot_expr(ic, ic.clkpin, i))   # $(ic.name)[$(i + 1)] frame")
+            for g in 1:ic.ng
+                pl(ec, 4, "dprevf[$(dp0f[k] + i * ic.ng + g)] = $(slot_expr(ic, g, i))")
+            end
+        end
+    end
+    pl(ec, 4, "return nothing")
+    pl(ec, 0, "end")
+
+    # --- step_core!'s sequential models' next states ---
+    pl(ec, 0, "function $(fname)_final(cx::Ctx, off::Int, nxt::Vector{UInt64})")
+    hdr(nothing)
+    for k in 1:nseq
+        ic = cc.insts[cc.seq_insts[k]]
+        for i in 0:ic.n - 1
+            ro = ro0[k] + i + 1
+            rs = "off + $(ic.reg0 + i)"
+            pl(ec, 4, "# $(ic.name)[$(i + 1)]")
+            if !ic.hasck || cc.mainclk[ic.cknet[i + 1]]
+                emit_gather_i!(ec, 4, ic, i)
+                pl(ec, 4, "nxt[$rs] = fire_seq_nxt($(ic.mid), pv, _ic$k.nslot, fpres[$ro] ? forced[$ro] : nxt[$rs], _ic$k.wids)")
+            else
+                pl(ec, 4, "nxt[$rs] = fpres[$ro] ? forced[$ro] : nxt[$rs]")
+                if !cc.midclk[ic.cknet[i + 1]]
+                    pl(ec, 4, "nxt[off + $(ic.cp0 + i)] = cprevf[$(cp0f[k] + i + 1)]")
+                    for g in 1:ic.ng
+                        pl(ec, 4, "nxt[off + $(ic.dp0 + i * ic.ng + g)] = dprevf[$(dp0f[k] + i * ic.ng + g)]")
+                    end
+                end
+            end
+        end
+    end
+    pl(ec, 4, "return nothing")
+    pl(ec, 0, "end")
+    pl(ec, 0, "_gen_reg_settle!(FPK(\"$(string(fp; base=16))\"), $(fname)_settle, $(fname)_final)")
     return nothing
 end
 
