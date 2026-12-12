@@ -144,6 +144,12 @@ iteration `time.perf_counter` timings.
 | toDbl | <=1.2 | 4.4 | — |
 | hex | **15.9** | 46.3 | — |
 
+Swift since 2026-12-12 (Swift TwosCmplt 18bbddc, Swift 6.4.3): exponent alignment is compiled out by
+default (`TWOSCMPLT_EXP_ALIGN`) and the unused `TwoCmplt.repr` String field was removed. Measured with
+the benchmark's operands passed through an opaque call (needed once the struct became plain data),
+minus that call's cost: add 16.1, add Int 9.4, mul 15.9, and 13.8 ns (were 32.8 / 25.7 / 24.4 / 20.9
+on the same harness). Details: SimLib `docs/Fast_Simulation.md` section 3.6.
+
 Findings:
 
 1. Julia is ~5-10x faster than Swift on compute-bound ops (add ~2.5 vs 18.8; csA3 ~2.2
