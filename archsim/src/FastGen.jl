@@ -4165,6 +4165,1570 @@ function cx_csa2m2_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt6
 end
 _gen_reg!(FPK("7844ecb5c21228cf"), cx_csa2m2_yml)
 
+# ======== /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_fltr3e.yml ========
+
+# ---- level: cmplx_fltr3e.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_fltr3e.yml)  fingerprint dd31ab7998aa808e
+function cmplx_fltr3e_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    ov = cx.ov
+    fill!(nv, zero(UInt64))
+    cx.placing && place_inputs!(cx, cx.srcvec, cx.srcbase)
+    # moore FLTR -> CMPLX_FLTR3D (subs[2]), region size 138
+    sub = get_ctx!(cx.reg, cx.comp.subs[2])
+        # FLTR[1]
+        step_into!(sub, cur, off + 168, nxt, cx.limb, 0, true, depth + 1)
+        copysg_seg!(nv, sub.netval, 32, 0, 20, 0, 20)
+        copysg_seg!(nv, sub.netval, 34, 0, 21, 0, 20)
+        copysg_seg!(nv, sub.netval, 36, 0, 22, 0, 20)
+        copysg_seg!(nv, sub.netval, 37, 0, 23, 0, 20)
+        copysg_seg!(nv, sub.netval, 38, 0, 24, 0, 20)
+        copysg_seg!(nv, sub.netval, 40, 0, 25, 0, 20)
+        copysg_seg!(nv, sub.netval, 43, 0, 26, 0, 20)
+        copysg_seg!(nv, sub.netval, 45, 0, 27, 0, 20)
+    # model BUF_0 (BUF20_1X1, mid 4), n=1, ng=1
+        # BUF_0[1]
+        pv[1] = ((nv[1] >>> 0) & 0x1)
+        _r1 = pv[1]
+        ov[1] = _r1
+        nv[2] = (nv[2] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
+    # subcell GENR (kind 3) -> KM_COEFF_GEN5 (subs[1]), region size 83
+    sub = get_ctx!(cx.reg, cx.comp.subs[1])
+        # GENR[1]
+        lim = cx.limb
+        fill!(lim, zero(UInt64))
+        pv[1] = ((nv[18] >>> 0) & 0xfffff)
+        pv[2] = ((nv[19] >>> 0) & 0x1)
+        pv[3] = ((nv[4] >>> 0) & 0x1)
+        pv[4] = ((nv[2] >>> 0) & 0x1)
+        lim[1] = pv[1]
+        lim[2] = pv[2]
+        lim[3] = pv[3]
+        lim[4] = pv[4]
+        step_into!(sub, cur, off + 2, nxt, cx.limb, 0, false, depth + 1)
+        copysg_seg!(nv, sub.netval, 11, 0, 12, 0, 64)
+        copysg_seg!(nv, sub.netval, 12, 0, 13, 0, 64)
+        copysg_seg!(nv, sub.netval, 13, 0, 14, 0, 64)
+        copysg_seg!(nv, sub.netval, 14, 0, 15, 0, 64)
+        copysg_seg!(nv, sub.netval, 15, 0, 16, 0, 64)
+        copysg_seg!(nv, sub.netval, 16, 0, 17, 0, 64)
+    # subcell GENQ (kind 3) -> KM_COEFF_GEN5 (subs[1]), region size 83
+    sub = get_ctx!(cx.reg, cx.comp.subs[1])
+        # GENQ[1]
+        lim = cx.limb
+        fill!(lim, zero(UInt64))
+        pv[1] = ((nv[11] >>> 0) & 0xfffff)
+        pv[2] = ((nv[19] >>> 0) & 0x1)
+        pv[3] = ((nv[4] >>> 0) & 0x1)
+        pv[4] = ((nv[2] >>> 0) & 0x1)
+        lim[1] = pv[1]
+        lim[2] = pv[2]
+        lim[3] = pv[3]
+        lim[4] = pv[4]
+        step_into!(sub, cur, off + 85, nxt, cx.limb, 0, false, depth + 1)
+        copysg_seg!(nv, sub.netval, 11, 0, 5, 0, 64)
+        copysg_seg!(nv, sub.netval, 12, 0, 6, 0, 64)
+        copysg_seg!(nv, sub.netval, 13, 0, 7, 0, 64)
+        copysg_seg!(nv, sub.netval, 14, 0, 8, 0, 64)
+        copysg_seg!(nv, sub.netval, 15, 0, 9, 0, 64)
+        copysg_seg!(nv, sub.netval, 16, 0, 10, 0, 64)
+end
+_gen_reg!(FPK("dd31ab7998aa808e"), cmplx_fltr3e_yml)
+
+# ---- level: km_coeff_gen5.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_fltr3e.yml)  fingerprint 593fbc988927ec91
+function km_coeff_gen5_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    ov = cx.ov
+    fill!(nv, zero(UInt64))
+    cx.placing && place_inputs!(cx, cx.srcvec, cx.srcbase)
+    # seq X2 (SEQ mid 105), n=1, regs at off+2+i
+        # X2[1]
+        _stv = cx.fpres[1] ? cx.forced[1] : nxt[off + 2]
+        ov[1] = _stv
+        ov[2] = (~_stv & one(UInt64))
+        nv[42] = (nv[42] & 0xfffffffffffffffe) | (((ov[2] >>> 0) & 0x1) << 0)
+        nv[43] = (nv[43] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
+    # seq R1 (SEQ mid 104), n=1, regs at off+3+i
+        # R1[1]
+        _stv = cx.fpres[2] ? cx.forced[2] : nxt[off + 3]
+        ov[1] = _stv
+        nv[11] = (nv[11] & 0xffff000000ffffff) | (((ov[1] >>> 0) & 0xffffff) << 24)
+        nv[11] = (nv[11] & 0xffff000001ffffff) | (((ov[1] >>> 1) & 0x7fffff) << 25)
+        nv[11] = (nv[11] & 0xffff000003ffffff) | (((ov[1] >>> 2) & 0x3fffff) << 26)
+        nv[11] = (nv[11] & 0xffff000007ffffff) | (((ov[1] >>> 3) & 0x1fffff) << 27)
+        nv[11] = (nv[11] & 0xffff00000fffffff) | (((ov[1] >>> 4) & 0xfffff) << 28)
+        nv[11] = (nv[11] & 0xffff00001fffffff) | (((ov[1] >>> 5) & 0x7ffff) << 29)
+        nv[11] = (nv[11] & 0xffff00003fffffff) | (((ov[1] >>> 6) & 0x3ffff) << 30)
+        nv[11] = (nv[11] & 0xffff00007fffffff) | (((ov[1] >>> 7) & 0x1ffff) << 31)
+        nv[11] = (nv[11] & 0xffff0000ffffffff) | (((ov[1] >>> 8) & 0xffff) << 32)
+        nv[11] = (nv[11] & 0xffff0001ffffffff) | (((ov[1] >>> 9) & 0x7fff) << 33)
+        nv[11] = (nv[11] & 0xffff0003ffffffff) | (((ov[1] >>> 10) & 0x3fff) << 34)
+        nv[11] = (nv[11] & 0xffff0007ffffffff) | (((ov[1] >>> 11) & 0x1fff) << 35)
+        nv[11] = (nv[11] & 0xffff000fffffffff) | (((ov[1] >>> 12) & 0xfff) << 36)
+        nv[11] = (nv[11] & 0xffff001fffffffff) | (((ov[1] >>> 13) & 0x7ff) << 37)
+        nv[11] = (nv[11] & 0xffff003fffffffff) | (((ov[1] >>> 14) & 0x3ff) << 38)
+        nv[11] = (nv[11] & 0xffff007fffffffff) | (((ov[1] >>> 15) & 0x1ff) << 39)
+        nv[11] = (nv[11] & 0xffff00ffffffffff) | (((ov[1] >>> 16) & 0xff) << 40)
+        nv[11] = (nv[11] & 0xffff01ffffffffff) | (((ov[1] >>> 17) & 0x7f) << 41)
+        nv[11] = (nv[11] & 0xffff03ffffffffff) | (((ov[1] >>> 18) & 0x3f) << 42)
+        nv[11] = (nv[11] & 0xffff07ffffffffff) | (((ov[1] >>> 19) & 0x1f) << 43)
+        nv[11] = (nv[11] & 0xffff0fffffffffff) | (((ov[1] >>> 20) & 0xf) << 44)
+        nv[11] = (nv[11] & 0xffff1fffffffffff) | (((ov[1] >>> 21) & 0x7) << 45)
+        nv[11] = (nv[11] & 0xffff3fffffffffff) | (((ov[1] >>> 22) & 0x3) << 46)
+        nv[11] = (nv[11] & 0xffff7fffffffffff) | (((ov[1] >>> 23) & 0x1) << 47)
+    # seq R2 (SEQ mid 104), n=1, regs at off+4+i
+        # R2[1]
+        _stv = cx.fpres[3] ? cx.forced[3] : nxt[off + 4]
+        ov[1] = _stv
+        scatter_seg!(nv, 11, 48, 24, 0, ov[1])
+        scatter_seg!(nv, 11, 49, 23, 1, ov[1])
+        scatter_seg!(nv, 11, 50, 22, 2, ov[1])
+        scatter_seg!(nv, 11, 51, 21, 3, ov[1])
+        scatter_seg!(nv, 11, 52, 20, 4, ov[1])
+        scatter_seg!(nv, 11, 53, 19, 5, ov[1])
+        scatter_seg!(nv, 11, 54, 18, 6, ov[1])
+        scatter_seg!(nv, 11, 55, 17, 7, ov[1])
+        scatter_seg!(nv, 11, 56, 16, 8, ov[1])
+        scatter_seg!(nv, 11, 57, 15, 9, ov[1])
+        scatter_seg!(nv, 11, 58, 14, 10, ov[1])
+        scatter_seg!(nv, 11, 59, 13, 11, ov[1])
+        scatter_seg!(nv, 11, 60, 12, 12, ov[1])
+        scatter_seg!(nv, 11, 61, 11, 13, ov[1])
+        scatter_seg!(nv, 11, 62, 10, 14, ov[1])
+        scatter_seg!(nv, 11, 63, 9, 15, ov[1])
+        nv[12] = (nv[12] & 0xffffffffffffff00) | (((ov[1] >>> 16) & 0xff) << 0)
+        nv[12] = (nv[12] & 0xffffffffffffff01) | (((ov[1] >>> 17) & 0x7f) << 1)
+        nv[12] = (nv[12] & 0xffffffffffffff03) | (((ov[1] >>> 18) & 0x3f) << 2)
+        nv[12] = (nv[12] & 0xffffffffffffff07) | (((ov[1] >>> 19) & 0x1f) << 3)
+        nv[12] = (nv[12] & 0xffffffffffffff0f) | (((ov[1] >>> 20) & 0xf) << 4)
+        nv[12] = (nv[12] & 0xffffffffffffff1f) | (((ov[1] >>> 21) & 0x7) << 5)
+        nv[12] = (nv[12] & 0xffffffffffffff3f) | (((ov[1] >>> 22) & 0x3) << 6)
+        nv[12] = (nv[12] & 0xffffffffffffff7f) | (((ov[1] >>> 23) & 0x1) << 7)
+    # seq R3 (SEQ mid 104), n=1, regs at off+5+i
+        # R3[1]
+        _stv = cx.fpres[4] ? cx.forced[4] : nxt[off + 5]
+        ov[1] = _stv
+        nv[12] = (nv[12] & 0xffffffff000000ff) | (((ov[1] >>> 0) & 0xffffff) << 8)
+        nv[12] = (nv[12] & 0xffffffff000001ff) | (((ov[1] >>> 1) & 0x7fffff) << 9)
+        nv[12] = (nv[12] & 0xffffffff000003ff) | (((ov[1] >>> 2) & 0x3fffff) << 10)
+        nv[12] = (nv[12] & 0xffffffff000007ff) | (((ov[1] >>> 3) & 0x1fffff) << 11)
+        nv[12] = (nv[12] & 0xffffffff00000fff) | (((ov[1] >>> 4) & 0xfffff) << 12)
+        nv[12] = (nv[12] & 0xffffffff00001fff) | (((ov[1] >>> 5) & 0x7ffff) << 13)
+        nv[12] = (nv[12] & 0xffffffff00003fff) | (((ov[1] >>> 6) & 0x3ffff) << 14)
+        nv[12] = (nv[12] & 0xffffffff00007fff) | (((ov[1] >>> 7) & 0x1ffff) << 15)
+        nv[12] = (nv[12] & 0xffffffff0000ffff) | (((ov[1] >>> 8) & 0xffff) << 16)
+        nv[12] = (nv[12] & 0xffffffff0001ffff) | (((ov[1] >>> 9) & 0x7fff) << 17)
+        nv[12] = (nv[12] & 0xffffffff0003ffff) | (((ov[1] >>> 10) & 0x3fff) << 18)
+        nv[12] = (nv[12] & 0xffffffff0007ffff) | (((ov[1] >>> 11) & 0x1fff) << 19)
+        nv[12] = (nv[12] & 0xffffffff000fffff) | (((ov[1] >>> 12) & 0xfff) << 20)
+        nv[12] = (nv[12] & 0xffffffff001fffff) | (((ov[1] >>> 13) & 0x7ff) << 21)
+        nv[12] = (nv[12] & 0xffffffff003fffff) | (((ov[1] >>> 14) & 0x3ff) << 22)
+        nv[12] = (nv[12] & 0xffffffff007fffff) | (((ov[1] >>> 15) & 0x1ff) << 23)
+        nv[12] = (nv[12] & 0xffffffff00ffffff) | (((ov[1] >>> 16) & 0xff) << 24)
+        nv[12] = (nv[12] & 0xffffffff01ffffff) | (((ov[1] >>> 17) & 0x7f) << 25)
+        nv[12] = (nv[12] & 0xffffffff03ffffff) | (((ov[1] >>> 18) & 0x3f) << 26)
+        nv[12] = (nv[12] & 0xffffffff07ffffff) | (((ov[1] >>> 19) & 0x1f) << 27)
+        nv[12] = (nv[12] & 0xffffffff0fffffff) | (((ov[1] >>> 20) & 0xf) << 28)
+        nv[12] = (nv[12] & 0xffffffff1fffffff) | (((ov[1] >>> 21) & 0x7) << 29)
+        nv[12] = (nv[12] & 0xffffffff3fffffff) | (((ov[1] >>> 22) & 0x3) << 30)
+        nv[12] = (nv[12] & 0xffffffff7fffffff) | (((ov[1] >>> 23) & 0x1) << 31)
+    # seq R4 (SEQ mid 104), n=1, regs at off+6+i
+        # R4[1]
+        _stv = cx.fpres[5] ? cx.forced[5] : nxt[off + 6]
+        ov[1] = _stv
+        nv[12] = (nv[12] & 0xff000000ffffffff) | (((ov[1] >>> 0) & 0xffffff) << 32)
+        nv[12] = (nv[12] & 0xff000001ffffffff) | (((ov[1] >>> 1) & 0x7fffff) << 33)
+        nv[12] = (nv[12] & 0xff000003ffffffff) | (((ov[1] >>> 2) & 0x3fffff) << 34)
+        nv[12] = (nv[12] & 0xff000007ffffffff) | (((ov[1] >>> 3) & 0x1fffff) << 35)
+        nv[12] = (nv[12] & 0xff00000fffffffff) | (((ov[1] >>> 4) & 0xfffff) << 36)
+        nv[12] = (nv[12] & 0xff00001fffffffff) | (((ov[1] >>> 5) & 0x7ffff) << 37)
+        nv[12] = (nv[12] & 0xff00003fffffffff) | (((ov[1] >>> 6) & 0x3ffff) << 38)
+        nv[12] = (nv[12] & 0xff00007fffffffff) | (((ov[1] >>> 7) & 0x1ffff) << 39)
+        nv[12] = (nv[12] & 0xff0000ffffffffff) | (((ov[1] >>> 8) & 0xffff) << 40)
+        nv[12] = (nv[12] & 0xff0001ffffffffff) | (((ov[1] >>> 9) & 0x7fff) << 41)
+        nv[12] = (nv[12] & 0xff0003ffffffffff) | (((ov[1] >>> 10) & 0x3fff) << 42)
+        nv[12] = (nv[12] & 0xff0007ffffffffff) | (((ov[1] >>> 11) & 0x1fff) << 43)
+        nv[12] = (nv[12] & 0xff000fffffffffff) | (((ov[1] >>> 12) & 0xfff) << 44)
+        nv[12] = (nv[12] & 0xff001fffffffffff) | (((ov[1] >>> 13) & 0x7ff) << 45)
+        nv[12] = (nv[12] & 0xff003fffffffffff) | (((ov[1] >>> 14) & 0x3ff) << 46)
+        nv[12] = (nv[12] & 0xff007fffffffffff) | (((ov[1] >>> 15) & 0x1ff) << 47)
+        nv[12] = (nv[12] & 0xff00ffffffffffff) | (((ov[1] >>> 16) & 0xff) << 48)
+        nv[12] = (nv[12] & 0xff01ffffffffffff) | (((ov[1] >>> 17) & 0x7f) << 49)
+        nv[12] = (nv[12] & 0xff03ffffffffffff) | (((ov[1] >>> 18) & 0x3f) << 50)
+        nv[12] = (nv[12] & 0xff07ffffffffffff) | (((ov[1] >>> 19) & 0x1f) << 51)
+        nv[12] = (nv[12] & 0xff0fffffffffffff) | (((ov[1] >>> 20) & 0xf) << 52)
+        nv[12] = (nv[12] & 0xff1fffffffffffff) | (((ov[1] >>> 21) & 0x7) << 53)
+        nv[12] = (nv[12] & 0xff3fffffffffffff) | (((ov[1] >>> 22) & 0x3) << 54)
+        nv[12] = (nv[12] & 0xff7fffffffffffff) | (((ov[1] >>> 23) & 0x1) << 55)
+    # seq R5 (SEQ mid 104), n=1, regs at off+7+i
+        # R5[1]
+        _stv = cx.fpres[6] ? cx.forced[6] : nxt[off + 7]
+        ov[1] = _stv
+        scatter_seg!(nv, 12, 56, 24, 0, ov[1])
+        scatter_seg!(nv, 12, 57, 23, 1, ov[1])
+        scatter_seg!(nv, 12, 58, 22, 2, ov[1])
+        scatter_seg!(nv, 12, 59, 21, 3, ov[1])
+        scatter_seg!(nv, 12, 60, 20, 4, ov[1])
+        scatter_seg!(nv, 12, 61, 19, 5, ov[1])
+        scatter_seg!(nv, 12, 62, 18, 6, ov[1])
+        scatter_seg!(nv, 12, 63, 17, 7, ov[1])
+        nv[13] = (nv[13] & 0xffffffffffff0000) | (((ov[1] >>> 8) & 0xffff) << 0)
+        nv[13] = (nv[13] & 0xffffffffffff0001) | (((ov[1] >>> 9) & 0x7fff) << 1)
+        nv[13] = (nv[13] & 0xffffffffffff0003) | (((ov[1] >>> 10) & 0x3fff) << 2)
+        nv[13] = (nv[13] & 0xffffffffffff0007) | (((ov[1] >>> 11) & 0x1fff) << 3)
+        nv[13] = (nv[13] & 0xffffffffffff000f) | (((ov[1] >>> 12) & 0xfff) << 4)
+        nv[13] = (nv[13] & 0xffffffffffff001f) | (((ov[1] >>> 13) & 0x7ff) << 5)
+        nv[13] = (nv[13] & 0xffffffffffff003f) | (((ov[1] >>> 14) & 0x3ff) << 6)
+        nv[13] = (nv[13] & 0xffffffffffff007f) | (((ov[1] >>> 15) & 0x1ff) << 7)
+        nv[13] = (nv[13] & 0xffffffffffff00ff) | (((ov[1] >>> 16) & 0xff) << 8)
+        nv[13] = (nv[13] & 0xffffffffffff01ff) | (((ov[1] >>> 17) & 0x7f) << 9)
+        nv[13] = (nv[13] & 0xffffffffffff03ff) | (((ov[1] >>> 18) & 0x3f) << 10)
+        nv[13] = (nv[13] & 0xffffffffffff07ff) | (((ov[1] >>> 19) & 0x1f) << 11)
+        nv[13] = (nv[13] & 0xffffffffffff0fff) | (((ov[1] >>> 20) & 0xf) << 12)
+        nv[13] = (nv[13] & 0xffffffffffff1fff) | (((ov[1] >>> 21) & 0x7) << 13)
+        nv[13] = (nv[13] & 0xffffffffffff3fff) | (((ov[1] >>> 22) & 0x3) << 14)
+        nv[13] = (nv[13] & 0xffffffffffff7fff) | (((ov[1] >>> 23) & 0x1) << 15)
+    # seq R6 (SEQ mid 104), n=1, regs at off+8+i
+        # R6[1]
+        _stv = cx.fpres[7] ? cx.forced[7] : nxt[off + 8]
+        ov[1] = _stv
+        nv[13] = (nv[13] & 0xffffff000000ffff) | (((ov[1] >>> 0) & 0xffffff) << 16)
+        nv[13] = (nv[13] & 0xffffff000001ffff) | (((ov[1] >>> 1) & 0x7fffff) << 17)
+        nv[13] = (nv[13] & 0xffffff000003ffff) | (((ov[1] >>> 2) & 0x3fffff) << 18)
+        nv[13] = (nv[13] & 0xffffff000007ffff) | (((ov[1] >>> 3) & 0x1fffff) << 19)
+        nv[13] = (nv[13] & 0xffffff00000fffff) | (((ov[1] >>> 4) & 0xfffff) << 20)
+        nv[13] = (nv[13] & 0xffffff00001fffff) | (((ov[1] >>> 5) & 0x7ffff) << 21)
+        nv[13] = (nv[13] & 0xffffff00003fffff) | (((ov[1] >>> 6) & 0x3ffff) << 22)
+        nv[13] = (nv[13] & 0xffffff00007fffff) | (((ov[1] >>> 7) & 0x1ffff) << 23)
+        nv[13] = (nv[13] & 0xffffff0000ffffff) | (((ov[1] >>> 8) & 0xffff) << 24)
+        nv[13] = (nv[13] & 0xffffff0001ffffff) | (((ov[1] >>> 9) & 0x7fff) << 25)
+        nv[13] = (nv[13] & 0xffffff0003ffffff) | (((ov[1] >>> 10) & 0x3fff) << 26)
+        nv[13] = (nv[13] & 0xffffff0007ffffff) | (((ov[1] >>> 11) & 0x1fff) << 27)
+        nv[13] = (nv[13] & 0xffffff000fffffff) | (((ov[1] >>> 12) & 0xfff) << 28)
+        nv[13] = (nv[13] & 0xffffff001fffffff) | (((ov[1] >>> 13) & 0x7ff) << 29)
+        nv[13] = (nv[13] & 0xffffff003fffffff) | (((ov[1] >>> 14) & 0x3ff) << 30)
+        nv[13] = (nv[13] & 0xffffff007fffffff) | (((ov[1] >>> 15) & 0x1ff) << 31)
+        nv[13] = (nv[13] & 0xffffff00ffffffff) | (((ov[1] >>> 16) & 0xff) << 32)
+        nv[13] = (nv[13] & 0xffffff01ffffffff) | (((ov[1] >>> 17) & 0x7f) << 33)
+        nv[13] = (nv[13] & 0xffffff03ffffffff) | (((ov[1] >>> 18) & 0x3f) << 34)
+        nv[13] = (nv[13] & 0xffffff07ffffffff) | (((ov[1] >>> 19) & 0x1f) << 35)
+        nv[13] = (nv[13] & 0xffffff0fffffffff) | (((ov[1] >>> 20) & 0xf) << 36)
+        nv[13] = (nv[13] & 0xffffff1fffffffff) | (((ov[1] >>> 21) & 0x7) << 37)
+        nv[13] = (nv[13] & 0xffffff3fffffffff) | (((ov[1] >>> 22) & 0x3) << 38)
+        nv[13] = (nv[13] & 0xffffff7fffffffff) | (((ov[1] >>> 23) & 0x1) << 39)
+    # seq R7 (SEQ mid 104), n=1, regs at off+9+i
+        # R7[1]
+        _stv = cx.fpres[8] ? cx.forced[8] : nxt[off + 9]
+        ov[1] = _stv
+        nv[13] = (nv[13] & 0xffffffffff) | (((ov[1] >>> 0) & 0xffffff) << 40)
+        nv[13] = (nv[13] & 0x1ffffffffff) | (((ov[1] >>> 1) & 0x7fffff) << 41)
+        nv[13] = (nv[13] & 0x3ffffffffff) | (((ov[1] >>> 2) & 0x3fffff) << 42)
+        nv[13] = (nv[13] & 0x7ffffffffff) | (((ov[1] >>> 3) & 0x1fffff) << 43)
+        nv[13] = (nv[13] & 0xfffffffffff) | (((ov[1] >>> 4) & 0xfffff) << 44)
+        nv[13] = (nv[13] & 0x1fffffffffff) | (((ov[1] >>> 5) & 0x7ffff) << 45)
+        nv[13] = (nv[13] & 0x3fffffffffff) | (((ov[1] >>> 6) & 0x3ffff) << 46)
+        nv[13] = (nv[13] & 0x7fffffffffff) | (((ov[1] >>> 7) & 0x1ffff) << 47)
+        nv[13] = (nv[13] & 0xffffffffffff) | (((ov[1] >>> 8) & 0xffff) << 48)
+        nv[13] = (nv[13] & 0x1ffffffffffff) | (((ov[1] >>> 9) & 0x7fff) << 49)
+        nv[13] = (nv[13] & 0x3ffffffffffff) | (((ov[1] >>> 10) & 0x3fff) << 50)
+        nv[13] = (nv[13] & 0x7ffffffffffff) | (((ov[1] >>> 11) & 0x1fff) << 51)
+        nv[13] = (nv[13] & 0xfffffffffffff) | (((ov[1] >>> 12) & 0xfff) << 52)
+        nv[13] = (nv[13] & 0x1fffffffffffff) | (((ov[1] >>> 13) & 0x7ff) << 53)
+        nv[13] = (nv[13] & 0x3fffffffffffff) | (((ov[1] >>> 14) & 0x3ff) << 54)
+        nv[13] = (nv[13] & 0x7fffffffffffff) | (((ov[1] >>> 15) & 0x1ff) << 55)
+        nv[13] = (nv[13] & 0xffffffffffffff) | (((ov[1] >>> 16) & 0xff) << 56)
+        nv[13] = (nv[13] & 0x1ffffffffffffff) | (((ov[1] >>> 17) & 0x7f) << 57)
+        nv[13] = (nv[13] & 0x3ffffffffffffff) | (((ov[1] >>> 18) & 0x3f) << 58)
+        nv[13] = (nv[13] & 0x7ffffffffffffff) | (((ov[1] >>> 19) & 0x1f) << 59)
+        nv[13] = (nv[13] & 0xfffffffffffffff) | (((ov[1] >>> 20) & 0xf) << 60)
+        nv[13] = (nv[13] & 0x1fffffffffffffff) | (((ov[1] >>> 21) & 0x7) << 61)
+        nv[13] = (nv[13] & 0x3fffffffffffffff) | (((ov[1] >>> 22) & 0x3) << 62)
+        nv[13] = (nv[13] & 0x7fffffffffffffff) | (((ov[1] >>> 23) & 0x1) << 63)
+    # seq R8 (SEQ mid 104), n=1, regs at off+10+i
+        # R8[1]
+        _stv = cx.fpres[9] ? cx.forced[9] : nxt[off + 10]
+        ov[1] = _stv
+        nv[14] = (nv[14] & 0xffffffffff000000) | (((ov[1] >>> 0) & 0xffffff) << 0)
+        nv[14] = (nv[14] & 0xffffffffff000001) | (((ov[1] >>> 1) & 0x7fffff) << 1)
+        nv[14] = (nv[14] & 0xffffffffff000003) | (((ov[1] >>> 2) & 0x3fffff) << 2)
+        nv[14] = (nv[14] & 0xffffffffff000007) | (((ov[1] >>> 3) & 0x1fffff) << 3)
+        nv[14] = (nv[14] & 0xffffffffff00000f) | (((ov[1] >>> 4) & 0xfffff) << 4)
+        nv[14] = (nv[14] & 0xffffffffff00001f) | (((ov[1] >>> 5) & 0x7ffff) << 5)
+        nv[14] = (nv[14] & 0xffffffffff00003f) | (((ov[1] >>> 6) & 0x3ffff) << 6)
+        nv[14] = (nv[14] & 0xffffffffff00007f) | (((ov[1] >>> 7) & 0x1ffff) << 7)
+        nv[14] = (nv[14] & 0xffffffffff0000ff) | (((ov[1] >>> 8) & 0xffff) << 8)
+        nv[14] = (nv[14] & 0xffffffffff0001ff) | (((ov[1] >>> 9) & 0x7fff) << 9)
+        nv[14] = (nv[14] & 0xffffffffff0003ff) | (((ov[1] >>> 10) & 0x3fff) << 10)
+        nv[14] = (nv[14] & 0xffffffffff0007ff) | (((ov[1] >>> 11) & 0x1fff) << 11)
+        nv[14] = (nv[14] & 0xffffffffff000fff) | (((ov[1] >>> 12) & 0xfff) << 12)
+        nv[14] = (nv[14] & 0xffffffffff001fff) | (((ov[1] >>> 13) & 0x7ff) << 13)
+        nv[14] = (nv[14] & 0xffffffffff003fff) | (((ov[1] >>> 14) & 0x3ff) << 14)
+        nv[14] = (nv[14] & 0xffffffffff007fff) | (((ov[1] >>> 15) & 0x1ff) << 15)
+        nv[14] = (nv[14] & 0xffffffffff00ffff) | (((ov[1] >>> 16) & 0xff) << 16)
+        nv[14] = (nv[14] & 0xffffffffff01ffff) | (((ov[1] >>> 17) & 0x7f) << 17)
+        nv[14] = (nv[14] & 0xffffffffff03ffff) | (((ov[1] >>> 18) & 0x3f) << 18)
+        nv[14] = (nv[14] & 0xffffffffff07ffff) | (((ov[1] >>> 19) & 0x1f) << 19)
+        nv[14] = (nv[14] & 0xffffffffff0fffff) | (((ov[1] >>> 20) & 0xf) << 20)
+        nv[14] = (nv[14] & 0xffffffffff1fffff) | (((ov[1] >>> 21) & 0x7) << 21)
+        nv[14] = (nv[14] & 0xffffffffff3fffff) | (((ov[1] >>> 22) & 0x3) << 22)
+        nv[14] = (nv[14] & 0xffffffffff7fffff) | (((ov[1] >>> 23) & 0x1) << 23)
+    # seq R9 (SEQ mid 104), n=1, regs at off+11+i
+        # R9[1]
+        _stv = cx.fpres[10] ? cx.forced[10] : nxt[off + 11]
+        ov[1] = _stv
+        nv[14] = (nv[14] & 0xffff000000ffffff) | (((ov[1] >>> 0) & 0xffffff) << 24)
+        nv[14] = (nv[14] & 0xffff000001ffffff) | (((ov[1] >>> 1) & 0x7fffff) << 25)
+        nv[14] = (nv[14] & 0xffff000003ffffff) | (((ov[1] >>> 2) & 0x3fffff) << 26)
+        nv[14] = (nv[14] & 0xffff000007ffffff) | (((ov[1] >>> 3) & 0x1fffff) << 27)
+        nv[14] = (nv[14] & 0xffff00000fffffff) | (((ov[1] >>> 4) & 0xfffff) << 28)
+        nv[14] = (nv[14] & 0xffff00001fffffff) | (((ov[1] >>> 5) & 0x7ffff) << 29)
+        nv[14] = (nv[14] & 0xffff00003fffffff) | (((ov[1] >>> 6) & 0x3ffff) << 30)
+        nv[14] = (nv[14] & 0xffff00007fffffff) | (((ov[1] >>> 7) & 0x1ffff) << 31)
+        nv[14] = (nv[14] & 0xffff0000ffffffff) | (((ov[1] >>> 8) & 0xffff) << 32)
+        nv[14] = (nv[14] & 0xffff0001ffffffff) | (((ov[1] >>> 9) & 0x7fff) << 33)
+        nv[14] = (nv[14] & 0xffff0003ffffffff) | (((ov[1] >>> 10) & 0x3fff) << 34)
+        nv[14] = (nv[14] & 0xffff0007ffffffff) | (((ov[1] >>> 11) & 0x1fff) << 35)
+        nv[14] = (nv[14] & 0xffff000fffffffff) | (((ov[1] >>> 12) & 0xfff) << 36)
+        nv[14] = (nv[14] & 0xffff001fffffffff) | (((ov[1] >>> 13) & 0x7ff) << 37)
+        nv[14] = (nv[14] & 0xffff003fffffffff) | (((ov[1] >>> 14) & 0x3ff) << 38)
+        nv[14] = (nv[14] & 0xffff007fffffffff) | (((ov[1] >>> 15) & 0x1ff) << 39)
+        nv[14] = (nv[14] & 0xffff00ffffffffff) | (((ov[1] >>> 16) & 0xff) << 40)
+        nv[14] = (nv[14] & 0xffff01ffffffffff) | (((ov[1] >>> 17) & 0x7f) << 41)
+        nv[14] = (nv[14] & 0xffff03ffffffffff) | (((ov[1] >>> 18) & 0x3f) << 42)
+        nv[14] = (nv[14] & 0xffff07ffffffffff) | (((ov[1] >>> 19) & 0x1f) << 43)
+        nv[14] = (nv[14] & 0xffff0fffffffffff) | (((ov[1] >>> 20) & 0xf) << 44)
+        nv[14] = (nv[14] & 0xffff1fffffffffff) | (((ov[1] >>> 21) & 0x7) << 45)
+        nv[14] = (nv[14] & 0xffff3fffffffffff) | (((ov[1] >>> 22) & 0x3) << 46)
+        nv[14] = (nv[14] & 0xffff7fffffffffff) | (((ov[1] >>> 23) & 0x1) << 47)
+    # seq R10 (SEQ mid 104), n=1, regs at off+12+i
+        # R10[1]
+        _stv = cx.fpres[11] ? cx.forced[11] : nxt[off + 12]
+        ov[1] = _stv
+        scatter_seg!(nv, 14, 48, 24, 0, ov[1])
+        scatter_seg!(nv, 14, 49, 23, 1, ov[1])
+        scatter_seg!(nv, 14, 50, 22, 2, ov[1])
+        scatter_seg!(nv, 14, 51, 21, 3, ov[1])
+        scatter_seg!(nv, 14, 52, 20, 4, ov[1])
+        scatter_seg!(nv, 14, 53, 19, 5, ov[1])
+        scatter_seg!(nv, 14, 54, 18, 6, ov[1])
+        scatter_seg!(nv, 14, 55, 17, 7, ov[1])
+        scatter_seg!(nv, 14, 56, 16, 8, ov[1])
+        scatter_seg!(nv, 14, 57, 15, 9, ov[1])
+        scatter_seg!(nv, 14, 58, 14, 10, ov[1])
+        scatter_seg!(nv, 14, 59, 13, 11, ov[1])
+        scatter_seg!(nv, 14, 60, 12, 12, ov[1])
+        scatter_seg!(nv, 14, 61, 11, 13, ov[1])
+        scatter_seg!(nv, 14, 62, 10, 14, ov[1])
+        scatter_seg!(nv, 14, 63, 9, 15, ov[1])
+        nv[15] = (nv[15] & 0xffffffffffffff00) | (((ov[1] >>> 16) & 0xff) << 0)
+        nv[15] = (nv[15] & 0xffffffffffffff01) | (((ov[1] >>> 17) & 0x7f) << 1)
+        nv[15] = (nv[15] & 0xffffffffffffff03) | (((ov[1] >>> 18) & 0x3f) << 2)
+        nv[15] = (nv[15] & 0xffffffffffffff07) | (((ov[1] >>> 19) & 0x1f) << 3)
+        nv[15] = (nv[15] & 0xffffffffffffff0f) | (((ov[1] >>> 20) & 0xf) << 4)
+        nv[15] = (nv[15] & 0xffffffffffffff1f) | (((ov[1] >>> 21) & 0x7) << 5)
+        nv[15] = (nv[15] & 0xffffffffffffff3f) | (((ov[1] >>> 22) & 0x3) << 6)
+        nv[15] = (nv[15] & 0xffffffffffffff7f) | (((ov[1] >>> 23) & 0x1) << 7)
+    # seq R11 (SEQ mid 104), n=1, regs at off+13+i
+        # R11[1]
+        _stv = cx.fpres[12] ? cx.forced[12] : nxt[off + 13]
+        ov[1] = _stv
+        nv[15] = (nv[15] & 0xffffffff000000ff) | (((ov[1] >>> 0) & 0xffffff) << 8)
+        nv[15] = (nv[15] & 0xffffffff000001ff) | (((ov[1] >>> 1) & 0x7fffff) << 9)
+        nv[15] = (nv[15] & 0xffffffff000003ff) | (((ov[1] >>> 2) & 0x3fffff) << 10)
+        nv[15] = (nv[15] & 0xffffffff000007ff) | (((ov[1] >>> 3) & 0x1fffff) << 11)
+        nv[15] = (nv[15] & 0xffffffff00000fff) | (((ov[1] >>> 4) & 0xfffff) << 12)
+        nv[15] = (nv[15] & 0xffffffff00001fff) | (((ov[1] >>> 5) & 0x7ffff) << 13)
+        nv[15] = (nv[15] & 0xffffffff00003fff) | (((ov[1] >>> 6) & 0x3ffff) << 14)
+        nv[15] = (nv[15] & 0xffffffff00007fff) | (((ov[1] >>> 7) & 0x1ffff) << 15)
+        nv[15] = (nv[15] & 0xffffffff0000ffff) | (((ov[1] >>> 8) & 0xffff) << 16)
+        nv[15] = (nv[15] & 0xffffffff0001ffff) | (((ov[1] >>> 9) & 0x7fff) << 17)
+        nv[15] = (nv[15] & 0xffffffff0003ffff) | (((ov[1] >>> 10) & 0x3fff) << 18)
+        nv[15] = (nv[15] & 0xffffffff0007ffff) | (((ov[1] >>> 11) & 0x1fff) << 19)
+        nv[15] = (nv[15] & 0xffffffff000fffff) | (((ov[1] >>> 12) & 0xfff) << 20)
+        nv[15] = (nv[15] & 0xffffffff001fffff) | (((ov[1] >>> 13) & 0x7ff) << 21)
+        nv[15] = (nv[15] & 0xffffffff003fffff) | (((ov[1] >>> 14) & 0x3ff) << 22)
+        nv[15] = (nv[15] & 0xffffffff007fffff) | (((ov[1] >>> 15) & 0x1ff) << 23)
+        nv[15] = (nv[15] & 0xffffffff00ffffff) | (((ov[1] >>> 16) & 0xff) << 24)
+        nv[15] = (nv[15] & 0xffffffff01ffffff) | (((ov[1] >>> 17) & 0x7f) << 25)
+        nv[15] = (nv[15] & 0xffffffff03ffffff) | (((ov[1] >>> 18) & 0x3f) << 26)
+        nv[15] = (nv[15] & 0xffffffff07ffffff) | (((ov[1] >>> 19) & 0x1f) << 27)
+        nv[15] = (nv[15] & 0xffffffff0fffffff) | (((ov[1] >>> 20) & 0xf) << 28)
+        nv[15] = (nv[15] & 0xffffffff1fffffff) | (((ov[1] >>> 21) & 0x7) << 29)
+        nv[15] = (nv[15] & 0xffffffff3fffffff) | (((ov[1] >>> 22) & 0x3) << 30)
+        nv[15] = (nv[15] & 0xffffffff7fffffff) | (((ov[1] >>> 23) & 0x1) << 31)
+    # seq R12 (SEQ mid 104), n=1, regs at off+14+i
+        # R12[1]
+        _stv = cx.fpres[13] ? cx.forced[13] : nxt[off + 14]
+        ov[1] = _stv
+        nv[15] = (nv[15] & 0xff000000ffffffff) | (((ov[1] >>> 0) & 0xffffff) << 32)
+        nv[15] = (nv[15] & 0xff000001ffffffff) | (((ov[1] >>> 1) & 0x7fffff) << 33)
+        nv[15] = (nv[15] & 0xff000003ffffffff) | (((ov[1] >>> 2) & 0x3fffff) << 34)
+        nv[15] = (nv[15] & 0xff000007ffffffff) | (((ov[1] >>> 3) & 0x1fffff) << 35)
+        nv[15] = (nv[15] & 0xff00000fffffffff) | (((ov[1] >>> 4) & 0xfffff) << 36)
+        nv[15] = (nv[15] & 0xff00001fffffffff) | (((ov[1] >>> 5) & 0x7ffff) << 37)
+        nv[15] = (nv[15] & 0xff00003fffffffff) | (((ov[1] >>> 6) & 0x3ffff) << 38)
+        nv[15] = (nv[15] & 0xff00007fffffffff) | (((ov[1] >>> 7) & 0x1ffff) << 39)
+        nv[15] = (nv[15] & 0xff0000ffffffffff) | (((ov[1] >>> 8) & 0xffff) << 40)
+        nv[15] = (nv[15] & 0xff0001ffffffffff) | (((ov[1] >>> 9) & 0x7fff) << 41)
+        nv[15] = (nv[15] & 0xff0003ffffffffff) | (((ov[1] >>> 10) & 0x3fff) << 42)
+        nv[15] = (nv[15] & 0xff0007ffffffffff) | (((ov[1] >>> 11) & 0x1fff) << 43)
+        nv[15] = (nv[15] & 0xff000fffffffffff) | (((ov[1] >>> 12) & 0xfff) << 44)
+        nv[15] = (nv[15] & 0xff001fffffffffff) | (((ov[1] >>> 13) & 0x7ff) << 45)
+        nv[15] = (nv[15] & 0xff003fffffffffff) | (((ov[1] >>> 14) & 0x3ff) << 46)
+        nv[15] = (nv[15] & 0xff007fffffffffff) | (((ov[1] >>> 15) & 0x1ff) << 47)
+        nv[15] = (nv[15] & 0xff00ffffffffffff) | (((ov[1] >>> 16) & 0xff) << 48)
+        nv[15] = (nv[15] & 0xff01ffffffffffff) | (((ov[1] >>> 17) & 0x7f) << 49)
+        nv[15] = (nv[15] & 0xff03ffffffffffff) | (((ov[1] >>> 18) & 0x3f) << 50)
+        nv[15] = (nv[15] & 0xff07ffffffffffff) | (((ov[1] >>> 19) & 0x1f) << 51)
+        nv[15] = (nv[15] & 0xff0fffffffffffff) | (((ov[1] >>> 20) & 0xf) << 52)
+        nv[15] = (nv[15] & 0xff1fffffffffffff) | (((ov[1] >>> 21) & 0x7) << 53)
+        nv[15] = (nv[15] & 0xff3fffffffffffff) | (((ov[1] >>> 22) & 0x3) << 54)
+        nv[15] = (nv[15] & 0xff7fffffffffffff) | (((ov[1] >>> 23) & 0x1) << 55)
+    # seq R13 (SEQ mid 104), n=1, regs at off+15+i
+        # R13[1]
+        _stv = cx.fpres[14] ? cx.forced[14] : nxt[off + 15]
+        ov[1] = _stv
+        scatter_seg!(nv, 15, 56, 24, 0, ov[1])
+        scatter_seg!(nv, 15, 57, 23, 1, ov[1])
+        scatter_seg!(nv, 15, 58, 22, 2, ov[1])
+        scatter_seg!(nv, 15, 59, 21, 3, ov[1])
+        scatter_seg!(nv, 15, 60, 20, 4, ov[1])
+        scatter_seg!(nv, 15, 61, 19, 5, ov[1])
+        scatter_seg!(nv, 15, 62, 18, 6, ov[1])
+        scatter_seg!(nv, 15, 63, 17, 7, ov[1])
+        nv[16] = (nv[16] & 0xffffffffffff0000) | (((ov[1] >>> 8) & 0xffff) << 0)
+        nv[16] = (nv[16] & 0xffffffffffff0001) | (((ov[1] >>> 9) & 0x7fff) << 1)
+        nv[16] = (nv[16] & 0xffffffffffff0003) | (((ov[1] >>> 10) & 0x3fff) << 2)
+        nv[16] = (nv[16] & 0xffffffffffff0007) | (((ov[1] >>> 11) & 0x1fff) << 3)
+        nv[16] = (nv[16] & 0xffffffffffff000f) | (((ov[1] >>> 12) & 0xfff) << 4)
+        nv[16] = (nv[16] & 0xffffffffffff001f) | (((ov[1] >>> 13) & 0x7ff) << 5)
+        nv[16] = (nv[16] & 0xffffffffffff003f) | (((ov[1] >>> 14) & 0x3ff) << 6)
+        nv[16] = (nv[16] & 0xffffffffffff007f) | (((ov[1] >>> 15) & 0x1ff) << 7)
+        nv[16] = (nv[16] & 0xffffffffffff00ff) | (((ov[1] >>> 16) & 0xff) << 8)
+        nv[16] = (nv[16] & 0xffffffffffff01ff) | (((ov[1] >>> 17) & 0x7f) << 9)
+        nv[16] = (nv[16] & 0xffffffffffff03ff) | (((ov[1] >>> 18) & 0x3f) << 10)
+        nv[16] = (nv[16] & 0xffffffffffff07ff) | (((ov[1] >>> 19) & 0x1f) << 11)
+        nv[16] = (nv[16] & 0xffffffffffff0fff) | (((ov[1] >>> 20) & 0xf) << 12)
+        nv[16] = (nv[16] & 0xffffffffffff1fff) | (((ov[1] >>> 21) & 0x7) << 13)
+        nv[16] = (nv[16] & 0xffffffffffff3fff) | (((ov[1] >>> 22) & 0x3) << 14)
+        nv[16] = (nv[16] & 0xffffffffffff7fff) | (((ov[1] >>> 23) & 0x1) << 15)
+    # seq R14 (SEQ mid 104), n=1, regs at off+16+i
+        # R14[1]
+        _stv = cx.fpres[15] ? cx.forced[15] : nxt[off + 16]
+        ov[1] = _stv
+        nv[16] = (nv[16] & 0xffffff000000ffff) | (((ov[1] >>> 0) & 0xffffff) << 16)
+        nv[16] = (nv[16] & 0xffffff000001ffff) | (((ov[1] >>> 1) & 0x7fffff) << 17)
+        nv[16] = (nv[16] & 0xffffff000003ffff) | (((ov[1] >>> 2) & 0x3fffff) << 18)
+        nv[16] = (nv[16] & 0xffffff000007ffff) | (((ov[1] >>> 3) & 0x1fffff) << 19)
+        nv[16] = (nv[16] & 0xffffff00000fffff) | (((ov[1] >>> 4) & 0xfffff) << 20)
+        nv[16] = (nv[16] & 0xffffff00001fffff) | (((ov[1] >>> 5) & 0x7ffff) << 21)
+        nv[16] = (nv[16] & 0xffffff00003fffff) | (((ov[1] >>> 6) & 0x3ffff) << 22)
+        nv[16] = (nv[16] & 0xffffff00007fffff) | (((ov[1] >>> 7) & 0x1ffff) << 23)
+        nv[16] = (nv[16] & 0xffffff0000ffffff) | (((ov[1] >>> 8) & 0xffff) << 24)
+        nv[16] = (nv[16] & 0xffffff0001ffffff) | (((ov[1] >>> 9) & 0x7fff) << 25)
+        nv[16] = (nv[16] & 0xffffff0003ffffff) | (((ov[1] >>> 10) & 0x3fff) << 26)
+        nv[16] = (nv[16] & 0xffffff0007ffffff) | (((ov[1] >>> 11) & 0x1fff) << 27)
+        nv[16] = (nv[16] & 0xffffff000fffffff) | (((ov[1] >>> 12) & 0xfff) << 28)
+        nv[16] = (nv[16] & 0xffffff001fffffff) | (((ov[1] >>> 13) & 0x7ff) << 29)
+        nv[16] = (nv[16] & 0xffffff003fffffff) | (((ov[1] >>> 14) & 0x3ff) << 30)
+        nv[16] = (nv[16] & 0xffffff007fffffff) | (((ov[1] >>> 15) & 0x1ff) << 31)
+        nv[16] = (nv[16] & 0xffffff00ffffffff) | (((ov[1] >>> 16) & 0xff) << 32)
+        nv[16] = (nv[16] & 0xffffff01ffffffff) | (((ov[1] >>> 17) & 0x7f) << 33)
+        nv[16] = (nv[16] & 0xffffff03ffffffff) | (((ov[1] >>> 18) & 0x3f) << 34)
+        nv[16] = (nv[16] & 0xffffff07ffffffff) | (((ov[1] >>> 19) & 0x1f) << 35)
+        nv[16] = (nv[16] & 0xffffff0fffffffff) | (((ov[1] >>> 20) & 0xf) << 36)
+        nv[16] = (nv[16] & 0xffffff1fffffffff) | (((ov[1] >>> 21) & 0x7) << 37)
+        nv[16] = (nv[16] & 0xffffff3fffffffff) | (((ov[1] >>> 22) & 0x3) << 38)
+        nv[16] = (nv[16] & 0xffffff7fffffffff) | (((ov[1] >>> 23) & 0x1) << 39)
+    # seq R15 (SEQ mid 104), n=1, regs at off+17+i
+        # R15[1]
+        _stv = cx.fpres[16] ? cx.forced[16] : nxt[off + 17]
+        ov[1] = _stv
+        nv[16] = (nv[16] & 0xffffffffff) | (((ov[1] >>> 0) & 0xffffff) << 40)
+        nv[16] = (nv[16] & 0x1ffffffffff) | (((ov[1] >>> 1) & 0x7fffff) << 41)
+        nv[16] = (nv[16] & 0x3ffffffffff) | (((ov[1] >>> 2) & 0x3fffff) << 42)
+        nv[16] = (nv[16] & 0x7ffffffffff) | (((ov[1] >>> 3) & 0x1fffff) << 43)
+        nv[16] = (nv[16] & 0xfffffffffff) | (((ov[1] >>> 4) & 0xfffff) << 44)
+        nv[16] = (nv[16] & 0x1fffffffffff) | (((ov[1] >>> 5) & 0x7ffff) << 45)
+        nv[16] = (nv[16] & 0x3fffffffffff) | (((ov[1] >>> 6) & 0x3ffff) << 46)
+        nv[16] = (nv[16] & 0x7fffffffffff) | (((ov[1] >>> 7) & 0x1ffff) << 47)
+        nv[16] = (nv[16] & 0xffffffffffff) | (((ov[1] >>> 8) & 0xffff) << 48)
+        nv[16] = (nv[16] & 0x1ffffffffffff) | (((ov[1] >>> 9) & 0x7fff) << 49)
+        nv[16] = (nv[16] & 0x3ffffffffffff) | (((ov[1] >>> 10) & 0x3fff) << 50)
+        nv[16] = (nv[16] & 0x7ffffffffffff) | (((ov[1] >>> 11) & 0x1fff) << 51)
+        nv[16] = (nv[16] & 0xfffffffffffff) | (((ov[1] >>> 12) & 0xfff) << 52)
+        nv[16] = (nv[16] & 0x1fffffffffffff) | (((ov[1] >>> 13) & 0x7ff) << 53)
+        nv[16] = (nv[16] & 0x3fffffffffffff) | (((ov[1] >>> 14) & 0x3ff) << 54)
+        nv[16] = (nv[16] & 0x7fffffffffffff) | (((ov[1] >>> 15) & 0x1ff) << 55)
+        nv[16] = (nv[16] & 0xffffffffffffff) | (((ov[1] >>> 16) & 0xff) << 56)
+        nv[16] = (nv[16] & 0x1ffffffffffffff) | (((ov[1] >>> 17) & 0x7f) << 57)
+        nv[16] = (nv[16] & 0x3ffffffffffffff) | (((ov[1] >>> 18) & 0x3f) << 58)
+        nv[16] = (nv[16] & 0x7ffffffffffffff) | (((ov[1] >>> 19) & 0x1f) << 59)
+        nv[16] = (nv[16] & 0xfffffffffffffff) | (((ov[1] >>> 20) & 0xf) << 60)
+        nv[16] = (nv[16] & 0x1fffffffffffffff) | (((ov[1] >>> 21) & 0x7) << 61)
+        nv[16] = (nv[16] & 0x3fffffffffffffff) | (((ov[1] >>> 22) & 0x3) << 62)
+        nv[16] = (nv[16] & 0x7fffffffffffffff) | (((ov[1] >>> 23) & 0x1) << 63)
+    # model TILO_Z (TI_LO, mid 6), n=1, ng=0
+        # TILO_Z[1]
+        ov[1] = zero(UInt64)
+        nv[44] = (nv[44] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
+    # model TIHI_H (TI_HI, mid 7), n=1, ng=0
+        # TIHI_H[1]
+        ov[1] = one(UInt64)
+        nv[24] = (nv[24] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
+    # model TILO[23:0] (TI_LO, mid 6), n=24, ng=0
+        # TILO[23:0][1]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
+        # TILO[23:0][2]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xfffffffffffffffd) | (((ov[1] >>> 0) & 0x1) << 1)
+        # TILO[23:0][3]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xfffffffffffffffb) | (((ov[1] >>> 0) & 0x1) << 2)
+        # TILO[23:0][4]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xfffffffffffffff7) | (((ov[1] >>> 0) & 0x1) << 3)
+        # TILO[23:0][5]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xffffffffffffffef) | (((ov[1] >>> 0) & 0x1) << 4)
+        # TILO[23:0][6]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xffffffffffffffdf) | (((ov[1] >>> 0) & 0x1) << 5)
+        # TILO[23:0][7]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xffffffffffffffbf) | (((ov[1] >>> 0) & 0x1) << 6)
+        # TILO[23:0][8]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xffffffffffffff7f) | (((ov[1] >>> 0) & 0x1) << 7)
+        # TILO[23:0][9]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xfffffffffffffeff) | (((ov[1] >>> 0) & 0x1) << 8)
+        # TILO[23:0][10]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xfffffffffffffdff) | (((ov[1] >>> 0) & 0x1) << 9)
+        # TILO[23:0][11]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xfffffffffffffbff) | (((ov[1] >>> 0) & 0x1) << 10)
+        # TILO[23:0][12]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xfffffffffffff7ff) | (((ov[1] >>> 0) & 0x1) << 11)
+        # TILO[23:0][13]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xffffffffffffefff) | (((ov[1] >>> 0) & 0x1) << 12)
+        # TILO[23:0][14]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xffffffffffffdfff) | (((ov[1] >>> 0) & 0x1) << 13)
+        # TILO[23:0][15]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xffffffffffffbfff) | (((ov[1] >>> 0) & 0x1) << 14)
+        # TILO[23:0][16]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xffffffffffff7fff) | (((ov[1] >>> 0) & 0x1) << 15)
+        # TILO[23:0][17]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xfffffffffffeffff) | (((ov[1] >>> 0) & 0x1) << 16)
+        # TILO[23:0][18]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xfffffffffffdffff) | (((ov[1] >>> 0) & 0x1) << 17)
+        # TILO[23:0][19]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xfffffffffffbffff) | (((ov[1] >>> 0) & 0x1) << 18)
+        # TILO[23:0][20]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xfffffffffff7ffff) | (((ov[1] >>> 0) & 0x1) << 19)
+        # TILO[23:0][21]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xffffffffffefffff) | (((ov[1] >>> 0) & 0x1) << 20)
+        # TILO[23:0][22]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xffffffffffdfffff) | (((ov[1] >>> 0) & 0x1) << 21)
+        # TILO[23:0][23]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xffffffffffbfffff) | (((ov[1] >>> 0) & 0x1) << 22)
+        # TILO[23:0][24]
+        ov[1] = zero(UInt64)
+        nv[11] = (nv[11] & 0xffffffffff7fffff) | (((ov[1] >>> 0) & 0x1) << 23)
+    # model INV[23:0] (INV4_1X1, mid 5), n=24, ng=1
+        # INV[23:0][1]
+        pv[1] = ((nv[10] >>> 0) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
+        # INV[23:0][2]
+        pv[1] = ((nv[10] >>> 1) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xfffffffffffffffd) | (((ov[1] >>> 0) & 0x1) << 1)
+        # INV[23:0][3]
+        pv[1] = ((nv[10] >>> 2) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xfffffffffffffffb) | (((ov[1] >>> 0) & 0x1) << 2)
+        # INV[23:0][4]
+        pv[1] = ((nv[10] >>> 3) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xfffffffffffffff7) | (((ov[1] >>> 0) & 0x1) << 3)
+        # INV[23:0][5]
+        pv[1] = ((nv[10] >>> 4) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xffffffffffffffef) | (((ov[1] >>> 0) & 0x1) << 4)
+        # INV[23:0][6]
+        pv[1] = ((nv[10] >>> 5) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xffffffffffffffdf) | (((ov[1] >>> 0) & 0x1) << 5)
+        # INV[23:0][7]
+        pv[1] = ((nv[10] >>> 6) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xffffffffffffffbf) | (((ov[1] >>> 0) & 0x1) << 6)
+        # INV[23:0][8]
+        pv[1] = ((nv[10] >>> 7) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xffffffffffffff7f) | (((ov[1] >>> 0) & 0x1) << 7)
+        # INV[23:0][9]
+        pv[1] = ((nv[10] >>> 8) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xfffffffffffffeff) | (((ov[1] >>> 0) & 0x1) << 8)
+        # INV[23:0][10]
+        pv[1] = ((nv[10] >>> 9) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xfffffffffffffdff) | (((ov[1] >>> 0) & 0x1) << 9)
+        # INV[23:0][11]
+        pv[1] = ((nv[10] >>> 10) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xfffffffffffffbff) | (((ov[1] >>> 0) & 0x1) << 10)
+        # INV[23:0][12]
+        pv[1] = ((nv[10] >>> 11) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xfffffffffffff7ff) | (((ov[1] >>> 0) & 0x1) << 11)
+        # INV[23:0][13]
+        pv[1] = ((nv[10] >>> 12) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xffffffffffffefff) | (((ov[1] >>> 0) & 0x1) << 12)
+        # INV[23:0][14]
+        pv[1] = ((nv[10] >>> 13) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xffffffffffffdfff) | (((ov[1] >>> 0) & 0x1) << 13)
+        # INV[23:0][15]
+        pv[1] = ((nv[10] >>> 14) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xffffffffffffbfff) | (((ov[1] >>> 0) & 0x1) << 14)
+        # INV[23:0][16]
+        pv[1] = ((nv[10] >>> 15) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xffffffffffff7fff) | (((ov[1] >>> 0) & 0x1) << 15)
+        # INV[23:0][17]
+        pv[1] = ((nv[10] >>> 16) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xfffffffffffeffff) | (((ov[1] >>> 0) & 0x1) << 16)
+        # INV[23:0][18]
+        pv[1] = ((nv[10] >>> 17) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xfffffffffffdffff) | (((ov[1] >>> 0) & 0x1) << 17)
+        # INV[23:0][19]
+        pv[1] = ((nv[10] >>> 18) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xfffffffffffbffff) | (((ov[1] >>> 0) & 0x1) << 18)
+        # INV[23:0][20]
+        pv[1] = ((nv[10] >>> 19) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xfffffffffff7ffff) | (((ov[1] >>> 0) & 0x1) << 19)
+        # INV[23:0][21]
+        pv[1] = ((nv[10] >>> 19) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xffffffffffefffff) | (((ov[1] >>> 0) & 0x1) << 20)
+        # INV[23:0][22]
+        pv[1] = ((nv[10] >>> 19) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xffffffffffdfffff) | (((ov[1] >>> 0) & 0x1) << 21)
+        # INV[23:0][23]
+        pv[1] = ((nv[10] >>> 19) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xffffffffffbfffff) | (((ov[1] >>> 0) & 0x1) << 22)
+        # INV[23:0][24]
+        pv[1] = ((nv[10] >>> 19) & 0x1)
+        _r1 = pv[1]
+        ov[1] = (~_r1 & one(UInt64))
+        nv[26] = (nv[26] & 0xffffffffff7fffff) | (((ov[1] >>> 0) & 0x1) << 23)
+    # model A3 (CLA24, mid 26), n=1, ng=3
+        # A3[1]
+        pv[1] = zero(UInt64) | (((nv[10] >>> 0) & 0xfffff) << 1) | (((nv[10] >>> 19) & 0x1) << 21) | (((nv[10] >>> 19) & 0x1) << 22) | (((nv[10] >>> 19) & 0x1) << 23)
+        pv[2] = ((nv[10] >>> 0) & 0xfffff) | (((nv[10] >>> 19) & 0x1) << 20) | (((nv[10] >>> 19) & 0x1) << 21) | (((nv[10] >>> 19) & 0x1) << 22) | (((nv[10] >>> 19) & 0x1) << 23)
+        pv[3] = ((nv[44] >>> 0) & 0x1)
+        _r1 = pv[1]
+        _r2 = pv[2]
+        _r3 = pv[3]
+        _t = (_r1 + _r2)
+        ov[1] = ((_t + _r3) & 0xffffff)
+        ov[2] = ((_t + _r3) >>> 24)
+        ov[3] = (_t >>> 24)
+        ov[4] = (((_r1 | _r2) == 0xffffff) ? one(UInt64) : zero(UInt64))
+        nv[6] = (nv[6] & 0xfffffffffffffffe) | (((ov[2] >>> 0) & 0x1) << 0)
+        nv[20] = (nv[20] & 0xfffffffffffffffe) | (((ov[3] >>> 0) & 0x1) << 0)
+        nv[30] = (nv[30] & 0xfffffffffffffffe) | (((ov[4] >>> 0) & 0x1) << 0)
+        nv[37] = (nv[37] & 0xffffffffff000000) | (((ov[1] >>> 0) & 0xffffff) << 0)
+        nv[37] = (nv[37] & 0xffffffffff000001) | (((ov[1] >>> 1) & 0x7fffff) << 1)
+        nv[37] = (nv[37] & 0xffffffffff000003) | (((ov[1] >>> 2) & 0x3fffff) << 2)
+        nv[37] = (nv[37] & 0xffffffffff000007) | (((ov[1] >>> 3) & 0x1fffff) << 3)
+        nv[37] = (nv[37] & 0xffffffffff00000f) | (((ov[1] >>> 4) & 0xfffff) << 4)
+        nv[37] = (nv[37] & 0xffffffffff00001f) | (((ov[1] >>> 5) & 0x7ffff) << 5)
+        nv[37] = (nv[37] & 0xffffffffff00003f) | (((ov[1] >>> 6) & 0x3ffff) << 6)
+        nv[37] = (nv[37] & 0xffffffffff00007f) | (((ov[1] >>> 7) & 0x1ffff) << 7)
+        nv[37] = (nv[37] & 0xffffffffff0000ff) | (((ov[1] >>> 8) & 0xffff) << 8)
+        nv[37] = (nv[37] & 0xffffffffff0001ff) | (((ov[1] >>> 9) & 0x7fff) << 9)
+        nv[37] = (nv[37] & 0xffffffffff0003ff) | (((ov[1] >>> 10) & 0x3fff) << 10)
+        nv[37] = (nv[37] & 0xffffffffff0007ff) | (((ov[1] >>> 11) & 0x1fff) << 11)
+        nv[37] = (nv[37] & 0xffffffffff000fff) | (((ov[1] >>> 12) & 0xfff) << 12)
+        nv[37] = (nv[37] & 0xffffffffff001fff) | (((ov[1] >>> 13) & 0x7ff) << 13)
+        nv[37] = (nv[37] & 0xffffffffff003fff) | (((ov[1] >>> 14) & 0x3ff) << 14)
+        nv[37] = (nv[37] & 0xffffffffff007fff) | (((ov[1] >>> 15) & 0x1ff) << 15)
+        nv[37] = (nv[37] & 0xffffffffff00ffff) | (((ov[1] >>> 16) & 0xff) << 16)
+        nv[37] = (nv[37] & 0xffffffffff01ffff) | (((ov[1] >>> 17) & 0x7f) << 17)
+        nv[37] = (nv[37] & 0xffffffffff03ffff) | (((ov[1] >>> 18) & 0x3f) << 18)
+        nv[37] = (nv[37] & 0xffffffffff07ffff) | (((ov[1] >>> 19) & 0x1f) << 19)
+        nv[37] = (nv[37] & 0xffffffffff0fffff) | (((ov[1] >>> 20) & 0xf) << 20)
+        nv[37] = (nv[37] & 0xffffffffff1fffff) | (((ov[1] >>> 21) & 0x7) << 21)
+        nv[37] = (nv[37] & 0xffffffffff3fffff) | (((ov[1] >>> 22) & 0x3) << 22)
+        nv[37] = (nv[37] & 0xffffffffff7fffff) | (((ov[1] >>> 23) & 0x1) << 23)
+    # model A5 (CLA24, mid 26), n=1, ng=3
+        # A5[1]
+        pv[1] = zero(UInt64) | (zero(UInt64) << 1) | (((nv[10] >>> 0) & 0xfffff) << 2) | (((nv[10] >>> 19) & 0x1) << 22) | (((nv[10] >>> 19) & 0x1) << 23)
+        pv[2] = ((nv[10] >>> 0) & 0xfffff) | (((nv[10] >>> 19) & 0x1) << 20) | (((nv[10] >>> 19) & 0x1) << 21) | (((nv[10] >>> 19) & 0x1) << 22) | (((nv[10] >>> 19) & 0x1) << 23)
+        pv[3] = ((nv[44] >>> 0) & 0x1)
+        _r1 = pv[1]
+        _r2 = pv[2]
+        _r3 = pv[3]
+        _t = (_r1 + _r2)
+        ov[1] = ((_t + _r3) & 0xffffff)
+        ov[2] = ((_t + _r3) >>> 24)
+        ov[3] = (_t >>> 24)
+        ov[4] = (((_r1 | _r2) == 0xffffff) ? one(UInt64) : zero(UInt64))
+        nv[7] = (nv[7] & 0xfffffffffffffffe) | (((ov[2] >>> 0) & 0x1) << 0)
+        nv[21] = (nv[21] & 0xfffffffffffffffe) | (((ov[3] >>> 0) & 0x1) << 0)
+        nv[31] = (nv[31] & 0xfffffffffffffffe) | (((ov[4] >>> 0) & 0x1) << 0)
+        nv[38] = (nv[38] & 0xffffffffff000000) | (((ov[1] >>> 0) & 0xffffff) << 0)
+        nv[38] = (nv[38] & 0xffffffffff000001) | (((ov[1] >>> 1) & 0x7fffff) << 1)
+        nv[38] = (nv[38] & 0xffffffffff000003) | (((ov[1] >>> 2) & 0x3fffff) << 2)
+        nv[38] = (nv[38] & 0xffffffffff000007) | (((ov[1] >>> 3) & 0x1fffff) << 3)
+        nv[38] = (nv[38] & 0xffffffffff00000f) | (((ov[1] >>> 4) & 0xfffff) << 4)
+        nv[38] = (nv[38] & 0xffffffffff00001f) | (((ov[1] >>> 5) & 0x7ffff) << 5)
+        nv[38] = (nv[38] & 0xffffffffff00003f) | (((ov[1] >>> 6) & 0x3ffff) << 6)
+        nv[38] = (nv[38] & 0xffffffffff00007f) | (((ov[1] >>> 7) & 0x1ffff) << 7)
+        nv[38] = (nv[38] & 0xffffffffff0000ff) | (((ov[1] >>> 8) & 0xffff) << 8)
+        nv[38] = (nv[38] & 0xffffffffff0001ff) | (((ov[1] >>> 9) & 0x7fff) << 9)
+        nv[38] = (nv[38] & 0xffffffffff0003ff) | (((ov[1] >>> 10) & 0x3fff) << 10)
+        nv[38] = (nv[38] & 0xffffffffff0007ff) | (((ov[1] >>> 11) & 0x1fff) << 11)
+        nv[38] = (nv[38] & 0xffffffffff000fff) | (((ov[1] >>> 12) & 0xfff) << 12)
+        nv[38] = (nv[38] & 0xffffffffff001fff) | (((ov[1] >>> 13) & 0x7ff) << 13)
+        nv[38] = (nv[38] & 0xffffffffff003fff) | (((ov[1] >>> 14) & 0x3ff) << 14)
+        nv[38] = (nv[38] & 0xffffffffff007fff) | (((ov[1] >>> 15) & 0x1ff) << 15)
+        nv[38] = (nv[38] & 0xffffffffff00ffff) | (((ov[1] >>> 16) & 0xff) << 16)
+        nv[38] = (nv[38] & 0xffffffffff01ffff) | (((ov[1] >>> 17) & 0x7f) << 17)
+        nv[38] = (nv[38] & 0xffffffffff03ffff) | (((ov[1] >>> 18) & 0x3f) << 18)
+        nv[38] = (nv[38] & 0xffffffffff07ffff) | (((ov[1] >>> 19) & 0x1f) << 19)
+        nv[38] = (nv[38] & 0xffffffffff0fffff) | (((ov[1] >>> 20) & 0xf) << 20)
+        nv[38] = (nv[38] & 0xffffffffff1fffff) | (((ov[1] >>> 21) & 0x7) << 21)
+        nv[38] = (nv[38] & 0xffffffffff3fffff) | (((ov[1] >>> 22) & 0x3) << 22)
+        nv[38] = (nv[38] & 0xffffffffff7fffff) | (((ov[1] >>> 23) & 0x1) << 23)
+    # model A7 (CLA24, mid 26), n=1, ng=3
+        # A7[1]
+        pv[1] = zero(UInt64) | (zero(UInt64) << 1) | (zero(UInt64) << 2) | (((nv[10] >>> 0) & 0xfffff) << 3) | (((nv[10] >>> 19) & 0x1) << 23)
+        pv[2] = ((nv[26] >>> 0) & 0xffffff)
+        pv[3] = ((nv[24] >>> 0) & 0x1)
+        _r1 = pv[1]
+        _r2 = pv[2]
+        _r3 = pv[3]
+        _t = (_r1 + _r2)
+        ov[1] = ((_t + _r3) & 0xffffff)
+        ov[2] = ((_t + _r3) >>> 24)
+        ov[3] = (_t >>> 24)
+        ov[4] = (((_r1 | _r2) == 0xffffff) ? one(UInt64) : zero(UInt64))
+        nv[8] = (nv[8] & 0xfffffffffffffffe) | (((ov[2] >>> 0) & 0x1) << 0)
+        nv[22] = (nv[22] & 0xfffffffffffffffe) | (((ov[3] >>> 0) & 0x1) << 0)
+        nv[32] = (nv[32] & 0xfffffffffffffffe) | (((ov[4] >>> 0) & 0x1) << 0)
+        nv[39] = (nv[39] & 0xffffffffff000000) | (((ov[1] >>> 0) & 0xffffff) << 0)
+        nv[39] = (nv[39] & 0xffffffffff000001) | (((ov[1] >>> 1) & 0x7fffff) << 1)
+        nv[39] = (nv[39] & 0xffffffffff000003) | (((ov[1] >>> 2) & 0x3fffff) << 2)
+        nv[39] = (nv[39] & 0xffffffffff000007) | (((ov[1] >>> 3) & 0x1fffff) << 3)
+        nv[39] = (nv[39] & 0xffffffffff00000f) | (((ov[1] >>> 4) & 0xfffff) << 4)
+        nv[39] = (nv[39] & 0xffffffffff00001f) | (((ov[1] >>> 5) & 0x7ffff) << 5)
+        nv[39] = (nv[39] & 0xffffffffff00003f) | (((ov[1] >>> 6) & 0x3ffff) << 6)
+        nv[39] = (nv[39] & 0xffffffffff00007f) | (((ov[1] >>> 7) & 0x1ffff) << 7)
+        nv[39] = (nv[39] & 0xffffffffff0000ff) | (((ov[1] >>> 8) & 0xffff) << 8)
+        nv[39] = (nv[39] & 0xffffffffff0001ff) | (((ov[1] >>> 9) & 0x7fff) << 9)
+        nv[39] = (nv[39] & 0xffffffffff0003ff) | (((ov[1] >>> 10) & 0x3fff) << 10)
+        nv[39] = (nv[39] & 0xffffffffff0007ff) | (((ov[1] >>> 11) & 0x1fff) << 11)
+        nv[39] = (nv[39] & 0xffffffffff000fff) | (((ov[1] >>> 12) & 0xfff) << 12)
+        nv[39] = (nv[39] & 0xffffffffff001fff) | (((ov[1] >>> 13) & 0x7ff) << 13)
+        nv[39] = (nv[39] & 0xffffffffff003fff) | (((ov[1] >>> 14) & 0x3ff) << 14)
+        nv[39] = (nv[39] & 0xffffffffff007fff) | (((ov[1] >>> 15) & 0x1ff) << 15)
+        nv[39] = (nv[39] & 0xffffffffff00ffff) | (((ov[1] >>> 16) & 0xff) << 16)
+        nv[39] = (nv[39] & 0xffffffffff01ffff) | (((ov[1] >>> 17) & 0x7f) << 17)
+        nv[39] = (nv[39] & 0xffffffffff03ffff) | (((ov[1] >>> 18) & 0x3f) << 18)
+        nv[39] = (nv[39] & 0xffffffffff07ffff) | (((ov[1] >>> 19) & 0x1f) << 19)
+        nv[39] = (nv[39] & 0xffffffffff0fffff) | (((ov[1] >>> 20) & 0xf) << 20)
+        nv[39] = (nv[39] & 0xffffffffff1fffff) | (((ov[1] >>> 21) & 0x7) << 21)
+        nv[39] = (nv[39] & 0xffffffffff3fffff) | (((ov[1] >>> 22) & 0x3) << 22)
+        nv[39] = (nv[39] & 0xffffffffff7fffff) | (((ov[1] >>> 23) & 0x1) << 23)
+    # model A9 (CLA24, mid 26), n=1, ng=3
+        # A9[1]
+        pv[1] = zero(UInt64) | (zero(UInt64) << 1) | (zero(UInt64) << 2) | (((nv[10] >>> 0) & 0xfffff) << 3) | (((nv[10] >>> 19) & 0x1) << 23)
+        pv[2] = ((nv[10] >>> 0) & 0xfffff) | (((nv[10] >>> 19) & 0x1) << 20) | (((nv[10] >>> 19) & 0x1) << 21) | (((nv[10] >>> 19) & 0x1) << 22) | (((nv[10] >>> 19) & 0x1) << 23)
+        pv[3] = ((nv[44] >>> 0) & 0x1)
+        _r1 = pv[1]
+        _r2 = pv[2]
+        _r3 = pv[3]
+        _t = (_r1 + _r2)
+        ov[1] = ((_t + _r3) & 0xffffff)
+        ov[2] = ((_t + _r3) >>> 24)
+        ov[3] = (_t >>> 24)
+        ov[4] = (((_r1 | _r2) == 0xffffff) ? one(UInt64) : zero(UInt64))
+        nv[9] = (nv[9] & 0xfffffffffffffffe) | (((ov[2] >>> 0) & 0x1) << 0)
+        nv[23] = (nv[23] & 0xfffffffffffffffe) | (((ov[3] >>> 0) & 0x1) << 0)
+        nv[33] = (nv[33] & 0xfffffffffffffffe) | (((ov[4] >>> 0) & 0x1) << 0)
+        nv[40] = (nv[40] & 0xffffffffff000000) | (((ov[1] >>> 0) & 0xffffff) << 0)
+        nv[40] = (nv[40] & 0xffffffffff000001) | (((ov[1] >>> 1) & 0x7fffff) << 1)
+        nv[40] = (nv[40] & 0xffffffffff000003) | (((ov[1] >>> 2) & 0x3fffff) << 2)
+        nv[40] = (nv[40] & 0xffffffffff000007) | (((ov[1] >>> 3) & 0x1fffff) << 3)
+        nv[40] = (nv[40] & 0xffffffffff00000f) | (((ov[1] >>> 4) & 0xfffff) << 4)
+        nv[40] = (nv[40] & 0xffffffffff00001f) | (((ov[1] >>> 5) & 0x7ffff) << 5)
+        nv[40] = (nv[40] & 0xffffffffff00003f) | (((ov[1] >>> 6) & 0x3ffff) << 6)
+        nv[40] = (nv[40] & 0xffffffffff00007f) | (((ov[1] >>> 7) & 0x1ffff) << 7)
+        nv[40] = (nv[40] & 0xffffffffff0000ff) | (((ov[1] >>> 8) & 0xffff) << 8)
+        nv[40] = (nv[40] & 0xffffffffff0001ff) | (((ov[1] >>> 9) & 0x7fff) << 9)
+        nv[40] = (nv[40] & 0xffffffffff0003ff) | (((ov[1] >>> 10) & 0x3fff) << 10)
+        nv[40] = (nv[40] & 0xffffffffff0007ff) | (((ov[1] >>> 11) & 0x1fff) << 11)
+        nv[40] = (nv[40] & 0xffffffffff000fff) | (((ov[1] >>> 12) & 0xfff) << 12)
+        nv[40] = (nv[40] & 0xffffffffff001fff) | (((ov[1] >>> 13) & 0x7ff) << 13)
+        nv[40] = (nv[40] & 0xffffffffff003fff) | (((ov[1] >>> 14) & 0x3ff) << 14)
+        nv[40] = (nv[40] & 0xffffffffff007fff) | (((ov[1] >>> 15) & 0x1ff) << 15)
+        nv[40] = (nv[40] & 0xffffffffff00ffff) | (((ov[1] >>> 16) & 0xff) << 16)
+        nv[40] = (nv[40] & 0xffffffffff01ffff) | (((ov[1] >>> 17) & 0x7f) << 17)
+        nv[40] = (nv[40] & 0xffffffffff03ffff) | (((ov[1] >>> 18) & 0x3f) << 18)
+        nv[40] = (nv[40] & 0xffffffffff07ffff) | (((ov[1] >>> 19) & 0x1f) << 19)
+        nv[40] = (nv[40] & 0xffffffffff0fffff) | (((ov[1] >>> 20) & 0xf) << 20)
+        nv[40] = (nv[40] & 0xffffffffff1fffff) | (((ov[1] >>> 21) & 0x7) << 21)
+        nv[40] = (nv[40] & 0xffffffffff3fffff) | (((ov[1] >>> 22) & 0x3) << 22)
+        nv[40] = (nv[40] & 0xffffffffff7fffff) | (((ov[1] >>> 23) & 0x1) << 23)
+    # model A15 (CLA24, mid 26), n=1, ng=3
+        # A15[1]
+        pv[1] = zero(UInt64) | (zero(UInt64) << 1) | (zero(UInt64) << 2) | (zero(UInt64) << 3) | (((nv[10] >>> 0) & 0xfffff) << 4)
+        pv[2] = ((nv[26] >>> 0) & 0xffffff)
+        pv[3] = ((nv[24] >>> 0) & 0x1)
+        _r1 = pv[1]
+        _r2 = pv[2]
+        _r3 = pv[3]
+        _t = (_r1 + _r2)
+        ov[1] = ((_t + _r3) & 0xffffff)
+        ov[2] = ((_t + _r3) >>> 24)
+        ov[3] = (_t >>> 24)
+        ov[4] = (((_r1 | _r2) == 0xffffff) ? one(UInt64) : zero(UInt64))
+        nv[5] = (nv[5] & 0xfffffffffffffffe) | (((ov[2] >>> 0) & 0x1) << 0)
+        nv[19] = (nv[19] & 0xfffffffffffffffe) | (((ov[3] >>> 0) & 0x1) << 0)
+        nv[29] = (nv[29] & 0xfffffffffffffffe) | (((ov[4] >>> 0) & 0x1) << 0)
+        nv[36] = (nv[36] & 0xffffffffff000000) | (((ov[1] >>> 0) & 0xffffff) << 0)
+        nv[36] = (nv[36] & 0xffffffffff000001) | (((ov[1] >>> 1) & 0x7fffff) << 1)
+        nv[36] = (nv[36] & 0xffffffffff000003) | (((ov[1] >>> 2) & 0x3fffff) << 2)
+        nv[36] = (nv[36] & 0xffffffffff000007) | (((ov[1] >>> 3) & 0x1fffff) << 3)
+        nv[36] = (nv[36] & 0xffffffffff00000f) | (((ov[1] >>> 4) & 0xfffff) << 4)
+        nv[36] = (nv[36] & 0xffffffffff00001f) | (((ov[1] >>> 5) & 0x7ffff) << 5)
+        nv[36] = (nv[36] & 0xffffffffff00003f) | (((ov[1] >>> 6) & 0x3ffff) << 6)
+        nv[36] = (nv[36] & 0xffffffffff00007f) | (((ov[1] >>> 7) & 0x1ffff) << 7)
+        nv[36] = (nv[36] & 0xffffffffff0000ff) | (((ov[1] >>> 8) & 0xffff) << 8)
+        nv[36] = (nv[36] & 0xffffffffff0001ff) | (((ov[1] >>> 9) & 0x7fff) << 9)
+        nv[36] = (nv[36] & 0xffffffffff0003ff) | (((ov[1] >>> 10) & 0x3fff) << 10)
+        nv[36] = (nv[36] & 0xffffffffff0007ff) | (((ov[1] >>> 11) & 0x1fff) << 11)
+        nv[36] = (nv[36] & 0xffffffffff000fff) | (((ov[1] >>> 12) & 0xfff) << 12)
+        nv[36] = (nv[36] & 0xffffffffff001fff) | (((ov[1] >>> 13) & 0x7ff) << 13)
+        nv[36] = (nv[36] & 0xffffffffff003fff) | (((ov[1] >>> 14) & 0x3ff) << 14)
+        nv[36] = (nv[36] & 0xffffffffff007fff) | (((ov[1] >>> 15) & 0x1ff) << 15)
+        nv[36] = (nv[36] & 0xffffffffff00ffff) | (((ov[1] >>> 16) & 0xff) << 16)
+        nv[36] = (nv[36] & 0xffffffffff01ffff) | (((ov[1] >>> 17) & 0x7f) << 17)
+        nv[36] = (nv[36] & 0xffffffffff03ffff) | (((ov[1] >>> 18) & 0x3f) << 18)
+        nv[36] = (nv[36] & 0xffffffffff07ffff) | (((ov[1] >>> 19) & 0x1f) << 19)
+        nv[36] = (nv[36] & 0xffffffffff0fffff) | (((ov[1] >>> 20) & 0xf) << 20)
+        nv[36] = (nv[36] & 0xffffffffff1fffff) | (((ov[1] >>> 21) & 0x7) << 21)
+        nv[36] = (nv[36] & 0xffffffffff3fffff) | (((ov[1] >>> 22) & 0x3) << 22)
+        nv[36] = (nv[36] & 0xffffffffff7fffff) | (((ov[1] >>> 23) & 0x1) << 23)
+    # model A11 (CLA24, mid 26), n=1, ng=3
+        # A11[1]
+        pv[1] = zero(UInt64) | (zero(UInt64) << 1) | (zero(UInt64) << 2) | (((nv[10] >>> 0) & 0xfffff) << 3) | (((nv[10] >>> 19) & 0x1) << 23)
+        pv[2] = ((nv[37] >>> 0) & 0xffffff)
+        pv[3] = ((nv[44] >>> 0) & 0x1)
+        _r1 = pv[1]
+        _r2 = pv[2]
+        _r3 = pv[3]
+        _t = (_r1 + _r2)
+        ov[1] = ((_t + _r3) & 0xffffff)
+        ov[2] = ((_t + _r3) >>> 24)
+        ov[3] = (_t >>> 24)
+        ov[4] = (((_r1 | _r2) == 0xffffff) ? one(UInt64) : zero(UInt64))
+        nv[3] = (nv[3] & 0xfffffffffffffffe) | (((ov[2] >>> 0) & 0x1) << 0)
+        nv[17] = (nv[17] & 0xfffffffffffffffe) | (((ov[3] >>> 0) & 0x1) << 0)
+        nv[27] = (nv[27] & 0xfffffffffffffffe) | (((ov[4] >>> 0) & 0x1) << 0)
+        nv[34] = (nv[34] & 0xffffffffff000000) | (((ov[1] >>> 0) & 0xffffff) << 0)
+        nv[34] = (nv[34] & 0xffffffffff000001) | (((ov[1] >>> 1) & 0x7fffff) << 1)
+        nv[34] = (nv[34] & 0xffffffffff000003) | (((ov[1] >>> 2) & 0x3fffff) << 2)
+        nv[34] = (nv[34] & 0xffffffffff000007) | (((ov[1] >>> 3) & 0x1fffff) << 3)
+        nv[34] = (nv[34] & 0xffffffffff00000f) | (((ov[1] >>> 4) & 0xfffff) << 4)
+        nv[34] = (nv[34] & 0xffffffffff00001f) | (((ov[1] >>> 5) & 0x7ffff) << 5)
+        nv[34] = (nv[34] & 0xffffffffff00003f) | (((ov[1] >>> 6) & 0x3ffff) << 6)
+        nv[34] = (nv[34] & 0xffffffffff00007f) | (((ov[1] >>> 7) & 0x1ffff) << 7)
+        nv[34] = (nv[34] & 0xffffffffff0000ff) | (((ov[1] >>> 8) & 0xffff) << 8)
+        nv[34] = (nv[34] & 0xffffffffff0001ff) | (((ov[1] >>> 9) & 0x7fff) << 9)
+        nv[34] = (nv[34] & 0xffffffffff0003ff) | (((ov[1] >>> 10) & 0x3fff) << 10)
+        nv[34] = (nv[34] & 0xffffffffff0007ff) | (((ov[1] >>> 11) & 0x1fff) << 11)
+        nv[34] = (nv[34] & 0xffffffffff000fff) | (((ov[1] >>> 12) & 0xfff) << 12)
+        nv[34] = (nv[34] & 0xffffffffff001fff) | (((ov[1] >>> 13) & 0x7ff) << 13)
+        nv[34] = (nv[34] & 0xffffffffff003fff) | (((ov[1] >>> 14) & 0x3ff) << 14)
+        nv[34] = (nv[34] & 0xffffffffff007fff) | (((ov[1] >>> 15) & 0x1ff) << 15)
+        nv[34] = (nv[34] & 0xffffffffff00ffff) | (((ov[1] >>> 16) & 0xff) << 16)
+        nv[34] = (nv[34] & 0xffffffffff01ffff) | (((ov[1] >>> 17) & 0x7f) << 17)
+        nv[34] = (nv[34] & 0xffffffffff03ffff) | (((ov[1] >>> 18) & 0x3f) << 18)
+        nv[34] = (nv[34] & 0xffffffffff07ffff) | (((ov[1] >>> 19) & 0x1f) << 19)
+        nv[34] = (nv[34] & 0xffffffffff0fffff) | (((ov[1] >>> 20) & 0xf) << 20)
+        nv[34] = (nv[34] & 0xffffffffff1fffff) | (((ov[1] >>> 21) & 0x7) << 21)
+        nv[34] = (nv[34] & 0xffffffffff3fffff) | (((ov[1] >>> 22) & 0x3) << 22)
+        nv[34] = (nv[34] & 0xffffffffff7fffff) | (((ov[1] >>> 23) & 0x1) << 23)
+    # model A13 (CLA24, mid 26), n=1, ng=3
+        # A13[1]
+        pv[1] = zero(UInt64) | (zero(UInt64) << 1) | (((nv[37] >>> 0) & 0x3fffff) << 2)
+        pv[2] = ((nv[10] >>> 0) & 0xfffff) | (((nv[10] >>> 19) & 0x1) << 20) | (((nv[10] >>> 19) & 0x1) << 21) | (((nv[10] >>> 19) & 0x1) << 22) | (((nv[10] >>> 19) & 0x1) << 23)
+        pv[3] = ((nv[44] >>> 0) & 0x1)
+        _r1 = pv[1]
+        _r2 = pv[2]
+        _r3 = pv[3]
+        _t = (_r1 + _r2)
+        ov[1] = ((_t + _r3) & 0xffffff)
+        ov[2] = ((_t + _r3) >>> 24)
+        ov[3] = (_t >>> 24)
+        ov[4] = (((_r1 | _r2) == 0xffffff) ? one(UInt64) : zero(UInt64))
+        nv[4] = (nv[4] & 0xfffffffffffffffe) | (((ov[2] >>> 0) & 0x1) << 0)
+        nv[18] = (nv[18] & 0xfffffffffffffffe) | (((ov[3] >>> 0) & 0x1) << 0)
+        nv[28] = (nv[28] & 0xfffffffffffffffe) | (((ov[4] >>> 0) & 0x1) << 0)
+        nv[35] = (nv[35] & 0xffffffffff000000) | (((ov[1] >>> 0) & 0xffffff) << 0)
+        nv[35] = (nv[35] & 0xffffffffff000001) | (((ov[1] >>> 1) & 0x7fffff) << 1)
+        nv[35] = (nv[35] & 0xffffffffff000003) | (((ov[1] >>> 2) & 0x3fffff) << 2)
+        nv[35] = (nv[35] & 0xffffffffff000007) | (((ov[1] >>> 3) & 0x1fffff) << 3)
+        nv[35] = (nv[35] & 0xffffffffff00000f) | (((ov[1] >>> 4) & 0xfffff) << 4)
+        nv[35] = (nv[35] & 0xffffffffff00001f) | (((ov[1] >>> 5) & 0x7ffff) << 5)
+        nv[35] = (nv[35] & 0xffffffffff00003f) | (((ov[1] >>> 6) & 0x3ffff) << 6)
+        nv[35] = (nv[35] & 0xffffffffff00007f) | (((ov[1] >>> 7) & 0x1ffff) << 7)
+        nv[35] = (nv[35] & 0xffffffffff0000ff) | (((ov[1] >>> 8) & 0xffff) << 8)
+        nv[35] = (nv[35] & 0xffffffffff0001ff) | (((ov[1] >>> 9) & 0x7fff) << 9)
+        nv[35] = (nv[35] & 0xffffffffff0003ff) | (((ov[1] >>> 10) & 0x3fff) << 10)
+        nv[35] = (nv[35] & 0xffffffffff0007ff) | (((ov[1] >>> 11) & 0x1fff) << 11)
+        nv[35] = (nv[35] & 0xffffffffff000fff) | (((ov[1] >>> 12) & 0xfff) << 12)
+        nv[35] = (nv[35] & 0xffffffffff001fff) | (((ov[1] >>> 13) & 0x7ff) << 13)
+        nv[35] = (nv[35] & 0xffffffffff003fff) | (((ov[1] >>> 14) & 0x3ff) << 14)
+        nv[35] = (nv[35] & 0xffffffffff007fff) | (((ov[1] >>> 15) & 0x1ff) << 15)
+        nv[35] = (nv[35] & 0xffffffffff00ffff) | (((ov[1] >>> 16) & 0xff) << 16)
+        nv[35] = (nv[35] & 0xffffffffff01ffff) | (((ov[1] >>> 17) & 0x7f) << 17)
+        nv[35] = (nv[35] & 0xffffffffff03ffff) | (((ov[1] >>> 18) & 0x3f) << 18)
+        nv[35] = (nv[35] & 0xffffffffff07ffff) | (((ov[1] >>> 19) & 0x1f) << 19)
+        nv[35] = (nv[35] & 0xffffffffff0fffff) | (((ov[1] >>> 20) & 0xf) << 20)
+        nv[35] = (nv[35] & 0xffffffffff1fffff) | (((ov[1] >>> 21) & 0x7) << 21)
+        nv[35] = (nv[35] & 0xffffffffff3fffff) | (((ov[1] >>> 22) & 0x3) << 22)
+        nv[35] = (nv[35] & 0xffffffffff7fffff) | (((ov[1] >>> 23) & 0x1) << 23)
+    # model BUFC[3:0] (BUF20_1X1, mid 4), n=4, ng=1
+        # BUFC[3:0][1]
+        pv[1] = ((nv[43] >>> 0) & 0x1)
+        _r1 = pv[1]
+        ov[1] = _r1
+        nv[2] = (nv[2] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
+        # BUFC[3:0][2]
+        pv[1] = ((nv[43] >>> 0) & 0x1)
+        _r1 = pv[1]
+        ov[1] = _r1
+        nv[2] = (nv[2] & 0xfffffffffffffffd) | (((ov[1] >>> 0) & 0x1) << 1)
+        # BUFC[3:0][3]
+        pv[1] = ((nv[43] >>> 0) & 0x1)
+        _r1 = pv[1]
+        ov[1] = _r1
+        nv[2] = (nv[2] & 0xfffffffffffffffb) | (((ov[1] >>> 0) & 0x1) << 2)
+        # BUFC[3:0][4]
+        pv[1] = ((nv[43] >>> 0) & 0x1)
+        _r1 = pv[1]
+        ov[1] = _r1
+        nv[2] = (nv[2] & 0xfffffffffffffff7) | (((ov[1] >>> 0) & 0x1) << 3)
+end
+_gen_reg!(FPK("593fbc988927ec91"), km_coeff_gen5_yml)
+
+# ---- level: cmplx_fltr3d.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_fltr3e.yml)  fingerprint 36e64f34d07a22c7
+function cmplx_fltr3d_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    ov = cx.ov
+    fill!(nv, zero(UInt64))
+    cx.placing && place_inputs!(cx, cx.srcvec, cx.srcbase)
+    # moore CXRG1 -> CMPLX_REG2 (subs[1]), region size 32
+    sub = get_ctx!(cx.reg, cx.comp.subs[1])
+        # CXRG1[1]
+        step_into!(sub, cur, off + 2, nxt, cx.limb, 0, true, depth + 1)
+        copysg_seg!(nv, sub.netval, 22, 0, 36, 0, 20)
+        copysg_seg!(nv, sub.netval, 25, 0, 37, 0, 20)
+    # moore RG2 -> CMPLX_REG2 (subs[1]), region size 32
+    sub = get_ctx!(cx.reg, cx.comp.subs[1])
+        # RG2[1]
+        step_into!(sub, cur, off + 34, nxt, cx.limb, 0, true, depth + 1)
+        copysg_seg!(nv, sub.netval, 22, 0, 38, 0, 20)
+        copysg_seg!(nv, sub.netval, 25, 0, 40, 0, 19)
+        copysg_seg!(nv, sub.netval, 25, 19, 42, 0, 1)
+    # moore CXRG3 -> CMPLX_REG2 (subs[1]), region size 32
+    sub = get_ctx!(cx.reg, cx.comp.subs[1])
+        # CXRG3[1]
+        step_into!(sub, cur, off + 66, nxt, cx.limb, 0, true, depth + 1)
+        copysg_seg!(nv, sub.netval, 22, 0, 43, 0, 20)
+        copysg_seg!(nv, sub.netval, 25, 0, 45, 0, 20)
+    # moore CXRG0 -> CMPLX_REG2 (subs[1]), region size 32
+    sub = get_ctx!(cx.reg, cx.comp.subs[1])
+        # CXRG0[1]
+        step_into!(sub, cur, off + 98, nxt, cx.limb, 0, true, depth + 1)
+        copysg_seg!(nv, sub.netval, 22, 0, 32, 0, 20)
+        copysg_seg!(nv, sub.netval, 25, 0, 34, 0, 20)
+    # model BUF_0 (BUF20_1X1, mid 4), n=1, ng=1
+        # BUF_0[1]
+        pv[1] = ((nv[9] >>> 0) & 0x1)
+        _r1 = pv[1]
+        ov[1] = _r1
+        nv[10] = (nv[10] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
+    # model TILO[1:0] (TI_LO, mid 6), n=2, ng=0
+        # TILO[1:0][1]
+        ov[1] = zero(UInt64)
+        nv[57] = (nv[57] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
+        # TILO[1:0][2]
+        ov[1] = zero(UInt64)
+        nv[57] = (nv[57] & 0xfffffffffffffffd) | (((ov[1] >>> 0) & 0x1) << 1)
+    # model BUF_8 (BUF20_1X1, mid 4), n=1, ng=1
+        # BUF_8[1]
+        pv[1] = ((nv[45] >>> 19) & 0x1)
+        _r1 = pv[1]
+        ov[1] = _r1
+        nv[46] = (nv[46] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
+    # model BUF_9 (BUF20_1X1, mid 4), n=1, ng=1
+        # BUF_9[1]
+        pv[1] = ((nv[43] >>> 19) & 0x1)
+        _r1 = pv[1]
+        ov[1] = _r1
+        nv[44] = (nv[44] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
+    # model BUF_11 (BUF20_1X1, mid 4), n=1, ng=1
+        # BUF_11[1]
+        pv[1] = ((nv[38] >>> 19) & 0x1)
+        _r1 = pv[1]
+        ov[1] = _r1
+        nv[39] = (nv[39] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
+    # model BUF_12 (BUF20_1X1, mid 4), n=1, ng=1
+        # BUF_12[1]
+        pv[1] = ((nv[32] >>> 19) & 0x1)
+        _r1 = pv[1]
+        ov[1] = _r1
+        nv[33] = (nv[33] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
+    # model BUF_13 (BUF20_1X1, mid 4), n=1, ng=1
+        # BUF_13[1]
+        pv[1] = ((nv[34] >>> 19) & 0x1)
+        _r1 = pv[1]
+        ov[1] = _r1
+        nv[35] = (nv[35] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
+    # model BUF_14 (BUF20_1X1, mid 4), n=1, ng=1
+        # BUF_14[1]
+        pv[1] = ((nv[42] >>> 0) & 0x1)
+        _r1 = pv[1]
+        ov[1] = _r1
+        nv[40] = (nv[40] & 0xfffffffffff7ffff) | (((ov[1] >>> 0) & 0x1) << 19)
+    # model BUF_10 (BUF20_1X1, mid 4), n=1, ng=1
+        # BUF_10[1]
+        pv[1] = ((nv[40] >>> 19) & 0x1)
+        _r1 = pv[1]
+        ov[1] = _r1
+        nv[41] = (nv[41] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
+    # subcell CXCS1 (kind 3) -> CX_CSA2MC2 (subs[2]), region size 2
+    sub = get_ctx!(cx.reg, cx.comp.subs[2])
+        # CXCS1[1]
+        lim = cx.limb
+        fill!(lim, zero(UInt64))
+        pv[1] = ((nv[34] >>> 0) & 0xfffff)
+        pv[2] = ((nv[37] >>> 0) & 0xfffff)
+        pv[3] = ((nv[40] >>> 0) & 0xfffff)
+        pv[4] = ((nv[32] >>> 0) & 0xfffff)
+        pv[5] = ((nv[36] >>> 0) & 0xfffff)
+        pv[6] = ((nv[38] >>> 0) & 0xfffff)
+        lim[1] = pv[1]
+        lim[2] = pv[2]
+        lim[3] = pv[3]
+        lim[4] = pv[4]
+        lim[5] = pv[5]
+        lim[6] = pv[6]
+        step_into!(sub, cur, off + 130, nxt, cx.limb, 0, false, depth + 1)
+        copysg_seg!(nv, sub.netval, 1, 0, 5, 0, 20)
+        copysg_seg!(nv, sub.netval, 3, 0, 6, 0, 20)
+        copysg_seg!(nv, sub.netval, 21, 0, 28, 0, 20)
+        copysg_seg!(nv, sub.netval, 23, 0, 29, 0, 20)
+        copysg_seg!(nv, sub.netval, 25, 0, 49, 0, 20)
+        copysg_seg!(nv, sub.netval, 26, 0, 50, 0, 20)
+    # subcell CXCS2 (kind 3) -> CX_CSADD2 (subs[3]), region size 2
+    sub = get_ctx!(cx.reg, cx.comp.subs[3])
+        # CXCS2[1]
+        lim = cx.limb
+        fill!(lim, zero(UInt64))
+        pv[1] = ((nv[29] >>> 0) & 0xfffff)
+        pv[2] = ((nv[6] >>> 0) & 0xfffff)
+        pv[3] = ((nv[56] >>> 2) & 0x3ffff) | (((nv[57] >>> 0) & 0x3) << 18)
+        pv[4] = ((nv[28] >>> 0) & 0xfffff)
+        pv[5] = ((nv[5] >>> 0) & 0xfffff)
+        pv[6] = ((nv[55] >>> 2) & 0x3ffff) | (((nv[57] >>> 0) & 0x3) << 18)
+        lim[1] = pv[1]
+        lim[2] = pv[2]
+        lim[3] = pv[3]
+        lim[4] = pv[4]
+        lim[5] = pv[5]
+        lim[6] = pv[6]
+        step_into!(sub, cur, off + 132, nxt, cx.limb, 0, false, depth + 1)
+        copysg_seg!(nv, sub.netval, 3, 0, 7, 0, 20)
+        copysg_seg!(nv, sub.netval, 5, 0, 8, 0, 20)
+        copysg_seg!(nv, sub.netval, 17, 0, 51, 0, 20)
+        copysg_seg!(nv, sub.netval, 18, 0, 52, 0, 20)
+        copysg_seg!(nv, sub.netval, 19, 0, 30, 0, 20)
+        copysg_seg!(nv, sub.netval, 21, 0, 31, 0, 20)
+    # subcell CXCS3 (kind 3) -> CX_CSA2M2 (subs[4]), region size 2
+    sub = get_ctx!(cx.reg, cx.comp.subs[4])
+        # CXCS3[1]
+        lim = cx.limb
+        fill!(lim, zero(UInt64))
+        pv[1] = ((nv[45] >>> 0) & 0xfffff)
+        pv[2] = ((nv[40] >>> 2) & 0x3ffff) | (((nv[41] >>> 0) & 0x1) << 18) | (((nv[41] >>> 0) & 0x1) << 19)
+        pv[3] = ((nv[45] >>> 2) & 0x3ffff) | (((nv[46] >>> 0) & 0x1) << 18) | (((nv[46] >>> 0) & 0x1) << 19)
+        pv[4] = ((nv[43] >>> 0) & 0xfffff)
+        pv[5] = ((nv[38] >>> 2) & 0x3ffff) | (((nv[39] >>> 0) & 0x1) << 18) | (((nv[39] >>> 0) & 0x1) << 19)
+        pv[6] = ((nv[43] >>> 2) & 0x3ffff) | (((nv[44] >>> 0) & 0x1) << 18) | (((nv[44] >>> 0) & 0x1) << 19)
+        lim[1] = pv[1]
+        lim[2] = pv[2]
+        lim[3] = pv[3]
+        lim[4] = pv[4]
+        lim[5] = pv[5]
+        lim[6] = pv[6]
+        step_into!(sub, cur, off + 134, nxt, cx.limb, 0, false, depth + 1)
+        copysg_seg!(nv, sub.netval, 3, 0, 3, 0, 20)
+        copysg_seg!(nv, sub.netval, 5, 0, 4, 0, 20)
+        copysg_seg!(nv, sub.netval, 17, 0, 53, 0, 20)
+        copysg_seg!(nv, sub.netval, 18, 0, 54, 0, 20)
+        copysg_seg!(nv, sub.netval, 19, 0, 26, 0, 20)
+        copysg_seg!(nv, sub.netval, 21, 0, 27, 0, 20)
+    # subcell CXCS0 (kind 3) -> CX_CSA2M2 (subs[4]), region size 2
+    sub = get_ctx!(cx.reg, cx.comp.subs[4])
+        # CXCS0[1]
+        lim = cx.limb
+        fill!(lim, zero(UInt64))
+        pv[1] = ((nv[56] >>> 2) & 0x3ffff) | (((nv[57] >>> 0) & 0x3) << 18)
+        pv[2] = ((nv[34] >>> 0) & 0xfffff)
+        pv[3] = ((nv[40] >>> 2) & 0x3ffff) | (((nv[41] >>> 0) & 0x1) << 18) | (((nv[41] >>> 0) & 0x1) << 19)
+        pv[4] = ((nv[55] >>> 2) & 0x3ffff) | (((nv[57] >>> 0) & 0x3) << 18)
+        pv[5] = ((nv[32] >>> 0) & 0xfffff)
+        pv[6] = ((nv[38] >>> 2) & 0x3ffff) | (((nv[39] >>> 0) & 0x1) << 18) | (((nv[39] >>> 0) & 0x1) << 19)
+        lim[1] = pv[1]
+        lim[2] = pv[2]
+        lim[3] = pv[3]
+        lim[4] = pv[4]
+        lim[5] = pv[5]
+        lim[6] = pv[6]
+        step_into!(sub, cur, off + 136, nxt, cx.limb, 0, false, depth + 1)
+        copysg_seg!(nv, sub.netval, 3, 0, 1, 0, 20)
+        copysg_seg!(nv, sub.netval, 5, 0, 2, 0, 20)
+        copysg_seg!(nv, sub.netval, 17, 0, 47, 0, 20)
+        copysg_seg!(nv, sub.netval, 18, 0, 48, 0, 20)
+        copysg_seg!(nv, sub.netval, 19, 0, 24, 0, 20)
+        copysg_seg!(nv, sub.netval, 21, 0, 25, 0, 20)
+end
+_gen_reg!(FPK("36e64f34d07a22c7"), cmplx_fltr3d_yml)
+
+# ======== /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_rsntr1.yml ========
+
+# ---- level: cmplx_rsntr1.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_rsntr1.yml)  fingerprint 664b86140227638
+function cmplx_rsntr1_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    ov = cx.ov
+    fill!(nv, zero(UInt64))
+    cx.placing && place_inputs!(cx, cx.srcvec, cx.srcbase)
+    # moore LR -> KM_LRG20 (subs[1]), region size 122
+    sub = get_ctx!(cx.reg, cx.comp.subs[1])
+        # LR[1]
+        step_into!(sub, cur, off + 2, nxt, cx.limb, 0, true, depth + 1)
+        copysg_seg!(nv, sub.netval, 7, 0, 21, 0, 20)
+        copysg_seg!(nv, sub.netval, 8, 0, 20, 0, 20)
+    # moore LQ -> KM_LRG20 (subs[1]), region size 122
+    sub = get_ctx!(cx.reg, cx.comp.subs[1])
+        # LQ[1]
+        step_into!(sub, cur, off + 124, nxt, cx.limb, 0, true, depth + 1)
+        copysg_seg!(nv, sub.netval, 7, 0, 12, 0, 20)
+        copysg_seg!(nv, sub.netval, 8, 0, 11, 0, 20)
+    # moore RSNTR_CORE -> CMPLX_REG3 (subs[3]), region size 32
+    sub = get_ctx!(cx.reg, cx.comp.subs[3])
+        # RSNTR_CORE[1]
+        step_into!(sub, cur, off + 520, nxt, cx.limb, 0, true, depth + 1)
+        copysg_seg!(nv, sub.netval, 23, 0, 25, 0, 20)
+        copysg_seg!(nv, sub.netval, 27, 0, 27, 0, 20)
+    # model BUF_0 (BUF20_1X1, mid 4), n=1, ng=1
+        # BUF_0[1]
+        pv[1] = ((nv[1] >>> 0) & 0x1)
+        _r1 = pv[1]
+        ov[1] = _r1
+        nv[2] = (nv[2] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
+    # subcell GENR (kind 3) -> KM_COEFF_GEN6 (subs[2]), region size 137
+    sub = get_ctx!(cx.reg, cx.comp.subs[2])
+        # GENR[1]
+        lim = cx.limb
+        fill!(lim, zero(UInt64))
+        pv[1] = ((nv[2] >>> 0) & 0x1)
+        pv[2] = ((nv[20] >>> 0) & 0xfffff)
+        pv[3] = ((nv[4] >>> 0) & 0x1)
+        lim[1] = pv[1]
+        lim[2] = pv[2]
+        lim[3] = pv[3]
+        step_into!(sub, cur, off + 246, nxt, cx.limb, 0, false, depth + 1)
+        copysg_seg!(nv, sub.netval, 1, 0, 14, 0, 64)
+        copysg_seg!(nv, sub.netval, 2, 0, 15, 0, 64)
+        copysg_seg!(nv, sub.netval, 3, 0, 16, 0, 64)
+        copysg_seg!(nv, sub.netval, 4, 0, 17, 0, 64)
+        copysg_seg!(nv, sub.netval, 5, 0, 18, 0, 64)
+        copysg_seg!(nv, sub.netval, 6, 0, 19, 0, 64)
+        copysg_seg!(nv, sub.netval, 24, 0, 24, 0, 1)
+    # subcell GENQ (kind 3) -> KM_COEFF_GEN6 (subs[2]), region size 137
+    sub = get_ctx!(cx.reg, cx.comp.subs[2])
+        # GENQ[1]
+        lim = cx.limb
+        fill!(lim, zero(UInt64))
+        pv[1] = ((nv[2] >>> 0) & 0x1)
+        pv[2] = ((nv[11] >>> 0) & 0xfffff)
+        pv[3] = ((nv[4] >>> 0) & 0x1)
+        lim[1] = pv[1]
+        lim[2] = pv[2]
+        lim[3] = pv[3]
+        step_into!(sub, cur, off + 383, nxt, cx.limb, 0, false, depth + 1)
+        copysg_seg!(nv, sub.netval, 1, 0, 5, 0, 64)
+        copysg_seg!(nv, sub.netval, 2, 0, 6, 0, 64)
+        copysg_seg!(nv, sub.netval, 3, 0, 7, 0, 64)
+        copysg_seg!(nv, sub.netval, 4, 0, 8, 0, 64)
+        copysg_seg!(nv, sub.netval, 5, 0, 9, 0, 64)
+        copysg_seg!(nv, sub.netval, 6, 0, 10, 0, 64)
+        copysg_seg!(nv, sub.netval, 24, 0, 23, 0, 1)
+end
+_gen_reg!(FPK("664b86140227638"), cmplx_rsntr1_yml)
+
+# ---- level: km_lrg20.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_rsntr1.yml)  fingerprint 28e033f28c4faf8d
+function km_lrg20_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    ov = cx.ov
+    fill!(nv, zero(UInt64))
+    cx.placing && place_inputs!(cx, cx.srcvec, cx.srcbase)
+    # seq LR_19 (SEQ mid 109), n=1, regs at off+2+i
+        # LR_19[1]
+        _stv = cx.fpres[1] ? cx.forced[1] : nxt[off + 2]
+        ov[1] = _stv
+        ov[2] = (~_stv & one(UInt64))
+        nv[7] = (nv[7] & 0xfffffffffff7ffff) | (((ov[2] >>> 0) & 0x1) << 19)
+        nv[8] = (nv[8] & 0xfffffffffff7ffff) | (((ov[1] >>> 0) & 0x1) << 19)
+    # seq LR_18 (SEQ mid 109), n=1, regs at off+3+i
+        # LR_18[1]
+        _stv = cx.fpres[2] ? cx.forced[2] : nxt[off + 3]
+        ov[1] = _stv
+        ov[2] = (~_stv & one(UInt64))
+        nv[7] = (nv[7] & 0xfffffffffffbffff) | (((ov[2] >>> 0) & 0x1) << 18)
+        nv[8] = (nv[8] & 0xfffffffffffbffff) | (((ov[1] >>> 0) & 0x1) << 18)
+    # seq LR_17 (SEQ mid 109), n=1, regs at off+4+i
+        # LR_17[1]
+        _stv = cx.fpres[3] ? cx.forced[3] : nxt[off + 4]
+        ov[1] = _stv
+        ov[2] = (~_stv & one(UInt64))
+        nv[7] = (nv[7] & 0xfffffffffffdffff) | (((ov[2] >>> 0) & 0x1) << 17)
+        nv[8] = (nv[8] & 0xfffffffffffdffff) | (((ov[1] >>> 0) & 0x1) << 17)
+    # seq LR_16 (SEQ mid 109), n=1, regs at off+5+i
+        # LR_16[1]
+        _stv = cx.fpres[4] ? cx.forced[4] : nxt[off + 5]
+        ov[1] = _stv
+        ov[2] = (~_stv & one(UInt64))
+        nv[7] = (nv[7] & 0xfffffffffffeffff) | (((ov[2] >>> 0) & 0x1) << 16)
+        nv[8] = (nv[8] & 0xfffffffffffeffff) | (((ov[1] >>> 0) & 0x1) << 16)
+    # seq LR_15 (SEQ mid 109), n=1, regs at off+6+i
+        # LR_15[1]
+        _stv = cx.fpres[5] ? cx.forced[5] : nxt[off + 6]
+        ov[1] = _stv
+        ov[2] = (~_stv & one(UInt64))
+        nv[7] = (nv[7] & 0xffffffffffff7fff) | (((ov[2] >>> 0) & 0x1) << 15)
+        nv[8] = (nv[8] & 0xffffffffffff7fff) | (((ov[1] >>> 0) & 0x1) << 15)
+    # seq LR_14 (SEQ mid 109), n=1, regs at off+7+i
+        # LR_14[1]
+        _stv = cx.fpres[6] ? cx.forced[6] : nxt[off + 7]
+        ov[1] = _stv
+        ov[2] = (~_stv & one(UInt64))
+        nv[7] = (nv[7] & 0xffffffffffffbfff) | (((ov[2] >>> 0) & 0x1) << 14)
+        nv[8] = (nv[8] & 0xffffffffffffbfff) | (((ov[1] >>> 0) & 0x1) << 14)
+    # seq LR_13 (SEQ mid 109), n=1, regs at off+8+i
+        # LR_13[1]
+        _stv = cx.fpres[7] ? cx.forced[7] : nxt[off + 8]
+        ov[1] = _stv
+        ov[2] = (~_stv & one(UInt64))
+        nv[7] = (nv[7] & 0xffffffffffffdfff) | (((ov[2] >>> 0) & 0x1) << 13)
+        nv[8] = (nv[8] & 0xffffffffffffdfff) | (((ov[1] >>> 0) & 0x1) << 13)
+    # seq LR_12 (SEQ mid 109), n=1, regs at off+9+i
+        # LR_12[1]
+        _stv = cx.fpres[8] ? cx.forced[8] : nxt[off + 9]
+        ov[1] = _stv
+        ov[2] = (~_stv & one(UInt64))
+        nv[7] = (nv[7] & 0xffffffffffffefff) | (((ov[2] >>> 0) & 0x1) << 12)
+        nv[8] = (nv[8] & 0xffffffffffffefff) | (((ov[1] >>> 0) & 0x1) << 12)
+    # seq LR_11 (SEQ mid 109), n=1, regs at off+10+i
+        # LR_11[1]
+        _stv = cx.fpres[9] ? cx.forced[9] : nxt[off + 10]
+        ov[1] = _stv
+        ov[2] = (~_stv & one(UInt64))
+        nv[7] = (nv[7] & 0xfffffffffffff7ff) | (((ov[2] >>> 0) & 0x1) << 11)
+        nv[8] = (nv[8] & 0xfffffffffffff7ff) | (((ov[1] >>> 0) & 0x1) << 11)
+    # seq LR_10 (SEQ mid 109), n=1, regs at off+11+i
+        # LR_10[1]
+        _stv = cx.fpres[10] ? cx.forced[10] : nxt[off + 11]
+        ov[1] = _stv
+        ov[2] = (~_stv & one(UInt64))
+        nv[7] = (nv[7] & 0xfffffffffffffbff) | (((ov[2] >>> 0) & 0x1) << 10)
+        nv[8] = (nv[8] & 0xfffffffffffffbff) | (((ov[1] >>> 0) & 0x1) << 10)
+    # seq LR_9 (SEQ mid 109), n=1, regs at off+12+i
+        # LR_9[1]
+        _stv = cx.fpres[11] ? cx.forced[11] : nxt[off + 12]
+        ov[1] = _stv
+        ov[2] = (~_stv & one(UInt64))
+        nv[7] = (nv[7] & 0xfffffffffffffdff) | (((ov[2] >>> 0) & 0x1) << 9)
+        nv[8] = (nv[8] & 0xfffffffffffffdff) | (((ov[1] >>> 0) & 0x1) << 9)
+    # seq LR_8 (SEQ mid 109), n=1, regs at off+13+i
+        # LR_8[1]
+        _stv = cx.fpres[12] ? cx.forced[12] : nxt[off + 13]
+        ov[1] = _stv
+        ov[2] = (~_stv & one(UInt64))
+        nv[7] = (nv[7] & 0xfffffffffffffeff) | (((ov[2] >>> 0) & 0x1) << 8)
+        nv[8] = (nv[8] & 0xfffffffffffffeff) | (((ov[1] >>> 0) & 0x1) << 8)
+    # seq LR_7 (SEQ mid 109), n=1, regs at off+14+i
+        # LR_7[1]
+        _stv = cx.fpres[13] ? cx.forced[13] : nxt[off + 14]
+        ov[1] = _stv
+        ov[2] = (~_stv & one(UInt64))
+        nv[7] = (nv[7] & 0xffffffffffffff7f) | (((ov[2] >>> 0) & 0x1) << 7)
+        nv[8] = (nv[8] & 0xffffffffffffff7f) | (((ov[1] >>> 0) & 0x1) << 7)
+    # seq LR_6 (SEQ mid 109), n=1, regs at off+15+i
+        # LR_6[1]
+        _stv = cx.fpres[14] ? cx.forced[14] : nxt[off + 15]
+        ov[1] = _stv
+        ov[2] = (~_stv & one(UInt64))
+        nv[7] = (nv[7] & 0xffffffffffffffbf) | (((ov[2] >>> 0) & 0x1) << 6)
+        nv[8] = (nv[8] & 0xffffffffffffffbf) | (((ov[1] >>> 0) & 0x1) << 6)
+    # seq LR_5 (SEQ mid 109), n=1, regs at off+16+i
+        # LR_5[1]
+        _stv = cx.fpres[15] ? cx.forced[15] : nxt[off + 16]
+        ov[1] = _stv
+        ov[2] = (~_stv & one(UInt64))
+        nv[7] = (nv[7] & 0xffffffffffffffdf) | (((ov[2] >>> 0) & 0x1) << 5)
+        nv[8] = (nv[8] & 0xffffffffffffffdf) | (((ov[1] >>> 0) & 0x1) << 5)
+    # seq LR_4 (SEQ mid 109), n=1, regs at off+17+i
+        # LR_4[1]
+        _stv = cx.fpres[16] ? cx.forced[16] : nxt[off + 17]
+        ov[1] = _stv
+        ov[2] = (~_stv & one(UInt64))
+        nv[7] = (nv[7] & 0xffffffffffffffef) | (((ov[2] >>> 0) & 0x1) << 4)
+        nv[8] = (nv[8] & 0xffffffffffffffef) | (((ov[1] >>> 0) & 0x1) << 4)
+    # seq LR_3 (SEQ mid 109), n=1, regs at off+18+i
+        # LR_3[1]
+        _stv = cx.fpres[17] ? cx.forced[17] : nxt[off + 18]
+        ov[1] = _stv
+        ov[2] = (~_stv & one(UInt64))
+        nv[7] = (nv[7] & 0xfffffffffffffff7) | (((ov[2] >>> 0) & 0x1) << 3)
+        nv[8] = (nv[8] & 0xfffffffffffffff7) | (((ov[1] >>> 0) & 0x1) << 3)
+    # seq LR_2 (SEQ mid 109), n=1, regs at off+19+i
+        # LR_2[1]
+        _stv = cx.fpres[18] ? cx.forced[18] : nxt[off + 19]
+        ov[1] = _stv
+        ov[2] = (~_stv & one(UInt64))
+        nv[7] = (nv[7] & 0xfffffffffffffffb) | (((ov[2] >>> 0) & 0x1) << 2)
+        nv[8] = (nv[8] & 0xfffffffffffffffb) | (((ov[1] >>> 0) & 0x1) << 2)
+    # seq LR_1 (SEQ mid 109), n=1, regs at off+20+i
+        # LR_1[1]
+        _stv = cx.fpres[19] ? cx.forced[19] : nxt[off + 20]
+        ov[1] = _stv
+        ov[2] = (~_stv & one(UInt64))
+        nv[7] = (nv[7] & 0xfffffffffffffffd) | (((ov[2] >>> 0) & 0x1) << 1)
+        nv[8] = (nv[8] & 0xfffffffffffffffd) | (((ov[1] >>> 0) & 0x1) << 1)
+    # seq LR_0 (SEQ mid 109), n=1, regs at off+21+i
+        # LR_0[1]
+        _stv = cx.fpres[20] ? cx.forced[20] : nxt[off + 21]
+        ov[1] = _stv
+        ov[2] = (~_stv & one(UInt64))
+        nv[7] = (nv[7] & 0xfffffffffffffffe) | (((ov[2] >>> 0) & 0x1) << 0)
+        nv[8] = (nv[8] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
+    # model CKBFR1 (BUF20_1X1, mid 4), n=1, ng=1
+        # CKBFR1[1]
+        pv[1] = ((nv[1] >>> 0) & 0x1)
+        _r1 = pv[1]
+        ov[1] = _r1
+        nv[2] = (nv[2] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
+    # model CKBFR2 (BUF20_1X1, mid 4), n=1, ng=1
+        # CKBFR2[1]
+        pv[1] = ((nv[5] >>> 0) & 0x1)
+        _r1 = pv[1]
+        ov[1] = _r1
+        nv[6] = (nv[6] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
+end
+_gen_reg!(FPK("28e033f28c4faf8d"), km_lrg20_yml)
+
+# ---- level: cmplx_reg3.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/cmplx_rsntr1.yml)  fingerprint afc0b5cfec011100
+function cmplx_reg3_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
+    nv = cx.netval
+    pv = cx.pv
+    ov = cx.ov
+    fill!(nv, zero(UInt64))
+    cx.placing && place_inputs!(cx, cx.srcvec, cx.srcbase)
+    # seq REGR (SEQ mid 103), n=1, regs at off+2+i
+        # REGR[1]
+        _stv = cx.fpres[1] ? cx.forced[1] : nxt[off + 2]
+        ov[1] = _stv
+        ov[2] = (~_stv & 0xfffff)
+        nv[26] = (nv[26] & 0xfffffffffff00000) | (((ov[2] >>> 0) & 0xfffff) << 0)
+        nv[26] = (nv[26] & 0xfffffffffff00001) | (((ov[2] >>> 1) & 0x7ffff) << 1)
+        nv[26] = (nv[26] & 0xfffffffffff00003) | (((ov[2] >>> 2) & 0x3ffff) << 2)
+        nv[26] = (nv[26] & 0xfffffffffff00007) | (((ov[2] >>> 3) & 0x1ffff) << 3)
+        nv[26] = (nv[26] & 0xfffffffffff0000f) | (((ov[2] >>> 4) & 0xffff) << 4)
+        nv[26] = (nv[26] & 0xfffffffffff0001f) | (((ov[2] >>> 5) & 0x7fff) << 5)
+        nv[26] = (nv[26] & 0xfffffffffff0003f) | (((ov[2] >>> 6) & 0x3fff) << 6)
+        nv[26] = (nv[26] & 0xfffffffffff0007f) | (((ov[2] >>> 7) & 0x1fff) << 7)
+        nv[26] = (nv[26] & 0xfffffffffff000ff) | (((ov[2] >>> 8) & 0xfff) << 8)
+        nv[26] = (nv[26] & 0xfffffffffff001ff) | (((ov[2] >>> 9) & 0x7ff) << 9)
+        nv[26] = (nv[26] & 0xfffffffffff003ff) | (((ov[2] >>> 10) & 0x3ff) << 10)
+        nv[26] = (nv[26] & 0xfffffffffff007ff) | (((ov[2] >>> 11) & 0x1ff) << 11)
+        nv[26] = (nv[26] & 0xfffffffffff00fff) | (((ov[2] >>> 12) & 0xff) << 12)
+        nv[26] = (nv[26] & 0xfffffffffff01fff) | (((ov[2] >>> 13) & 0x7f) << 13)
+        nv[26] = (nv[26] & 0xfffffffffff03fff) | (((ov[2] >>> 14) & 0x3f) << 14)
+        nv[26] = (nv[26] & 0xfffffffffff07fff) | (((ov[2] >>> 15) & 0x1f) << 15)
+        nv[26] = (nv[26] & 0xfffffffffff0ffff) | (((ov[2] >>> 16) & 0xf) << 16)
+        nv[26] = (nv[26] & 0xfffffffffff1ffff) | (((ov[2] >>> 17) & 0x7) << 17)
+        nv[26] = (nv[26] & 0xfffffffffff3ffff) | (((ov[2] >>> 18) & 0x3) << 18)
+        nv[26] = (nv[26] & 0xfffffffffff7ffff) | (((ov[2] >>> 19) & 0x1) << 19)
+        nv[27] = (nv[27] & 0xfffffffffff00000) | (((ov[1] >>> 0) & 0xfffff) << 0)
+        nv[27] = (nv[27] & 0xfffffffffff00001) | (((ov[1] >>> 1) & 0x7ffff) << 1)
+        nv[27] = (nv[27] & 0xfffffffffff00003) | (((ov[1] >>> 2) & 0x3ffff) << 2)
+        nv[27] = (nv[27] & 0xfffffffffff00007) | (((ov[1] >>> 3) & 0x1ffff) << 3)
+        nv[27] = (nv[27] & 0xfffffffffff0000f) | (((ov[1] >>> 4) & 0xffff) << 4)
+        nv[27] = (nv[27] & 0xfffffffffff0001f) | (((ov[1] >>> 5) & 0x7fff) << 5)
+        nv[27] = (nv[27] & 0xfffffffffff0003f) | (((ov[1] >>> 6) & 0x3fff) << 6)
+        nv[27] = (nv[27] & 0xfffffffffff0007f) | (((ov[1] >>> 7) & 0x1fff) << 7)
+        nv[27] = (nv[27] & 0xfffffffffff000ff) | (((ov[1] >>> 8) & 0xfff) << 8)
+        nv[27] = (nv[27] & 0xfffffffffff001ff) | (((ov[1] >>> 9) & 0x7ff) << 9)
+        nv[27] = (nv[27] & 0xfffffffffff003ff) | (((ov[1] >>> 10) & 0x3ff) << 10)
+        nv[27] = (nv[27] & 0xfffffffffff007ff) | (((ov[1] >>> 11) & 0x1ff) << 11)
+        nv[27] = (nv[27] & 0xfffffffffff00fff) | (((ov[1] >>> 12) & 0xff) << 12)
+        nv[27] = (nv[27] & 0xfffffffffff01fff) | (((ov[1] >>> 13) & 0x7f) << 13)
+        nv[27] = (nv[27] & 0xfffffffffff03fff) | (((ov[1] >>> 14) & 0x3f) << 14)
+        nv[27] = (nv[27] & 0xfffffffffff07fff) | (((ov[1] >>> 15) & 0x1f) << 15)
+        nv[27] = (nv[27] & 0xfffffffffff0ffff) | (((ov[1] >>> 16) & 0xf) << 16)
+        nv[27] = (nv[27] & 0xfffffffffff1ffff) | (((ov[1] >>> 17) & 0x7) << 17)
+        nv[27] = (nv[27] & 0xfffffffffff3ffff) | (((ov[1] >>> 18) & 0x3) << 18)
+        nv[27] = (nv[27] & 0xfffffffffff7ffff) | (((ov[1] >>> 19) & 0x1) << 19)
+    # seq REGQ (SEQ mid 103), n=1, regs at off+3+i
+        # REGQ[1]
+        _stv = cx.fpres[2] ? cx.forced[2] : nxt[off + 3]
+        ov[1] = _stv
+        ov[2] = (~_stv & 0xfffff)
+        nv[22] = (nv[22] & 0xfffffffffff00000) | (((ov[2] >>> 0) & 0xfffff) << 0)
+        nv[22] = (nv[22] & 0xfffffffffff00001) | (((ov[2] >>> 1) & 0x7ffff) << 1)
+        nv[22] = (nv[22] & 0xfffffffffff00003) | (((ov[2] >>> 2) & 0x3ffff) << 2)
+        nv[22] = (nv[22] & 0xfffffffffff00007) | (((ov[2] >>> 3) & 0x1ffff) << 3)
+        nv[22] = (nv[22] & 0xfffffffffff0000f) | (((ov[2] >>> 4) & 0xffff) << 4)
+        nv[22] = (nv[22] & 0xfffffffffff0001f) | (((ov[2] >>> 5) & 0x7fff) << 5)
+        nv[22] = (nv[22] & 0xfffffffffff0003f) | (((ov[2] >>> 6) & 0x3fff) << 6)
+        nv[22] = (nv[22] & 0xfffffffffff0007f) | (((ov[2] >>> 7) & 0x1fff) << 7)
+        nv[22] = (nv[22] & 0xfffffffffff000ff) | (((ov[2] >>> 8) & 0xfff) << 8)
+        nv[22] = (nv[22] & 0xfffffffffff001ff) | (((ov[2] >>> 9) & 0x7ff) << 9)
+        nv[22] = (nv[22] & 0xfffffffffff003ff) | (((ov[2] >>> 10) & 0x3ff) << 10)
+        nv[22] = (nv[22] & 0xfffffffffff007ff) | (((ov[2] >>> 11) & 0x1ff) << 11)
+        nv[22] = (nv[22] & 0xfffffffffff00fff) | (((ov[2] >>> 12) & 0xff) << 12)
+        nv[22] = (nv[22] & 0xfffffffffff01fff) | (((ov[2] >>> 13) & 0x7f) << 13)
+        nv[22] = (nv[22] & 0xfffffffffff03fff) | (((ov[2] >>> 14) & 0x3f) << 14)
+        nv[22] = (nv[22] & 0xfffffffffff07fff) | (((ov[2] >>> 15) & 0x1f) << 15)
+        nv[22] = (nv[22] & 0xfffffffffff0ffff) | (((ov[2] >>> 16) & 0xf) << 16)
+        nv[22] = (nv[22] & 0xfffffffffff1ffff) | (((ov[2] >>> 17) & 0x7) << 17)
+        nv[22] = (nv[22] & 0xfffffffffff3ffff) | (((ov[2] >>> 18) & 0x3) << 18)
+        nv[22] = (nv[22] & 0xfffffffffff7ffff) | (((ov[2] >>> 19) & 0x1) << 19)
+        nv[23] = (nv[23] & 0xfffffffffff00000) | (((ov[1] >>> 0) & 0xfffff) << 0)
+        nv[23] = (nv[23] & 0xfffffffffff00001) | (((ov[1] >>> 1) & 0x7ffff) << 1)
+        nv[23] = (nv[23] & 0xfffffffffff00003) | (((ov[1] >>> 2) & 0x3ffff) << 2)
+        nv[23] = (nv[23] & 0xfffffffffff00007) | (((ov[1] >>> 3) & 0x1ffff) << 3)
+        nv[23] = (nv[23] & 0xfffffffffff0000f) | (((ov[1] >>> 4) & 0xffff) << 4)
+        nv[23] = (nv[23] & 0xfffffffffff0001f) | (((ov[1] >>> 5) & 0x7fff) << 5)
+        nv[23] = (nv[23] & 0xfffffffffff0003f) | (((ov[1] >>> 6) & 0x3fff) << 6)
+        nv[23] = (nv[23] & 0xfffffffffff0007f) | (((ov[1] >>> 7) & 0x1fff) << 7)
+        nv[23] = (nv[23] & 0xfffffffffff000ff) | (((ov[1] >>> 8) & 0xfff) << 8)
+        nv[23] = (nv[23] & 0xfffffffffff001ff) | (((ov[1] >>> 9) & 0x7ff) << 9)
+        nv[23] = (nv[23] & 0xfffffffffff003ff) | (((ov[1] >>> 10) & 0x3ff) << 10)
+        nv[23] = (nv[23] & 0xfffffffffff007ff) | (((ov[1] >>> 11) & 0x1ff) << 11)
+        nv[23] = (nv[23] & 0xfffffffffff00fff) | (((ov[1] >>> 12) & 0xff) << 12)
+        nv[23] = (nv[23] & 0xfffffffffff01fff) | (((ov[1] >>> 13) & 0x7f) << 13)
+        nv[23] = (nv[23] & 0xfffffffffff03fff) | (((ov[1] >>> 14) & 0x3f) << 14)
+        nv[23] = (nv[23] & 0xfffffffffff07fff) | (((ov[1] >>> 15) & 0x1f) << 15)
+        nv[23] = (nv[23] & 0xfffffffffff0ffff) | (((ov[1] >>> 16) & 0xf) << 16)
+        nv[23] = (nv[23] & 0xfffffffffff1ffff) | (((ov[1] >>> 17) & 0x7) << 17)
+        nv[23] = (nv[23] & 0xfffffffffff3ffff) | (((ov[1] >>> 18) & 0x3) << 18)
+        nv[23] = (nv[23] & 0xfffffffffff7ffff) | (((ov[1] >>> 19) & 0x1) << 19)
+    # model BUFC (BUF20_1X1, mid 4), n=1, ng=1
+        # BUFC[1]
+        pv[1] = ((nv[1] >>> 0) & 0x1)
+        _r1 = pv[1]
+        ov[1] = _r1
+        nv[2] = (nv[2] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
+    # subcell MLT (kind 3) -> KM_CMPLX_MULT4 (subs[1]), region size 18
+    sub = get_ctx!(cx.reg, cx.comp.subs[1])
+        # MLT[1]
+        lim = cx.limb
+        fill!(lim, zero(UInt64))
+        pv[1] = ((nv[24] >>> 0) & 0xfffff)
+        pv[2] = ((nv[20] >>> 0) & 0xfffff)
+        lim[1] = pv[1]
+        lim[2] = pv[2]
+        scatterbits_seg!(lim, 3, 0, 64, ((nv[14] >>> 0) & 0xffffffffffffffff))
+        scatterbits_seg!(lim, 4, 0, 64, ((nv[15] >>> 0) & 0xffffffffffffffff))
+        scatterbits_seg!(lim, 5, 0, 64, ((nv[16] >>> 0) & 0xffffffffffffffff))
+        scatterbits_seg!(lim, 6, 0, 64, ((nv[17] >>> 0) & 0xffffffffffffffff))
+        scatterbits_seg!(lim, 7, 0, 64, ((nv[18] >>> 0) & 0xffffffffffffffff))
+        scatterbits_seg!(lim, 8, 0, 64, ((nv[19] >>> 0) & 0xffffffffffffffff))
+        scatterbits_seg!(lim, 9, 0, 64, ((nv[8] >>> 0) & 0xffffffffffffffff))
+        scatterbits_seg!(lim, 10, 0, 64, ((nv[9] >>> 0) & 0xffffffffffffffff))
+        scatterbits_seg!(lim, 11, 0, 64, ((nv[10] >>> 0) & 0xffffffffffffffff))
+        scatterbits_seg!(lim, 12, 0, 64, ((nv[11] >>> 0) & 0xffffffffffffffff))
+        scatterbits_seg!(lim, 13, 0, 64, ((nv[12] >>> 0) & 0xffffffffffffffff))
+        scatterbits_seg!(lim, 14, 0, 64, ((nv[13] >>> 0) & 0xffffffffffffffff))
+        step_into!(sub, cur, off + 14, nxt, cx.limb, 0, false, depth + 1)
+        copysg_seg!(nv, sub.netval, 13, 0, 4, 0, 24)
+        copysg_seg!(nv, sub.netval, 14, 0, 5, 0, 24)
+        copysg_seg!(nv, sub.netval, 15, 0, 6, 0, 1)
+        copysg_seg!(nv, sub.netval, 16, 0, 7, 0, 1)
+end
+_gen_reg!(FPK("afc0b5cfec011100"), cmplx_reg3_yml)
+
 # ======== /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/ldi_rsntr3.yml ========
 
 # ---- level: ldi_rsntr3.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/ldi_rsntr3.yml)  fingerprint a0a864680b4b45ad
@@ -4862,168 +6426,6 @@ function ldi_rsntr3_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt
         nv[59] = (nv[59] & 0xffffffffff7fffff) | (((ov[1] >>> 23) & 0x1) << 23)
 end
 _gen_reg!(FPK("a0a864680b4b45ad"), ldi_rsntr3_yml)
-
-# ---- level: km_lrg20.yml  (from /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/ldi_rsntr3.yml)  fingerprint 28e033f28c4faf8d
-function km_lrg20_yml(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64}, depth::Int)
-    nv = cx.netval
-    pv = cx.pv
-    ov = cx.ov
-    fill!(nv, zero(UInt64))
-    cx.placing && place_inputs!(cx, cx.srcvec, cx.srcbase)
-    # seq LR_19 (SEQ mid 109), n=1, regs at off+2+i
-        # LR_19[1]
-        _stv = cx.fpres[1] ? cx.forced[1] : nxt[off + 2]
-        ov[1] = _stv
-        ov[2] = (~_stv & one(UInt64))
-        nv[7] = (nv[7] & 0xfffffffffff7ffff) | (((ov[2] >>> 0) & 0x1) << 19)
-        nv[8] = (nv[8] & 0xfffffffffff7ffff) | (((ov[1] >>> 0) & 0x1) << 19)
-    # seq LR_18 (SEQ mid 109), n=1, regs at off+3+i
-        # LR_18[1]
-        _stv = cx.fpres[2] ? cx.forced[2] : nxt[off + 3]
-        ov[1] = _stv
-        ov[2] = (~_stv & one(UInt64))
-        nv[7] = (nv[7] & 0xfffffffffffbffff) | (((ov[2] >>> 0) & 0x1) << 18)
-        nv[8] = (nv[8] & 0xfffffffffffbffff) | (((ov[1] >>> 0) & 0x1) << 18)
-    # seq LR_17 (SEQ mid 109), n=1, regs at off+4+i
-        # LR_17[1]
-        _stv = cx.fpres[3] ? cx.forced[3] : nxt[off + 4]
-        ov[1] = _stv
-        ov[2] = (~_stv & one(UInt64))
-        nv[7] = (nv[7] & 0xfffffffffffdffff) | (((ov[2] >>> 0) & 0x1) << 17)
-        nv[8] = (nv[8] & 0xfffffffffffdffff) | (((ov[1] >>> 0) & 0x1) << 17)
-    # seq LR_16 (SEQ mid 109), n=1, regs at off+5+i
-        # LR_16[1]
-        _stv = cx.fpres[4] ? cx.forced[4] : nxt[off + 5]
-        ov[1] = _stv
-        ov[2] = (~_stv & one(UInt64))
-        nv[7] = (nv[7] & 0xfffffffffffeffff) | (((ov[2] >>> 0) & 0x1) << 16)
-        nv[8] = (nv[8] & 0xfffffffffffeffff) | (((ov[1] >>> 0) & 0x1) << 16)
-    # seq LR_15 (SEQ mid 109), n=1, regs at off+6+i
-        # LR_15[1]
-        _stv = cx.fpres[5] ? cx.forced[5] : nxt[off + 6]
-        ov[1] = _stv
-        ov[2] = (~_stv & one(UInt64))
-        nv[7] = (nv[7] & 0xffffffffffff7fff) | (((ov[2] >>> 0) & 0x1) << 15)
-        nv[8] = (nv[8] & 0xffffffffffff7fff) | (((ov[1] >>> 0) & 0x1) << 15)
-    # seq LR_14 (SEQ mid 109), n=1, regs at off+7+i
-        # LR_14[1]
-        _stv = cx.fpres[6] ? cx.forced[6] : nxt[off + 7]
-        ov[1] = _stv
-        ov[2] = (~_stv & one(UInt64))
-        nv[7] = (nv[7] & 0xffffffffffffbfff) | (((ov[2] >>> 0) & 0x1) << 14)
-        nv[8] = (nv[8] & 0xffffffffffffbfff) | (((ov[1] >>> 0) & 0x1) << 14)
-    # seq LR_13 (SEQ mid 109), n=1, regs at off+8+i
-        # LR_13[1]
-        _stv = cx.fpres[7] ? cx.forced[7] : nxt[off + 8]
-        ov[1] = _stv
-        ov[2] = (~_stv & one(UInt64))
-        nv[7] = (nv[7] & 0xffffffffffffdfff) | (((ov[2] >>> 0) & 0x1) << 13)
-        nv[8] = (nv[8] & 0xffffffffffffdfff) | (((ov[1] >>> 0) & 0x1) << 13)
-    # seq LR_12 (SEQ mid 109), n=1, regs at off+9+i
-        # LR_12[1]
-        _stv = cx.fpres[8] ? cx.forced[8] : nxt[off + 9]
-        ov[1] = _stv
-        ov[2] = (~_stv & one(UInt64))
-        nv[7] = (nv[7] & 0xffffffffffffefff) | (((ov[2] >>> 0) & 0x1) << 12)
-        nv[8] = (nv[8] & 0xffffffffffffefff) | (((ov[1] >>> 0) & 0x1) << 12)
-    # seq LR_11 (SEQ mid 109), n=1, regs at off+10+i
-        # LR_11[1]
-        _stv = cx.fpres[9] ? cx.forced[9] : nxt[off + 10]
-        ov[1] = _stv
-        ov[2] = (~_stv & one(UInt64))
-        nv[7] = (nv[7] & 0xfffffffffffff7ff) | (((ov[2] >>> 0) & 0x1) << 11)
-        nv[8] = (nv[8] & 0xfffffffffffff7ff) | (((ov[1] >>> 0) & 0x1) << 11)
-    # seq LR_10 (SEQ mid 109), n=1, regs at off+11+i
-        # LR_10[1]
-        _stv = cx.fpres[10] ? cx.forced[10] : nxt[off + 11]
-        ov[1] = _stv
-        ov[2] = (~_stv & one(UInt64))
-        nv[7] = (nv[7] & 0xfffffffffffffbff) | (((ov[2] >>> 0) & 0x1) << 10)
-        nv[8] = (nv[8] & 0xfffffffffffffbff) | (((ov[1] >>> 0) & 0x1) << 10)
-    # seq LR_9 (SEQ mid 109), n=1, regs at off+12+i
-        # LR_9[1]
-        _stv = cx.fpres[11] ? cx.forced[11] : nxt[off + 12]
-        ov[1] = _stv
-        ov[2] = (~_stv & one(UInt64))
-        nv[7] = (nv[7] & 0xfffffffffffffdff) | (((ov[2] >>> 0) & 0x1) << 9)
-        nv[8] = (nv[8] & 0xfffffffffffffdff) | (((ov[1] >>> 0) & 0x1) << 9)
-    # seq LR_8 (SEQ mid 109), n=1, regs at off+13+i
-        # LR_8[1]
-        _stv = cx.fpres[12] ? cx.forced[12] : nxt[off + 13]
-        ov[1] = _stv
-        ov[2] = (~_stv & one(UInt64))
-        nv[7] = (nv[7] & 0xfffffffffffffeff) | (((ov[2] >>> 0) & 0x1) << 8)
-        nv[8] = (nv[8] & 0xfffffffffffffeff) | (((ov[1] >>> 0) & 0x1) << 8)
-    # seq LR_7 (SEQ mid 109), n=1, regs at off+14+i
-        # LR_7[1]
-        _stv = cx.fpres[13] ? cx.forced[13] : nxt[off + 14]
-        ov[1] = _stv
-        ov[2] = (~_stv & one(UInt64))
-        nv[7] = (nv[7] & 0xffffffffffffff7f) | (((ov[2] >>> 0) & 0x1) << 7)
-        nv[8] = (nv[8] & 0xffffffffffffff7f) | (((ov[1] >>> 0) & 0x1) << 7)
-    # seq LR_6 (SEQ mid 109), n=1, regs at off+15+i
-        # LR_6[1]
-        _stv = cx.fpres[14] ? cx.forced[14] : nxt[off + 15]
-        ov[1] = _stv
-        ov[2] = (~_stv & one(UInt64))
-        nv[7] = (nv[7] & 0xffffffffffffffbf) | (((ov[2] >>> 0) & 0x1) << 6)
-        nv[8] = (nv[8] & 0xffffffffffffffbf) | (((ov[1] >>> 0) & 0x1) << 6)
-    # seq LR_5 (SEQ mid 109), n=1, regs at off+16+i
-        # LR_5[1]
-        _stv = cx.fpres[15] ? cx.forced[15] : nxt[off + 16]
-        ov[1] = _stv
-        ov[2] = (~_stv & one(UInt64))
-        nv[7] = (nv[7] & 0xffffffffffffffdf) | (((ov[2] >>> 0) & 0x1) << 5)
-        nv[8] = (nv[8] & 0xffffffffffffffdf) | (((ov[1] >>> 0) & 0x1) << 5)
-    # seq LR_4 (SEQ mid 109), n=1, regs at off+17+i
-        # LR_4[1]
-        _stv = cx.fpres[16] ? cx.forced[16] : nxt[off + 17]
-        ov[1] = _stv
-        ov[2] = (~_stv & one(UInt64))
-        nv[7] = (nv[7] & 0xffffffffffffffef) | (((ov[2] >>> 0) & 0x1) << 4)
-        nv[8] = (nv[8] & 0xffffffffffffffef) | (((ov[1] >>> 0) & 0x1) << 4)
-    # seq LR_3 (SEQ mid 109), n=1, regs at off+18+i
-        # LR_3[1]
-        _stv = cx.fpres[17] ? cx.forced[17] : nxt[off + 18]
-        ov[1] = _stv
-        ov[2] = (~_stv & one(UInt64))
-        nv[7] = (nv[7] & 0xfffffffffffffff7) | (((ov[2] >>> 0) & 0x1) << 3)
-        nv[8] = (nv[8] & 0xfffffffffffffff7) | (((ov[1] >>> 0) & 0x1) << 3)
-    # seq LR_2 (SEQ mid 109), n=1, regs at off+19+i
-        # LR_2[1]
-        _stv = cx.fpres[18] ? cx.forced[18] : nxt[off + 19]
-        ov[1] = _stv
-        ov[2] = (~_stv & one(UInt64))
-        nv[7] = (nv[7] & 0xfffffffffffffffb) | (((ov[2] >>> 0) & 0x1) << 2)
-        nv[8] = (nv[8] & 0xfffffffffffffffb) | (((ov[1] >>> 0) & 0x1) << 2)
-    # seq LR_1 (SEQ mid 109), n=1, regs at off+20+i
-        # LR_1[1]
-        _stv = cx.fpres[19] ? cx.forced[19] : nxt[off + 20]
-        ov[1] = _stv
-        ov[2] = (~_stv & one(UInt64))
-        nv[7] = (nv[7] & 0xfffffffffffffffd) | (((ov[2] >>> 0) & 0x1) << 1)
-        nv[8] = (nv[8] & 0xfffffffffffffffd) | (((ov[1] >>> 0) & 0x1) << 1)
-    # seq LR_0 (SEQ mid 109), n=1, regs at off+21+i
-        # LR_0[1]
-        _stv = cx.fpres[20] ? cx.forced[20] : nxt[off + 21]
-        ov[1] = _stv
-        ov[2] = (~_stv & one(UInt64))
-        nv[7] = (nv[7] & 0xfffffffffffffffe) | (((ov[2] >>> 0) & 0x1) << 0)
-        nv[8] = (nv[8] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
-    # model CKBFR1 (BUF20_1X1, mid 4), n=1, ng=1
-        # CKBFR1[1]
-        pv[1] = ((nv[1] >>> 0) & 0x1)
-        _r1 = pv[1]
-        ov[1] = _r1
-        nv[2] = (nv[2] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
-    # model CKBFR2 (BUF20_1X1, mid 4), n=1, ng=1
-        # CKBFR2[1]
-        pv[1] = ((nv[5] >>> 0) & 0x1)
-        _r1 = pv[1]
-        ov[1] = _r1
-        nv[6] = (nv[6] & 0xfffffffffffffffe) | (((ov[1] >>> 0) & 0x1) << 0)
-end
-_gen_reg!(FPK("28e033f28c4faf8d"), km_lrg20_yml)
 
 # ======== /home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/cmplx/ldi_rsntr4.yml ========
 

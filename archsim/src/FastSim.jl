@@ -50,6 +50,9 @@ mutable struct Ctx
     cur::Vector{UInt64}           # root only: incoming state
     nxt::Vector{UInt64}           # root only: outgoing state
     zvec::Vector{UInt64}          # root only: static zeros (steps mode's incoming state)
+    cmode::Int                    # result cache variant (FastCache.jl): 0 off, 1 lru4, 2 period, 3 hash, 4 both
+    sites::Dict{Int,CSite}        # lru4/period: one CSite per call site (absolute state offset)
+    htab::Union{Nothing,HTab}     # hash: the table of this Compiled
 end
 
 function new_ctx(comp::Compiled, reg::Dict{Compiled,Ctx}; root::Bool = false)
@@ -83,7 +86,9 @@ function new_ctx(comp::Compiled, reg::Dict{Compiled,Ctx}; root::Bool = false)
              e0, 0, true, nothing,
              root ? zeros(UInt64, comp.st_total) : e0,
              root ? zeros(UInt64, comp.st_total) : e0,
-             root ? zeros(UInt64, comp.st_total) : e0)
+             root ? zeros(UInt64, comp.st_total) : e0,
+             cache_mode(), Dict{Int,CSite}(), nothing)
+    cx.cmode >= 3 && (cx.htab = HTab(comp))
     _resolve_gen!(cx)                     # plan julia-archsim-codegen.md B0: generated dispatch
     return cx
 end
@@ -350,7 +355,7 @@ they may be different vectors (cycles mode) or the same layout over zeros (steps
 arrive packed in `src` at `sbase` following this Compiled's clin_lim layout; `zero_inputs`
 stands in for Python's empty inputs dict (a Moore evaluate! call).
 """
-function step_into!(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64},
+function step_core!(cx::Ctx, cur::Vector{UInt64}, off::Int, nxt::Vector{UInt64},
                     src::Vector{UInt64}, sbase::Int, zero_inputs::Bool, depth::Int)
     depth <= 16 || error("$(cx.comp.name): simulation hierarchy deeper than 16 levels")
     comp = cx.comp
@@ -487,6 +492,7 @@ value here where Python reads them as absent - only carried cprev/dprev of main-
 mid-clock registers do, and those are never read observably: derived-edge loads exclude both,
 and the settling tail refreshes the frames before any mid-edge use."""
 function step_period!(cxr::Ctx; steps_mode::Bool = false)
+    PERIOD[] += 1                        # the result cache's period stamp (FastCache.jl)
     curv = steps_mode ? cxr.zvec : cxr.cur
     copyto!(cxr.nxt, curv)
     step_into!(cxr, curv, 0, cxr.nxt, cxr.top_in, 0, false, 0)

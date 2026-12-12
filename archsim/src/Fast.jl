@@ -22,7 +22,9 @@
 include("FastTypes.jl")
 include("FastModels.jl")
 include("FastCompile.jl")
+include("FastCacheTypes.jl")
 include("FastSim.jl")
+include("FastCache.jl")        # the sub-cell result cache: step_into! wraps step_core!
 include("FastGenSupport.jl")   # Ctx must exist first (_resolve_gen! signature)
 include("FastGen.jl")                # generated evaluators register here (stub until B1)
 include("FastIO.jl")
