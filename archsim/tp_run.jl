@@ -12,9 +12,8 @@
 # usage (from the repo root):
 #   env -u JULIA_BINDIR JULIA_DEPOT_PATH=/home/martin/.julia julia --startup-file=no \
 #     --project=archsim archsim/tp_run.jl <in.json> <out.json> [--summary S.yaml] [--netlist P.yml]
-include(joinpath(@__DIR__, "src", "TpJulia.jl"))
-using .TpJulia
 using ArchStruct
+const TpJulia = ArchStruct.TpJulia   # in the package (src/ArchStruct.jl), precompiled
 
 """F3 in-process (plan step 5): Julia's ArchStruct as the functional reference for the
 request's f3 nets; returns the difference count (power-up period counted apart)."""

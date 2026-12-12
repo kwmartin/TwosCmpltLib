@@ -300,6 +300,10 @@ mutable struct TpSim
     outside::Int
     f3::Vector{Vector{String}} # per period: hex strings of the F3 nets
     outTA::Vector{Float64}     # outputs' half-A arrival times of the current period
+    lkHalf::Vector{Float64}    # per gate leaf: leakage of one half in its current input state (NaN = not known)
+    foOff::Vector{Int}         # fan-out: net n (0-based) drives leaves fo[foOff[n+1]:foOff[n+2]-1]
+    fo::Vector{Int}
+    dStamp::Vector{Int}        # per leaf: = halfId when one of its inputs has changed in this half
 end
 
 function TpSim(r::Req)
@@ -339,7 +343,22 @@ function TpSim(r::Req)
                  fill(nothing, nLeaves), fill(nothing, nLeaves),
                  fill((-1.0, -1), length(r.outputs)), Float64[],
                  0, Vector{Vector{String}}(),
-                 Float64[NaN for _ in 1:length(r.outputs)])
+                 Float64[NaN for _ in 1:length(r.outputs)], fill(NaN, nLeaves),
+                 fanout(ins, inOff, nLeaves, nNets)..., zeros(Int, nLeaves))
+end
+
+# net -> the leaves it drives, as offsets (CSR); a leaf reading a net on two pins is listed twice
+function fanout(ins::Vector{Int}, inOff::Vector{Int}, nLeaves::Int, nNets::Int)
+    cnt = zeros(Int, nNets + 1)
+    for li in 1:nLeaves, i in inOff[li]:inOff[li+1]-1
+        cnt[ins[i]+2] += 1
+    end
+    off = cumsum(cnt) .+ 1
+    fo = zeros(Int, length(ins)); pos = copy(off)
+    for li in 1:nLeaves, i in inOff[li]:inOff[li+1]-1
+        n = ins[i]; fo[pos[n+1]] = li; pos[n+1] += 1
+    end
+    return off, fo
 end
 
 @inline insRange(sim::TpSim, li::Int) = sim.lInOff[li]:sim.lInOff[li+1]-1
@@ -364,6 +383,9 @@ function setT!(sim::TpSim, n::Int, x::Float64)
     if sim.tStamp[n+1] != sim.halfId
         sim.tStamp[n+1] = sim.halfId
         push!(sim.tList, n)
+        @inbounds for j in sim.foOff[n+1]:sim.foOff[n+2]-1
+            sim.dStamp[sim.fo[j]] = sim.halfId
+        end
     end
     sim.tVal[n+1] = x
 end
@@ -459,6 +481,7 @@ function powerUp!(sim::TpSim, vals::Vector{Int})
                     error("MissingData: $(sim.r.leaves[li].name) ($(g.name)): selects not one-hot at power-up; no start value for its output")
                 end
                 gateOut!(sim, li, g, s)
+                sim.lkHalf[li] = g.leak[s+1] * sim.per / 2 * 1e-6
             end
         end
         swapHalf!(sim)
@@ -531,6 +554,17 @@ function half!(sim::TpSim, vals::Vector{Int}, tin::Vector{Float64}, h::Int)
         end
         g = sim.gates[sim.lType[li]+1]
         base = sim.pend[li]
+        if base < 0                              # no input changed this half: outputs and leakage as before
+            quiet = sim.dStamp[li] != sim.halfId
+            el = sim.lkHalf[li]
+            if quiet && !isnan(el)
+                @inbounds for k in sim.lOutOff[li]:sim.lOutOff[li+1]-1
+                    sim.v[sim.lOuts[k]+1] = sim.old[sim.lOuts[k]+1]
+                end
+                sim.eLeak += el; addLeaf!(sim, li, LK, el)
+                continue
+            end
+        end
         ins = @view sim.lIns[insRange(sim, li)]
         s = state(sim.v, sim, li)
         if g.hasOH && count_ones(s & g.ohMask) != 1
@@ -554,6 +588,7 @@ function half!(sim::TpSim, vals::Vector{Int}, tin::Vector{Float64}, h::Int)
             error("MissingData: $(r.leaves[li].name) ($(g.name)): no leakage for state $s")
         end
         sim.eLeak += el; addLeaf!(sim, li, LK, el)
+        sim.lkHalf[li] = el
         cur = 0
         nc = 0
         if base >= 0                             # released: changes from the last valid state;

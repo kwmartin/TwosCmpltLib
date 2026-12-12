@@ -812,4 +812,13 @@ end
 # here per the plan; the BigInt port above stays the fallback and the A/B comparison peer.
 include("Fast.jl")
 
+# The timing/power port (archsim/tp_run.jl), inside the package so that its compiled code is cached
+# with the package instead of being compiled again, inside the timed loop, on every run.
+include("TpJulia.jl")
+precompile(TpJulia.load_req, (String,))
+precompile(TpJulia.TpSim, (TpJulia.Req,))
+precompile(TpJulia.run!, (TpJulia.TpSim,))
+precompile(TpJulia.write_result, (String, TpJulia.TpSim, Float64))
+precompile(TpJulia.write_summary, (String, TpJulia.TpSim))
+
 end # module ArchStruct
