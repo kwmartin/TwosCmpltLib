@@ -143,8 +143,10 @@ function build_scatter!(sruns::Vector{ScatterRun}, refs::Vector{BitRef}, nid::Di
             wlast = net_off[net] + ((b0 + len - 1) >> 6) + 1
             wlast <= net_off[net] + net_nw[net] || error("$who: run leaves the net's words")
             push!(sruns, ScatterRun(net, w, b0 & 63, len, srcsh))
+            j = k + 1                    # past the run (was j += 1: an n-bit run became n overlapping runs)
+        else
+            j += 1
         end
-        j += 1
     end
     return nothing
 end
