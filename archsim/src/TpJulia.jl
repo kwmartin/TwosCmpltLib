@@ -12,7 +12,7 @@ module TpJulia
 using JSON
 
 export GateTrans, GateType, FFType, Leaf, PeriodInput, StaRow, F3Net, Req, load_req
-export GateC, TpSim, run!, write_result, write_summary
+export GateC, TpSim, run!, write_result, write_summary, Changes, write_changes
 
 # ============================== loader ==============================
 
@@ -852,21 +852,38 @@ function f3Row!(sim::TpSim)
 end
 
 # TimedSim.step's period loop: power-up on period 0, then halves A and B
-function run!(sim::TpSim)
+# --changes (CarrySave tools/arch_run.py timed waveforms): every net's value after power-up and each
+# net change (period, half, net 0-based, ps in the period), as tools/tp_run.py python_loop's net_changes
+mutable struct Changes
+    init::Vector{UInt8}
+    ev::Vector{Tuple{Int,Int,Int,Float64}}
+end
+Changes() = Changes(UInt8[], Tuple{Int,Int,Int,Float64}[])
+
+function record!(ch::Changes, sim::TpSim, k::Int, h::Int)
+    for n in sim.tList
+        push!(ch.ev, (k, h, n, sim.tVal[n+1]))
+    end
+end
+
+function run!(sim::TpSim, ch::Union{Nothing,Changes}=nothing)
     for (k, p) in enumerate(sim.r.periods)
         if k == 1
             powerUp!(sim, p.b)
             f3Row!(sim)
+            ch === nothing || (ch.init = copy(sim.old))
             continue
         end
         sim.period += 1
         sim.t0 = Float64(sim.period) * sim.per
         half!(sim, p.a, p.t, 0)
+        ch === nothing || record!(ch, sim, k - 1, 0)
         for (j, n) in enumerate(sim.r.outputs)
             sim.outTA[j] = inT(sim, n) ? sim.tVal[n+1] : NaN
         end
         endHalf!(sim, p.sa)
         half!(sim, p.b, p.t, 1)
+        ch === nothing || record!(ch, sim, k - 1, 1)
         mx = NaN
         for (j, n) in enumerate(sim.r.outputs)
             tt = inT(sim, n) ? sim.tVal[n+1] : sim.outTA[j]
@@ -899,6 +916,34 @@ function num(x::Float64)
     end
 end
 num(x::Int) = string(x)
+
+function jstr(x::String)
+    io = IOBuffer()
+    print(io, '"')
+    for c in x
+        if c == '"' || c == '\\'
+            print(io, '\\', c)
+        elseif c < ' '
+            print(io, "\\u", string(UInt32(c); base=16, pad=4))
+        else
+            print(io, c)
+        end
+    end
+    print(io, '"')
+    return String(take!(io))
+end
+
+# the format of CarrySave tools/tp_run.py --net-changes: {per, init: {net: value}, events: [[period, half, net, ps]]}
+function write_changes(path::String, sim::TpSim, ch::Changes)
+    names = [jstr(n) for n in sim.r.netNames]
+    io = IOBuffer()
+    print(io, "{\"per\": ", num(sim.per), ", \"init\": {")
+    print(io, join((names[n] * ": " * string(v) for (n, v) in enumerate(ch.init)), ", "))
+    print(io, "},\n\"events\": [")
+    print(io, join(("[$(k), $(h), $(names[n+1]), $(num(t))]" for (k, h, n, t) in ch.ev), ",\n"))
+    print(io, "]}\n")
+    write(path, String(take!(io)))
+end
 
 function write_result(path::String, sim::TpSim, secs::Float64)
     io = IOBuffer()

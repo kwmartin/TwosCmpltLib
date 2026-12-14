@@ -8,6 +8,8 @@
 #                         request's f3 nets per period (clock nets are already excluded from
 #                         the export's f3 list, doc S2 rule 6); the power-up period's names
 #                         print apart. Exits 1 on any difference.
+#   [--changes C.json]    every net's power-up value and each net change (period, half, net, ps),
+#                         the format of CarrySave tools/tp_run.py --net-changes (arch_run.py waveforms)
 #
 # usage (from the repo root):
 #   env -u JULIA_BINDIR JULIA_DEPOT_PATH=/home/martin/.julia julia --startup-file=no \
@@ -55,14 +57,18 @@ end
 
 function parse_args()
     length(ARGS) >= 2 || error("usage: tp_run.jl REQUEST.json RESULT.json " *
-                               "[--summary SUM.yaml] [--netlist PATH]")
+                               "[--summary SUM.yaml] [--netlist PATH] [--changes CHANGES.json]")
     summary_path = nothing
     netlist = nothing
+    changes = nothing
     i = 3
     while i <= length(ARGS)
         if ARGS[i] == "--summary"
             i <= length(ARGS) - 1 || error("--summary needs a path")
             summary_path = ARGS[i+1]; i += 2
+        elseif ARGS[i] == "--changes"
+            i <= length(ARGS) - 1 || error("--changes needs a path")
+            changes = ARGS[i+1]; i += 2
         elseif ARGS[i] == "--netlist"
             i <= length(ARGS) - 1 || error("--netlist needs a path")
             netlist = ARGS[i+1]; i += 2
@@ -70,18 +76,20 @@ function parse_args()
             error("unknown option ", ARGS[i])
         end
     end
-    return ARGS[1], ARGS[2], summary_path, netlist
+    return ARGS[1], ARGS[2], summary_path, netlist, changes
 end
 
-(inp, outp, summary_path, netlist) = parse_args()
+(inp, outp, summary_path, netlist, changes) = parse_args()
 t0 = time()
 req = TpJulia.load_req(ARGS[1])
 sim = TpJulia.TpSim(req)
 t1 = time()
-TpJulia.run!(sim)
+ch = changes === nothing ? nothing : TpJulia.Changes()
+TpJulia.run!(sim, ch)
 secs = time() - t1          # the run loop only, as ArchTime's "seconds" times it (load+compile
                             # happen before, main.swift lines 524-528)
 TpJulia.write_result(outp, sim, secs)
+changes === nothing || TpJulia.write_changes(changes, sim, ch)
 if summary_path !== nothing
     TpJulia.write_summary(summary_path, sim)
 end
