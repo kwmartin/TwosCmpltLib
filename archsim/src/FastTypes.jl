@@ -121,7 +121,9 @@ end
         pnv[w] = (pnv[w] & ~m) | (v << sh)
     else
         lo = 64 - sh                           # spans into w+1 (compile-checked to exist)
-        pnv[w] = (pnv[w] & ~msk(lo)) | (v & msk(lo))
+        # bits sh..63 of word w take the low lo bits of v (was: bits 0..lo-1, unshifted -
+        # it overwrote the field below; CarrySave docs/future_work.md item 7, fixed 2026-12-14)
+        pnv[w] = (pnv[w] & ~(~zero(UInt64) << sh)) | (v << sh)
         pnv[w + 1] = (pnv[w + 1] & ~msk(len - lo)) | (v >>> lo)
     end
     return nothing
@@ -150,7 +152,8 @@ end
         buf[wb] = (buf[wb] & ~m) | (val << sh)
     else
         lo = 64 - sh                          # spans into wb+1 (slack word guarantees it exists)
-        buf[wb] = (buf[wb] & ~msk(lo)) | (val & msk(lo))
+        # bits sh..63 of word wb take the low lo bits of val (was: bits 0..lo-1, unshifted)
+        buf[wb] = (buf[wb] & ~(~zero(UInt64) << sh)) | (val << sh)
         buf[wb + 1] = (buf[wb + 1] & ~msk(len - lo)) | (val >>> lo)
     end
     return nothing
