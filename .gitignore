@@ -10,3 +10,4 @@ archsim/*.so
 /logs/
 /packages/
 /registries/
+/scratchspaces/
