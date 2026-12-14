@@ -19,7 +19,7 @@
 
 const FCOMB = ("xor3", "maj3", "xor2", "buf", "inv", "tilo", "tihi", "mux", "reg", "jk",
                "xnor2", "nand2", "nor2", "se2diff", "der", "ter", "rg", "rec", "dx", "ler",
-               "dr", "regs", "csa_a3", "csa_a2s1", "csa_a2s1e", "cla")
+               "dr", "regs", "csa_a3", "csa_a2s1", "csa_a2s1e", "cla", "inc", "lut")
 
 const FSEQ = ("dx", "dr", "regs", "reg", "jk", "der", "ter", "rg", "ler")
 
@@ -80,6 +80,8 @@ const R_IN = Dict{String,Vector{String}}(
     "csa_a2s1" => ["A", "B", "C"],
     "csa_a2s1e" => ["A", "B", "C", "ENBL"],
     "cla"     => ["A", "B", "CI"],
+    "inc"     => ["A", "CI"],           # CI, else INC, else the constant 0 (resolved in FastCompile)
+    "lut"     => String[],              # the cell's `inputs` list (resolved in FastCompile)
 )
 
 const R_OUT = Dict{String,Vector{String}}(
@@ -92,6 +94,7 @@ const R_OUT = Dict{String,Vector{String}}(
     "dx"      => ["QP", "QN"], "ler" => ["QP", "QN"], "dr"  => ["QP", "QN"],
     "regs"    => ["QP", "QN"], "csa_a3" => ["SUM", "CRY"], "csa_a2s1" => ["SUM", "CRY"],
     "csa_a2s1e" => ["SUM", "CRY"], "cla" => ["S", "CO", "G", "P"],
+    "inc" => ["S", "CO", "PN"], "lut" => ["OUT"],   # lut: the cell's table keys (FastCompile)
 )
 
 # ---- sequential models: outputs from the stored value, and the edge load --------------------
@@ -205,6 +208,22 @@ function fire_model!(mid::Int, pv::Vector{UInt64}, wids::NTuple{4,Int},
         setw!(ov, os[2], (t + ci) >>> n)                    # CO
         setw!(ov, os[3], t >>> n)                           # G
         setw!(ov, os[4], ((a | b) == m) ? one(UInt64) : zero(UInt64))   # P
+    elseif mid == 27                              # inc (_inc transcription): t = A + CI
+        n = wids[1]
+        m = msk(n)
+        a = rslot(inslot[1], pv)
+        t = a + rslot(inslot[2], pv)
+        setw!(ov, os[1], t & m)                              # S
+        setw!(ov, os[2], t >>> n)                            # CO
+        setw!(ov, os[3], a != m ? one(UInt64) : zero(UInt64))   # PN
+    elseif mid == 28                              # lut (_lut): idx = sum(input j << j); aux = tables
+        ix = 0
+        for j in 1:length(inslot)
+            ix |= Int(rslot(inslot[j], pv)) << (j - 1)
+        end
+        for k in 1:length(aux)
+            setw!(ov, os[k], UInt64((aux[k] >> ix) & 1))
+        end
     else
         error("fire_model!: unknown model id $mid")
     end

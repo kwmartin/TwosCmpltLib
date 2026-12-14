@@ -407,6 +407,25 @@ function _cla(p::Dict{String,BigInt}, w::Dict{String,Int})
     return Dict("S" => (t + p["CI"]) & m, "CO" => (t + p["CI"]) >> n, "G" => g, "P" => pr)
 end
 
+function _inc(p::Dict{String,BigInt}, w::Dict{String,Int})
+    n = w["A"]
+    m = (BigInt(1) << n) - 1
+    t = p["A"] + get(p, "CI", get(p, "INC", zero(BigInt)))
+    return Dict("S" => t & m, "CO" => t >> n, "PN" => p["A"] != m ? one(BigInt) : zero(BigInt))
+end
+
+"""_lut: idx = sum(p[inputs[j]] << j); each output = (table >> idx) & 1 (the cell's `inputs`, `table`)."""
+function _lut(p::Dict{String,BigInt}, celldef)
+    ix = 0
+    for (j, k) in enumerate(celldef["inputs"])
+        ix |= Int(p[String(k)]) << (j - 1)
+    end
+    return Dict(String(o) => (BigInt(t) >> ix) & 1 for (o, t) in celldef["table"])
+end
+
+"""MODELS[model](p, w); lut reads its table from the cell entry (lib/arch_netlist.py model_out)."""
+model_out(celldef, p, w) = celldef["model"] == "lut" ? _lut(p, celldef) : MODELS[celldef["model"]](p, w)
+
 function _mux(p::Dict{String,BigInt}, w::Dict{String,Int})
     sel = haskey(p, "S") ? p["S"] : p["SL"]
     out = haskey(w, "OUT") ? "OUT" : "O"
@@ -448,6 +467,8 @@ const MODELS = Dict{String,Function}(
     "csa_a2s1" => (p, w) -> _csa(p, w, true, one(BigInt)),
     "csa_a2s1e" => (p, w) -> _csa(p, w, false, one(BigInt), true),
     "cla"     => _cla,
+    "inc"     => _inc,
+    "lut"     => (p, w) -> error("lut: called through model_out (needs the cell table)"),
 )
 
 # ---- sequential models: (out, next) — out(state, w) the outputs from the stored value,
@@ -543,7 +564,7 @@ function run(s::Struct, inp::Dict{String,BigInt})
         for i in 1:it.n
             p = Dict(k => getbits(v, ch[i]) for (k, ch) in it.con if it.pins[k][2] == "in")
             out = if haskey(celldef, "model") && (s.use_models || !haskey(celldef, "file"))
-                MODELS[celldef["model"]](p, w)
+                model_out(celldef, p, w)
             else
                 _join!(run(subcell(s, it.b["cell"]), _split(p)), it.pins)
             end
@@ -611,7 +632,7 @@ function step(s::Struct, inp::Dict{String,BigInt}, state::Dict{StKey,Any})
                     subst[key] = ns
                     put!(v, it, i, _join!(o, it.pins))
                 else
-                    put!(v, it, i, MODELS[m](p, w))
+                    put!(v, it, i, model_out(celldef, p, w))
                 end
             end
         end

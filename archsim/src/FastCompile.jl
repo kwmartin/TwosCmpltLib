@@ -414,6 +414,13 @@ function _compile(s::Struct, ancestors::Vector{String}, depth::Int)
                     end
                 end
                 aux_dslots = aux
+            elseif m == "inc"                      # _inc: the carry-in pin is CI or INC (p.get default 0)
+                ci = haskey(imap, "CI") ? add_pin_slot("CI", "inc carry in") :
+                     (haskey(imap, "INC") ? add_pin_slot("INC", "inc carry in") : 0)
+                inslot = [add_pin_slot("A", "inc A"), ci]
+            elseif m == "lut"                      # _lut: inputs in the cell's `inputs` order, tables in aux
+                inslot = [add_pin_slot(String(x), "lut input") for x in celldef["inputs"]]
+                length(inslot) <= 5 || error("$who: lut with more than 5 inputs")
             elseif m == "se2diff"
                 haskey(imap, "IN") || error("$who: se2diff has no IN pin")
                 en = haskey(imap, "ENBL") ? add_pin_slot("ENBL", "se2diff enable") :
@@ -428,6 +435,10 @@ function _compile(s::Struct, ancestors::Vector{String}, depth::Int)
             end
             # output roles -> ov slots; rec writes only the pins that exist
             roles = R_OUT[m]
+            if m == "lut"                          # the outputs the table names, their tables in aux
+                roles = sort(String[String(k) for k in keys(celldef["table"])])
+                aux_dslots = Int[Int(celldef["table"][r]) for r in roles]
+            end
             outslot = collect(1:length(roles))
             if m == "rec"
                 outslot = [haskey(wmap, r) ? k : 0 for (k, r) in enumerate(roles)]
@@ -439,7 +450,7 @@ function _compile(s::Struct, ancestors::Vector{String}, depth::Int)
                     error("$who: output pin $pn is not produced by model $m ($roles)")
                 oposlot[poo] = roleof[pn]
             end
-            if m in ("csa_a3", "csa_a2s1", "csa_a2s1e", "cla")
+            if m in ("csa_a3", "csa_a2s1", "csa_a2s1e", "cla", "inc")
                 1 <= wA <= 63 || error("$who: model $m needs a 1..63-bit A pin (got $wA)")
             end
         elseif kind == 1

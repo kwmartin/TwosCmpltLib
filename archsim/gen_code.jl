@@ -298,6 +298,18 @@ function emit_fire!(ec::EC, ind::Int, ic::ArchStruct.InstC)
         st(2, "((_t + $(R(3))) >>> $n)")             # CO
         st(3, "(_t >>> $n)")                         # G
         st(4, "((($(R(1)) | $(R(2))) == $mn) ? one(UInt64) : zero(UInt64))")   # P
+    elseif mid == 27                                 # inc (_inc transcription)
+        n = wA; mn = mask_hex(n)
+        pl(ec, ind, "_t = ($(R(1)) + $(R(2)))")
+        st(1, "(_t & $mn)")                          # S
+        st(2, "(_t >>> $n)")                         # CO
+        st(3, "(($(R(1)) != $mn) ? one(UInt64) : zero(UInt64))")   # PN
+    elseif mid == 28                                 # lut (_lut): constant tables
+        ix = isempty(il) ? "0" : join(["(Int($(R(j))) << $(j - 1))" for j in 1:length(il)], " | ")
+        pl(ec, ind, "_ix = $ix")
+        for k in 1:length(ic.aux_dslots)
+            st(k, "UInt64(($(ic.aux_dslots[k]) >> _ix) & 1)")
+        end
     else
         error("emitter: unknown comb model id $mid ($(ic.name)/$(ic.cell))")
     end
