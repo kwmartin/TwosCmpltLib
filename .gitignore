@@ -3,3 +3,10 @@
 .serena/
 # PackageCompiler sysimage: machine-local binary artifact, rebuilt by archsim/build_sysimage.jl
 archsim/*.so
+
+# Julia depot folders created in the repo by a sysimage rebuild (2026-12-14); caches, not source
+/artifacts/
+/compiled/
+/logs/
+/packages/
+/registries/
