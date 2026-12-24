@@ -313,7 +313,7 @@ function emit_fire!(ec::EC, ind::Int, ic::ArchStruct.InstC)
     elseif mid == 29                                 # dtct_zero: ZERO = (D == 0)
         st(1, "(($(R(1)) == 0) ? one(UInt64) : zero(UInt64))")
     elseif mid == 30                                 # dbuf (DG_DIFF_BFR): QP = DP, QN = DN
-        st(1, R(1)); st(2, R(2))
+        st(1, R(1)); st(2, R(2)); st(3, R(1)); st(4, R(2))
     else
         error("emitter: unknown comb model id $mid ($(ic.name)/$(ic.cell))")
     end

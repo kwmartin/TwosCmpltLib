@@ -473,6 +473,8 @@ function _compile(s::Struct, ancestors::Vector{String}, depth::Int)
             for r in RS_NXT[m]
                 if haskey(imap, r)
                     push!(nslot, add_pin_slot(r, "SEQ $m role $r"))
+                elseif r == "LI" && haskey(imap, "D")       # tdr: TLDR_6X2 calls LI D
+                    push!(nslot, add_pin_slot("D", "SEQ $m role $r"))
                 elseif r in opt
                     push!(nslot, 0)                         # the constant 0 (Python's get default)
                 else

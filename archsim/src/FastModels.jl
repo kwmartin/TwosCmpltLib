@@ -100,7 +100,7 @@ const R_OUT = Dict{String,Vector{String}}(
     "csa_a2s1e" => ["SUM", "CRY"], "cla" => ["S", "CO", "G", "P"],
     "inc" => ["S", "CO", "PN"], "lut" => ["OUT"],   # lut: the cell's table keys (FastCompile)
     "dtct_zero" => ["ZERO"],
-    "dbuf" => ["QP", "QN"], "tdr" => ["QP", "QN"],
+    "dbuf" => ["QP", "QN", "OP", "ON"], "tdr" => ["QP", "QN"],
 )
 
 # ---- sequential models: outputs from the stored value, and the edge load --------------------
@@ -236,7 +236,8 @@ function fire_model!(mid::Int, pv::Vector{UInt64}, wids::NTuple{4,Int},
     elseif mid == 29                              # dtct_zero (KM_DTCT_ZERO): ZERO = (D == 0)
         setw!(ov, os[1], rslot(inslot[1], pv) == 0 ? one(UInt64) : zero(UInt64))
     elseif mid == 30                              # dbuf (DG_DIFF_BFR): QP = DP, QN = DN
-        setw!(ov, os[1], rslot(inslot[1], pv)); setw!(ov, os[2], rslot(inslot[2], pv))
+        dp = rslot(inslot[1], pv); dn = rslot(inslot[2], pv)
+        setw!(ov, os[1], dp); setw!(ov, os[2], dn); setw!(ov, os[3], dp); setw!(ov, os[4], dn)     # OP, ON: DIFF_BFR3A
     else
         error("fire_model!: unknown model id $mid")
     end

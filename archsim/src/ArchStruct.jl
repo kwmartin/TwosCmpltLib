@@ -368,13 +368,13 @@ function Struct(ymlfile::String; use_models::Bool = true)
         for it in s.insts
             celldef = s.y["cells"][it.b["cell"]]
             m = get(celldef, "model", "")
-            src = m == "buf" ? ("IN", "OUT") : m == "se2diff" ? ("IN", "OUTP") : m == "dbuf" ? ("DP", "QP") : nothing
+            src = m == "buf" ? ("IN", "OUT") : m == "se2diff" ? ("IN", "OUTP") : m == "dbuf" ? ("DP", haskey(it.con, "QP") ? "QP" : "OP") : nothing
             if src !== nothing && haskey(it.con, src[1]) && it.con[src[1]][1][1].net in s.mainclk
                 for ch in it.con[src[2]]
                     push!(s.mainclk, ch[1].net)
                 end
             end
-            inv = m == "se2diff" ? ("IN", "OUTN") : m == "inv" ? ("IN", "OUT") : m == "dbuf" ? ("DP", "QN") : nothing
+            inv = m == "se2diff" ? ("IN", "OUTN") : m == "inv" ? ("IN", "OUT") : m == "dbuf" ? ("DP", haskey(it.con, "QN") ? "QN" : "ON") : nothing
             if inv !== nothing && haskey(it.con, inv[1]) && it.con[inv[1]][1][1].net in s.mainclk
                 for ch in it.con[inv[2]]
                     push!(s.midclk, ch[1].net)
@@ -470,7 +470,7 @@ const MODELS = Dict{String,Function}(
     "der"     => (p, w) -> Dict("QP" => p["D"], "QN" => ~p["D"] & 1),
     "ter"     => (p, w) -> Dict("QP" => zero(BigInt), "QN" => one(BigInt)),
     "tdr"     => (p, w) -> Dict("QP" => zero(BigInt), "QN" => one(BigInt)),
-    "dbuf"    => (p, w) -> Dict("QP" => p["DP"], "QN" => p["DN"]),   # DG_DIFF_BFR
+    "dbuf"    => (p, w) -> Dict("QP" => p["DP"], "QN" => p["DN"], "OP" => p["DP"], "ON" => p["DN"]),   # DG_DIFF_BFR
     "rg"      => (p, w) -> Dict("QP" => p["D"]),
     "rec"     => (p, w) -> Dict(k => get(p, "BS", zero(BigInt)) for k in keys(w) if k in ("DAT_BS", "DATA")),   # without state: true
     "dx"      => (p, w) -> Dict("QP" => p["D"], "QN" => ~p["D"] & 1),
@@ -510,7 +510,7 @@ const SEQ = Dict{String,SeqModel}(
                       (p, st, w) -> p["R"] != 0 ? zero(BigInt) : st ⊻ p["T"]),
     # DG_TDR_6X2: Q <= L ? LI : Q xor T, R clears
     "tdr" => SeqModel((st, w) -> Dict("QP" => st, "QN" => ~st & 1),
-                      (p, st, w) -> p["R"] != 0 ? zero(BigInt) : p["L"] != 0 ? p["LI"] : st ⊻ p["T"]),
+                      (p, st, w) -> p["R"] != 0 ? zero(BigInt) : p["L"] != 0 ? get(() -> p["D"], p, "LI") : st ⊻ p["T"]),
     "rg" => SeqModel((st, w) -> Dict("QP" => st),
                      (p, st, w) -> p["INIT"] != 0 ? zero(BigInt) : p["D"]),
     "ler" => SeqModel((st, w) -> Dict("QP" => st, "QN" => ~st & 1),

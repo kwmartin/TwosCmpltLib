@@ -42,7 +42,7 @@ end
 
 struct FFType
     name::String
-    next::Int                 # 0 = d, 1 = toggle, 2 = load_enable, 3 = jk
+    next::Int                 # 0 = d, 1 = toggle, 2 = load_enable, 3 = jk, 4 = load_toggle
     pD::Int; pT::Int; pL::Int; pJ::Int; pK::Int; ck::Int; clr::Int; alEn::Int; alVal::Int
     initPin::Int; initVal::Int
     gated::Bool
@@ -422,6 +422,8 @@ function flopQ(sim::TpSim, li::Int, ft::FFType, prev::Union{Vector{UInt8},Nothin
             qq = UInt8(xor(qq, prev[Int(ins[ft.pT+1])+1]))
         elseif ft.next == 2
             qq = prev[Int(ins[ft.pL+1])+1] != 0 ? prev[Int(ins[ft.pD+1])+1] : qq
+        elseif ft.next == 4   # load_toggle: L ? D : Q xor T
+            qq = prev[Int(ins[ft.pL+1])+1] != 0 ? prev[Int(ins[ft.pD+1])+1] : UInt8(xor(qq, prev[Int(ins[ft.pT+1])+1]))
         else                  # jk: Q ? ~K : J (lib/tp_sim.py NEXT)
             qq = qq != 0 ? UInt8(xor(prev[Int(ins[ft.pK+1])+1], 0x01)) : prev[Int(ins[ft.pJ+1])+1]
         end
