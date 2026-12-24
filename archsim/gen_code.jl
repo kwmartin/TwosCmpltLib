@@ -255,7 +255,7 @@ function emit_fire!(ec::EC, ind::Int, ic::ArchStruct.InstC)
         end
     elseif mid == 9 || mid == 17                     # reg / rg (combinational): QP = D
         st(1, R(1))
-    elseif mid == 10 || mid == 16                    # jk / ter (combinational): QP = 0, QN = 1
+    elseif mid == 10 || mid == 16 || mid == 31       # jk / ter / tdr (combinational): QP = 0, QN = 1
         st(1, "zero(UInt64)"); st(2, "one(UInt64)")
     elseif mid == 11                                 # xnor2
         st(1, "(~($(R(1)) ⊻ $(R(2))) & one(UInt64))")
@@ -312,6 +312,8 @@ function emit_fire!(ec::EC, ind::Int, ic::ArchStruct.InstC)
         end
     elseif mid == 29                                 # dtct_zero: ZERO = (D == 0)
         st(1, "(($(R(1)) == 0) ? one(UInt64) : zero(UInt64))")
+    elseif mid == 30                                 # dbuf (DG_DIFF_BFR): QP = DP, QN = DN
+        st(1, R(1)); st(2, R(2))
     else
         error("emitter: unknown comb model id $mid ($(ic.name)/$(ic.cell))")
     end

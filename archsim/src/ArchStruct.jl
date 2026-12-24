@@ -18,7 +18,15 @@ using JSON
 
 export Struct, runRequest, modelNames
 
-const STD28 = "/home/martin/.xschem/verilogParse/lib/std28_lib"
+"""The cell library: the environment variable TWOSCMLTPLIB_STD28, else std28_lib beside this package (a DigRepo copy),
+else the designer's. The Swift and Rust ports use the same rule. A function: a constant would keep the value of the
+moment this module was compiled."""
+function std28()
+    e = get(ENV, "TWOSCMLTPLIB_STD28", "")
+    isempty(e) || return e
+    beside = joinpath(dirname(dirname(dirname(@__DIR__))), "std28_lib")
+    return isdir(beside) ? beside : "/home/martin/.xschem/verilogParse/lib/std28_lib"
+end
 const SUPPLY = "VDD,VSS"
 
 """A Python bit reference: ("1", v) is a constant bit (net == "1", bit = its value); otherwise
@@ -137,9 +145,9 @@ function subcell(s::Struct, c::String)
 end
 
 function cellPins(s::Struct, c::String, d::Dict)
-    if haskey(d, "sym") && isfile(joinpath(STD28, d["sym"]))
+    if haskey(d, "sym") && isfile(joinpath(std28(), d["sym"]))
         pins = Dict{String,Tuple{Int,String}}()
-        for p in parse_sym(joinpath(STD28, d["sym"]))
+        for p in parse_sym(joinpath(std28(), d["sym"]))
             k, wd = pinkey(p.name)
             k != SUPPLY && (pins[k] = (wd, p.dir))
         end
@@ -352,18 +360,21 @@ function Struct(ymlfile::String; use_models::Bool = true)
     declare!(s)
     s.insts = [connect(s, b) for b in y["instances"]]
     # clock nets: CLK itself, then everything its buffers/inverters drive (4 passes)
-    s.mainclk = "CLK" in s.inputs ? Set(["CLK"]) : Set{String}()
+    # a cell clocked by a differential pair has inputs CP, CN and no CLK: CP is its CLK, CN the complement
+    pair = !("CLK" in s.inputs) && "CP" in s.inputs
+    s.mainclk = pair ? Set(["CP"]) : "CLK" in s.inputs ? Set(["CLK"]) : Set{String}()
+    pair && "CN" in s.inputs && push!(s.midclk, "CN")
     for _ in 1:4
         for it in s.insts
             celldef = s.y["cells"][it.b["cell"]]
             m = get(celldef, "model", "")
-            src = m == "buf" ? ("IN", "OUT") : m == "se2diff" ? ("IN", "OUTP") : nothing
+            src = m == "buf" ? ("IN", "OUT") : m == "se2diff" ? ("IN", "OUTP") : m == "dbuf" ? ("DP", "QP") : nothing
             if src !== nothing && haskey(it.con, src[1]) && it.con[src[1]][1][1].net in s.mainclk
                 for ch in it.con[src[2]]
                     push!(s.mainclk, ch[1].net)
                 end
             end
-            inv = m == "se2diff" ? ("IN", "OUTN") : m == "inv" ? ("IN", "OUT") : nothing
+            inv = m == "se2diff" ? ("IN", "OUTN") : m == "inv" ? ("IN", "OUT") : m == "dbuf" ? ("DP", "QN") : nothing
             if inv !== nothing && haskey(it.con, inv[1]) && it.con[inv[1]][1][1].net in s.mainclk
                 for ch in it.con[inv[2]]
                     push!(s.midclk, ch[1].net)
@@ -458,6 +469,8 @@ const MODELS = Dict{String,Function}(
     end,
     "der"     => (p, w) -> Dict("QP" => p["D"], "QN" => ~p["D"] & 1),
     "ter"     => (p, w) -> Dict("QP" => zero(BigInt), "QN" => one(BigInt)),
+    "tdr"     => (p, w) -> Dict("QP" => zero(BigInt), "QN" => one(BigInt)),
+    "dbuf"    => (p, w) -> Dict("QP" => p["DP"], "QN" => p["DN"]),   # DG_DIFF_BFR
     "rg"      => (p, w) -> Dict("QP" => p["D"]),
     "rec"     => (p, w) -> Dict(k => get(p, "BS", zero(BigInt)) for k in keys(w) if k in ("DAT_BS", "DATA")),   # without state: true
     "dx"      => (p, w) -> Dict("QP" => p["D"], "QN" => ~p["D"] & 1),
@@ -495,6 +508,9 @@ const SEQ = Dict{String,SeqModel}(
                       (p, st, w) -> p["R"] != 0 ? zero(BigInt) : p["D"]),
     "ter" => SeqModel((st, w) -> Dict("QP" => st, "QN" => ~st & 1),
                       (p, st, w) -> p["R"] != 0 ? zero(BigInt) : st ⊻ p["T"]),
+    # DG_TDR_6X2: Q <= L ? LI : Q xor T, R clears
+    "tdr" => SeqModel((st, w) -> Dict("QP" => st, "QN" => ~st & 1),
+                      (p, st, w) -> p["R"] != 0 ? zero(BigInt) : p["L"] != 0 ? p["LI"] : st ⊻ p["T"]),
     "rg" => SeqModel((st, w) -> Dict("QP" => st),
                      (p, st, w) -> p["INIT"] != 0 ? zero(BigInt) : p["D"]),
     "ler" => SeqModel((st, w) -> Dict("QP" => st, "QN" => ~st & 1),
@@ -504,10 +520,10 @@ const SEQ = Dict{String,SeqModel}(
                       (p, st, w) -> p["BS"]),
 )
 
-const CLEAR = Dict("dr" => "R", "der" => "R", "ter" => "R", "rg" => "INIT", "reg" => "INIT", "jk" => "R")
+const CLEAR = Dict("dr" => "R", "der" => "R", "ter" => "R", "tdr" => "R", "rg" => "INIT", "reg" => "INIT", "jk" => "R")
 const ALOAD = Dict("dx" => ("INIT", "D0"), "regs" => ("INIT", "SET_"), "ler" => ("R", "D"))
 const CLOCK = Dict("ler" => "CLK", "dx" => "CLK", "dr" => "CLK", "regs" => "CLK", "reg" => "CLK",
-                   "jk" => "CLK", "der" => "CP", "ter" => "CP", "rg" => "CLK", "rec" => "CLK")
+                   "jk" => "CLK", "der" => "CP", "ter" => "CP", "tdr" => "CP", "rg" => "CLK", "rec" => "CLK")
 # power-up (diglib28_vl.v initial blocks): dx starts at D0 (KM_REGS* at SET_; DG_LER_4X2 at D);
 # every other flip-flop at 0
 const D0PIN = Dict("dx" => "D0", "regs" => "SET_", "ler" => "D")

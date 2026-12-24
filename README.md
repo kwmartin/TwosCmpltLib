@@ -180,3 +180,7 @@ Findings:
   `GetVl` -> `sgnval`; `SetVl`'s undefined `vl` -> immutable returns; `int()`/float
   division -> integer ops; hardcoded 16-bit masks -> runtime width; mutable boxed structs
   -> isbits; global modes -> keyword args; load-time side effects -> none.
+
+## Licence
+
+Apache License 2.0 (`LICENSE.txt`).

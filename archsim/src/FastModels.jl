@@ -19,14 +19,15 @@
 
 const FCOMB = ("xor3", "maj3", "xor2", "buf", "inv", "tilo", "tihi", "mux", "reg", "jk",
                "xnor2", "nand2", "nor2", "se2diff", "der", "ter", "rg", "rec", "dx", "ler",
-               "dr", "regs", "csa_a3", "csa_a2s1", "csa_a2s1e", "cla", "inc", "lut", "dtct_zero")
+               "dr", "regs", "csa_a3", "csa_a2s1", "csa_a2s1e", "cla", "inc", "lut", "dtct_zero",
+               "dbuf", "tdr")
 
-const FSEQ = ("dx", "dr", "regs", "reg", "jk", "der", "ter", "rg", "ler", "rec")
+const FSEQ = ("dx", "dr", "regs", "reg", "jk", "der", "ter", "rg", "ler", "rec", "tdr")
 
 const SEQ_OFF = 100
 
 """Model name -> id (0 = unknown). Mirrors the union of Python's MODELS and SEQ keys.
-NB: ten names (dx dr regs reg jk der ter rg ler rec) are in BOTH dicts - Python picks SEQ for
+NB: eleven names (dx dr regs reg jk der ter rg ler rec tdr) are in BOTH dicts - Python picks SEQ for
 state instances and MODELS otherwise - so callers must use comb_mid/seq_mid, which pick the
 space the instance kind implies; model_id alone cannot disambiguate."""
 function model_id(name::String)
@@ -83,6 +84,8 @@ const R_IN = Dict{String,Vector{String}}(
     "inc"     => ["A", "CI"],           # CI, else INC, else the constant 0 (resolved in FastCompile)
     "lut"     => String[],              # the cell's `inputs` list (resolved in FastCompile)
     "dtct_zero" => ["D"],
+    "dbuf"    => ["DP", "DN"],
+    "tdr"     => String[],
 )
 
 const R_OUT = Dict{String,Vector{String}}(
@@ -97,6 +100,7 @@ const R_OUT = Dict{String,Vector{String}}(
     "csa_a2s1e" => ["SUM", "CRY"], "cla" => ["S", "CO", "G", "P"],
     "inc" => ["S", "CO", "PN"], "lut" => ["OUT"],   # lut: the cell's table keys (FastCompile)
     "dtct_zero" => ["ZERO"],
+    "dbuf" => ["QP", "QN"], "tdr" => ["QP", "QN"],
 )
 
 # ---- sequential models: outputs from the stored value, and the edge load --------------------
@@ -104,7 +108,7 @@ const R_OUT = Dict{String,Vector{String}}(
 const RS_OUT = Dict{String,Vector{String}}(
     "dx" => ["QP", "QN"], "dr" => ["QP", "QN"], "regs" => ["QP", "QN"], "reg" => ["QP"],
     "jk" => ["QP", "QN"], "der" => ["QP", "QN"], "ter" => ["QP", "QN"], "rg" => ["QP"],
-    "ler" => ["QP", "QN"], "rec" => ["DAT_BS", "DATA"],
+    "ler" => ["QP", "QN"], "rec" => ["DAT_BS", "DATA"], "tdr" => ["QP", "QN"],
 )
 
 # nxt(p, st): the value loaded at the clock edge; roles in this order, read from the gathered
@@ -114,17 +118,17 @@ const RS_NXT = Dict{String,Vector{String}}(
     "dx" => ["INIT", "D0", "D"], "dr" => ["R", "D"], "regs" => ["INIT", "SET_", "IN_"],
     "reg" => ["INIT", "D"], "jk" => ["R", "K", "J"], "der" => ["R", "D"],
     "ter" => ["R", "T"], "rg" => ["INIT", "D"], "ler" => ["R", "L", "D"],
-    "rec" => ["BS"],
+    "rec" => ["BS"], "tdr" => ["R", "L", "LI", "T"],
 )
 
 const RS_OPT = Dict("regs" => Set(["SET_"]))       # roles that may be absent -> const 0
 
 # CLEAR / ALOAD / CLOCK / D0PIN, exactly as ArchStruct.jl (from lib/arch_netlist.py)
-const RS_CLR   = Dict("dr" => "R", "der" => "R", "ter" => "R", "rg" => "INIT",
+const RS_CLR   = Dict("dr" => "R", "der" => "R", "ter" => "R", "tdr" => "R", "rg" => "INIT",
                       "reg" => "INIT", "jk" => "R")
 const RS_ALOAD = Dict("dx" => ("INIT", "D0"), "regs" => ("INIT", "SET_"), "ler" => ("R", "D"))
 const RS_CLOCK = Dict("ler" => "CLK", "dx" => "CLK", "dr" => "CLK", "regs" => "CLK",
-                      "reg" => "CLK", "jk" => "CLK", "der" => "CP", "ter" => "CP", "rg" => "CLK",
+                      "reg" => "CLK", "jk" => "CLK", "der" => "CP", "ter" => "CP", "tdr" => "CP", "rg" => "CLK",
                       "rec" => "CLK")
 const RS_D0    = Dict("dx" => "D0", "regs" => "SET_", "ler" => "D")
 
@@ -163,7 +167,7 @@ function fire_model!(mid::Int, pv::Vector{UInt64}, wids::NTuple{4,Int},
         setw!(ov, os[1], v)                       # end of the bus (the D[k] form would KeyError)
     elseif mid == 9 || mid == 17                  # reg / rg (combinational): QP = D
         setw!(ov, os[1], rslot(inslot[1], pv))
-    elseif mid == 10 || mid == 16                 # jk / ter (combinational): QP = 0, QN = 1
+    elseif mid == 10 || mid == 16 || mid == 31    # jk / ter / tdr (combinational): QP = 0, QN = 1
         setw!(ov, os[1], zero(UInt64)); setw!(ov, os[2], one(UInt64))
     elseif mid == 11                              # xnor2
         setw!(ov, os[1], ~(rslot(inslot[1], pv) ⊻ rslot(inslot[2], pv)) & one(UInt64))
@@ -231,6 +235,8 @@ function fire_model!(mid::Int, pv::Vector{UInt64}, wids::NTuple{4,Int},
         end
     elseif mid == 29                              # dtct_zero (KM_DTCT_ZERO): ZERO = (D == 0)
         setw!(ov, os[1], rslot(inslot[1], pv) == 0 ? one(UInt64) : zero(UInt64))
+    elseif mid == 30                              # dbuf (DG_DIFF_BFR): QP = DP, QN = DN
+        setw!(ov, os[1], rslot(inslot[1], pv)); setw!(ov, os[2], rslot(inslot[2], pv))
     else
         error("fire_model!: unknown model id $mid")
     end
@@ -276,6 +282,9 @@ function fire_seq_nxt(mid::Int, p::Vector{UInt64}, nslot::Vector{Int}, st::UInt6
         return st ⊻ rslot(nslot[2], p)
     elseif mid == SEQ_OFF + 10                    # rec: BS
         return rslot(nslot[1], p)
+    elseif mid == SEQ_OFF + 11                    # tdr: R ? 0 : L ? LI : st ^ T   (roles R, L, LI, T)
+        rslot(nslot[1], p) ≠ 0 && return zero(UInt64)
+        return rslot(nslot[2], p) ≠ 0 ? rslot(nslot[3], p) : st ⊻ rslot(nslot[4], p)
     else                                          # ler: (R | L) ? D : st
         return (rslot(nslot[1], p) ≠ 0 || rslot(nslot[2], p) ≠ 0) ? rslot(nslot[3], p) : st
     end

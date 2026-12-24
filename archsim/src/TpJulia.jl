@@ -66,8 +66,8 @@ struct Leaf
 end
 
 struct PeriodInput
-    a::Vector{Int}            # half-A bus values (after TimedSim._held, as exported)
-    b::Vector{Int}            # half-B bus values
+    a::Vector{Vector{UInt64}} # half-A bus values, 64-bit words, the lowest first (after TimedSim._held, as exported)
+    b::Vector{Vector{UInt64}} # half-B bus values
     t::Vector{Float64}        # change time per bus, ps (null -> NaN)
     sa::Int                   # STA window index for half A (-1 = power-up period)
     sb::Int
@@ -133,6 +133,10 @@ function load_leaf(l)::Leaf
                 l["sym"])
 end
 
+"""A bus value given as hex text, as 64-bit words, the lowest first: a bus may have any width."""
+buswords(hex::AbstractString) =
+    [parse(UInt64, hex[max(1, e - 15):e]; base=16) for e in length(hex):-16:1]
+
 """Load an archtime_in.json (the request ArchTime reads) into Julia structures."""
 function load_req(path::String)::Req
     d = JSON.parsefile(path)
@@ -145,7 +149,7 @@ function load_req(path::String)::Req
                [load_flop(f) for f in d["flops"]],
                [load_leaf(l) for l in d["leaves"]],
                iv(d["outputs"]),
-               [PeriodInput(iv(p["a"]), iv(p["b"]), fv(p["t"]), i64(p["sa"]), i64(p["sb"]))
+               [PeriodInput([buswords(x) for x in p["a"]], [buswords(x) for x in p["b"]], fv(p["t"]), i64(p["sa"]), i64(p["sb"]))
                 for p in d["periods"]],
                [StaRow(fv(r[1]), fv(r[2])) for r in d["sta"]],
                [F3Net(n["name"], iv(n["nets"])) for n in d["f3"]])
@@ -390,13 +394,15 @@ function setT!(sim::TpSim, n::Int, x::Float64)
     sim.tVal[n+1] = x
 end
 
-function setInputs!(sim::TpSim, vals::Vector{Int}, h::Int)
+busbit(w::Vector{UInt64}, k::Int) = (k >> 6) < length(w) ? UInt8((w[(k >> 6) + 1] >> (k & 63)) & 1) : 0x00
+
+function setInputs!(sim::TpSim, vals::Vector{Vector{UInt64}}, h::Int)
     fill!(sim.v, 0x00)
     for c in sim.r.consts
         sim.v[c.first+1] = UInt8(c.second)
     end
     for x in sim.r.inputs
-        sim.v[x[1]+1] = x[4] == 1 ? UInt8(h) : UInt8((vals[x[2]+1] >> x[3]) & 1)
+        sim.v[x[1]+1] = x[4] == 1 ? UInt8(h) : busbit(vals[x[2]+1], x[3])
     end
 end
 
@@ -460,7 +466,7 @@ end
 end
 
 # TimedSim.power_up: start state and the settled values of half B of period 0
-function powerUp!(sim::TpSim, vals::Vector{Int})
+function powerUp!(sim::TpSim, vals::Vector{Vector{UInt64}})
     for h in 0:1
         setInputs!(sim, vals, h)
         for li in 1:sim.nLeaves
@@ -525,7 +531,7 @@ function delay(sim::TpSim, g::GateC, k1::Int, li::Int, o::Int)::Float64
 end
 
 # TimedSim.half: one timed half; values, times (period ps), energies and register checks
-function half!(sim::TpSim, vals::Vector{Int}, tin::Vector{Float64}, h::Int)
+function half!(sim::TpSim, vals::Vector{Vector{UInt64}}, tin::Vector{Float64}, h::Int)
     r = sim.r
     tStart = h == 0 ? 0.0 : sim.per / 2
     setInputs!(sim, vals, h)

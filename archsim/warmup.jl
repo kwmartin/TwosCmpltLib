@@ -13,7 +13,10 @@
 
 using ArchStruct
 
-const SIMLIB = "/home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/"
+# SimLib's netlists: in a DigRepo copy the ones beside this package
+const SIMLIB = let beside = joinpath(dirname(dirname(@__DIR__)), "simlib", "dsp", "")
+    isdir(beside) ? beside : "/home/martin/IC_Design/Testbenches/NgSpice/SimLib/dsp/"
+end
 const WARM = (("cmplx/ldi_rsntr4.yml", true, false),
               ("cmplx/cmplx_fltr3.yml", true, false),
               ("km_signed/km_cs_mult4.yml", false, true))

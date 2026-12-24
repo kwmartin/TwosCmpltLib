@@ -33,7 +33,7 @@ function f3_check(sim::TpJulia.TpSim, req::TpJulia.Req, netlist::String)
     # the ArchStruct result dicts are keyed by the bus-level names (as Python's s.width /
     # tp_run.py's ref[name]); the f3 entries' names are exactly those
     saves = [x.name for x in req.f3]
-    seq = [Dict(b => BigInt(p.b[j]) for (j, b) in enumerate(buses)) for p in req.periods]
+    seq = [Dict(b => reduce((v, w) -> (v << 64) | w, reverse(p.b[j]); init=BigInt(0)) for (j, b) in enumerate(buses)) for p in req.periods]
     ref = ArchStruct.run_cycles(s, seq; save=saves)
     ndiff = 0
     pu = String[]
