@@ -1,6 +1,6 @@
 # test/test_codegen_units.jl — B1 unit suite (plan julia-archsim-codegen.md phase B1):
 # generated evaluator vs interpreter on hand-built plans covering every construct of the B1
-# set: all 26 combinational models and all 9 sequential models; mux selector windows (const
+# set: combinational models 1-26 and 29 (dtct_zero), all 10 sequential models; mux selector windows (const
 # entry + sel past the end); multi-run gathers with const runs and an empty block;
 # word-crossing gather segments and scatter destinations; CIEntry modes 0-3 (mode 3 = the wide
 # limb transfer whose placement lives in the LimbDst, not in RunSpec.dst); plain child-output
@@ -145,7 +145,7 @@ function level_models2()
     nt = nettable(FIXW)
     g = fix_gathers(nt)
     s1 = fix_scattrs(nt)
-    ins = [ [1, 2], [1], Int[], [2], Int[], [3], [1], [2], [3], [1, 2, 3],
+    ins = [ [1, 2], [1], Int[], [2], [3], [3], [1], [2], [3], [1, 2, 3],
             [1, 2, 3], [1, 2, 3, 4], [1, 2, 3] ]
     os  = [ [1, 2], [1, 2], [1, 2], [1], [1, 0], [1, 2], [1, 2], [1, 2], [1, 2],
             [1, 2], [1, 2], [1, 2], [1, 2, 3, 4] ]
@@ -168,9 +168,10 @@ function level_models2()
     # 14..26; the mux window instance is added below with aux entries [3, 4, 0]:
     mux = inst_comb("MUXW", "cell8", 8, nt, (0, 0, 0, 8), [5], [1], [1], g,
                     [s1[1]]; aux=[3, 4, 0])
+    dz = inst_comb("DZ", "cell29", 29, nt, (0, 0, 0, 0), [1], [1], [1], g, [s1[1]])
     insts = vcat([inst_comb("M$(k)", "cell$k", mids[k], nt, wids[k], ins[k],
-                            os[k], op[k], g, sc[k]) for k in 1:12], [mux])
-    mkcomp("unit_models2", nt, insts, Int[], Int[], collect(1:13),
+                            os[k], op[k], g, sc[k]) for k in 1:12], [mux, dz])
+    mkcomp("unit_models2", nt, insts, Int[], Int[], collect(1:14),
            ArchStruct.Compiled[], 1, [0], 1)
 end
 
@@ -188,21 +189,22 @@ function level_seq()
             (106, [1, 2],    true,  [5], true,  2, [2, -1], -1),
             (107, [0, 3],    true,  [3], false, -1, [-1, -1], -1),
             (108, [2, 1],    true,  [1], false, 2, [-1, -1], -1),
-            (109, [3, 2, 1], true,  [4], false, 2, [2, 3], 3) ]
-    wids = [(0, 0, 0, 0) for _ in 1:9]
+            (109, [3, 2, 1], true,  [4], false, 2, [2, 3], 3),
+            (110, [2],       true,  [1], false, -1, [-1, -1], -1) ]
+    wids = [(0, 0, 0, 0) for _ in 1:10]
     wids[3] = (0, 24, 24, 0)            # regs: QN mask width w["QP"]
     insts = ArchStruct.InstC[]
     reg0 = 2
     for (k, (mid, nsl, hc, ck, im, cl, ld, d0)) in enumerate(cfg)
         nout = mid == 104 || mid == 108 ? 1 : 2
         push!(insts, inst_seq("LR$(k)", "seq$(mid)", mid, nt, wids[k], nsl, g,
-                              s[1:nout]; hasck=hc, cknet=ck, is_mid=im, clrp=cl,
+                              s[1:nout]; hasck=hc, cknet=fill(ck[1], 2), is_mid=im, clrp=cl,
                               ldp=ld, d0p=d0, reg0=reg0))
         reg0 += 2
     end
-    seqi = collect(1:9)
+    seqi = collect(1:10)
     cc = mkcomp("unit_seq", nt, insts, seqi, Int[], Int[], ArchStruct.Compiled[],
-                1 + 18, [0], 1)
+                1 + 20, [0], 1)
     cc.mainclk[1] = true
     cc.midclk[4] = true
     return cc

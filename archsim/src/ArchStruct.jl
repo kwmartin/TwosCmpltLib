@@ -444,6 +444,7 @@ const MODELS = Dict{String,Function}(
     "inv"     => (p, w) -> Dict("OUT" => ~p["IN"] & 1),
     "tilo"    => (p, w) -> Dict("OUT" => zero(BigInt)),
     "tihi"    => (p, w) -> Dict("OUT" => one(BigInt)),
+    "dtct_zero" => (p, w) -> Dict("ZERO" => p["D"] == 0 ? one(BigInt) : zero(BigInt)),   # KM_DTCT_ZERO
     "mux"     => _mux,
     "reg"     => (p, w) -> Dict("QP" => p["D"]),
     "jk"      => (p, w) -> Dict("QP" => zero(BigInt), "QN" => one(BigInt)),
@@ -458,7 +459,7 @@ const MODELS = Dict{String,Function}(
     "der"     => (p, w) -> Dict("QP" => p["D"], "QN" => ~p["D"] & 1),
     "ter"     => (p, w) -> Dict("QP" => zero(BigInt), "QN" => one(BigInt)),
     "rg"      => (p, w) -> Dict("QP" => p["D"]),
-    "rec"     => (p, w) -> Dict(k => zero(BigInt) for k in keys(w) if k in ("DAT_BS", "DATA")),
+    "rec"     => (p, w) -> Dict(k => get(p, "BS", zero(BigInt)) for k in keys(w) if k in ("DAT_BS", "DATA")),   # without state: true
     "dx"      => (p, w) -> Dict("QP" => p["D"], "QN" => ~p["D"] & 1),
     "ler"     => (p, w) -> Dict("QP" => p["D"], "QN" => ~p["D"] & 1),
     "dr"      => (p, w) -> Dict("QP" => p["D"], "QN" => ~p["D"] & 1),
@@ -498,12 +499,15 @@ const SEQ = Dict{String,SeqModel}(
                      (p, st, w) -> p["INIT"] != 0 ? zero(BigInt) : p["D"]),
     "ler" => SeqModel((st, w) -> Dict("QP" => st, "QN" => ~st & 1),
                       (p, st, w) -> (p["R"] != 0 || p["L"] != 0) ? p["D"] : st),
+    # recorder (OUT_BUS20, OUT_BUS24: always @(negedge CLK) DATA <= BS): the recorded bus one period late
+    "rec" => SeqModel((st, w) -> Dict(k => st for k in keys(w) if k in ("DAT_BS", "DATA")),
+                      (p, st, w) -> p["BS"]),
 )
 
 const CLEAR = Dict("dr" => "R", "der" => "R", "ter" => "R", "rg" => "INIT", "reg" => "INIT", "jk" => "R")
 const ALOAD = Dict("dx" => ("INIT", "D0"), "regs" => ("INIT", "SET_"), "ler" => ("R", "D"))
 const CLOCK = Dict("ler" => "CLK", "dx" => "CLK", "dr" => "CLK", "regs" => "CLK", "reg" => "CLK",
-                   "jk" => "CLK", "der" => "CP", "ter" => "CP", "rg" => "CLK")
+                   "jk" => "CLK", "der" => "CP", "ter" => "CP", "rg" => "CLK", "rec" => "CLK")
 # power-up (diglib28_vl.v initial blocks): dx starts at D0 (KM_REGS* at SET_; DG_LER_4X2 at D);
 # every other flip-flop at 0
 const D0PIN = Dict("dx" => "D0", "regs" => "SET_", "ler" => "D")

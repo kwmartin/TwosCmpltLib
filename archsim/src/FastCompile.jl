@@ -418,6 +418,8 @@ function _compile(s::Struct, ancestors::Vector{String}, depth::Int)
                 ci = haskey(imap, "CI") ? add_pin_slot("CI", "inc carry in") :
                      (haskey(imap, "INC") ? add_pin_slot("INC", "inc carry in") : 0)
                 inslot = [add_pin_slot("A", "inc A"), ci]
+            elseif m == "rec"                      # a recorder without state: true: BS (p.get default 0)
+                inslot = [haskey(imap, "BS") ? add_pin_slot("BS", "rec bus") : 0]
             elseif m == "lut"                      # _lut: inputs in the cell's `inputs` order, tables in aux
                 inslot = [add_pin_slot(String(x), "lut input") for x in celldef["inputs"]]
                 length(inslot) <= 5 || error("$who: lut with more than 5 inputs")
@@ -659,7 +661,7 @@ function _compile(s::Struct, ancestors::Vector{String}, depth::Int)
     moore_insts = [i for (i, ic) in enumerate(insts) if ic.kind == 2]
     comb_insts = [i for (i, ic) in enumerate(insts) if ic.kind == 0 || ic.kind == 3]
     maxpin = max(1, maximum(ic.ng for ic in insts; init = 0))
-    maxout = max(1, maximum(ic.nout for ic in insts; init = 0))
+    maxout = max(1, maximum(max(ic.nout, length(ic.outslot)) for ic in insts; init = 0))   # a model may write more roles than the symbol has pins
     maxtmp = maximum(subs[ic.child].clim_n for ic in insts if ic.kind == 2 || ic.kind == 3; init = 0) + 1
 
     return Compiled(; name = s.name, path = s.path, use_models = um, nnet = nnet,

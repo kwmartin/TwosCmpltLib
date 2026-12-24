@@ -268,8 +268,8 @@ function emit_fire!(ec::EC, ind::Int, ic::ArchStruct.InstC)
         st(2, "(($(R(2)) != 0) ? (~$(R(1)) & one(UInt64)) : one(UInt64))")
     elseif mid == 15 || mid == 19 || mid == 20 || mid == 21   # der/dx/ler/dr: QP = D, QN = ~D & 1
         st(1, R(1)); st(2, "(~$(R(1)) & one(UInt64))")
-    elseif mid == 18                                 # rec: DAT_BS / DATA = 0 (pins that exist)
-        st(1, "zero(UInt64)"); st(2, "zero(UInt64)")
+    elseif mid == 18                                 # rec without state: true: DAT_BS / DATA = BS
+        st(1, R(1)); st(2, R(1))
     elseif mid == 22                                 # regs (combinational): QN = ~IN_ & mask(wIN_)
         mw = mask_hex(wIN_)
         st(1, R(1)); st(2, "(~$(R(1)) & $mw)")
@@ -310,6 +310,8 @@ function emit_fire!(ec::EC, ind::Int, ic::ArchStruct.InstC)
         for k in 1:length(ic.aux_dslots)
             st(k, "UInt64(($(ic.aux_dslots[k]) >> _ix) & 1)")
         end
+    elseif mid == 29                                 # dtct_zero: ZERO = (D == 0)
+        st(1, "(($(R(1)) == 0) ? one(UInt64) : zero(UInt64))")
     else
         error("emitter: unknown comb model id $mid ($(ic.name)/$(ic.cell))")
     end
@@ -325,6 +327,8 @@ function emit_seqfire!(ec::EC, ind::Int, ic::ArchStruct.InstC)
         st(1, "_stv")
     elseif mid == 3                                  # regs: QN = ~st & mask(w["QP"])
         st(1, "_stv"); st(2, "(~_stv & $(mask_hex(ic.wids[2])))")
+    elseif mid == 10                                 # rec: DAT_BS / DATA = st
+        st(1, "_stv"); st(2, "_stv")
     else                                             # dx dr jk der ter ler: QP = st, QN = ~st & 1
         st(1, "_stv"); st(2, "(~_stv & one(UInt64))")
     end
